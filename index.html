@@ -74,6 +74,8 @@ body.list .desk{display:none}
 .light.r{background:#FF5F57}.light.y{background:#FEBC2E}.light.g{background:#28C840;cursor:pointer}
 .bar:hover .light.g::after{content:'+';position:absolute;inset:0;text-align:center}
 .win.max .bar:hover .light.g::after{content:'–'}
+.win.max .light.r,.sheet .light.r{cursor:pointer}
+.win.max .bar:hover .light.r::after,.sheet .bar:hover .light.r::after{content:'×';position:absolute;inset:0;text-align:center;font-size:11px;line-height:11px}
 .bar .t{margin-left:8px;font-weight:700;font-size:14px;white-space:nowrap}
 .bar .m{margin-left:auto;padding-left:10px;font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -111,11 +113,122 @@ body.list .desk{display:none}
 .dtext .links{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
 .dtext .links a{font-family:var(--mono);font-size:14px;color:var(--c);text-decoration:none}
 .dtext .links a:hover{text-decoration:underline}
-.back{font-family:var(--mono);font-size:12px;color:var(--dim);background:none;border:1px solid #333;border-radius:999px;padding:5px 12px;cursor:pointer}
-.back:hover{color:var(--ink);border-color:#555}
+/* list view: full-screen sheet with the same detail */
+.sheet{position:fixed;inset:50px 16px 16px;z-index:1400;display:none;flex-direction:column;background:var(--panel);border:1px solid #2A2A2A;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.sheet.on{display:flex;animation:pop .35s var(--ease)}
+.sheet .bar{cursor:default}
+.sheet .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px;flex:1;min-height:0}
+.sheet .detail .mot{transform:scale(5)}
+.sheet .detail .stage{height:auto;min-height:0}
+.scrim{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.6);display:none}
+.scrim.on{display:block}
 .desk.has-max .win:not(.max){opacity:.18;pointer-events:none}
 
+/* ===== project worlds in the full-screen detail (round 4) ===== */
+.stage.vibe{display:block;border:0;border-radius:10px}
+.vibe>*{position:absolute}
+.dtext .hlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin:0 0 24px}
+.dtext .hlrow div{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid var(--hc)}
+.dtext .hlrow b{font-size:21px;line-height:1.15;color:var(--hc)}
+.dtext .hlrow b svg{vertical-align:-2px;margin-right:6px}
+.dtext .hlrow small{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--dim)}
+.dtext .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.dtext .chips span{display:inline-block;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.dtext .links a.store{align-self:flex-start;display:inline-flex;align-items:center;padding:12px 20px;border-radius:12px;background:#E0B07A;color:#2A1608;font-family:var(--sans);font-size:16px;font-weight:700;box-shadow:4px 5px 0 #6B3F22}
+.dtext .links a.store:hover{text-decoration:none;color:#2A1608;transform:translate(-1px,-1px);box-shadow:5px 6px 0 #6B3F22}
+
+/* Academy: glass apple, Bali sunset */
+.v-academy{background:#0F161C}
+.v-academy .sky{left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#0F161C 0%,#1C2A35 38%,#4A4E58 66%,#B7896A 88%,#EDB98A 100%)}
+.v-academy .sun{left:50%;top:62%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;background:radial-gradient(circle,#FFE3BF 0%,#F6B47F 38%,rgba(246,180,127,0) 70%)}
+.v-academy .sea{left:0;right:0;top:62%;bottom:15%;background:linear-gradient(180deg,#6A6A70 0%,#2C3A44 55%,#1C2830 100%);overflow:hidden}
+.v-academy .glit{position:absolute;left:50%;top:0;width:120px;margin-left:-60px;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,220,180,.55) 0 2px,transparent 2px 9px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);animation:vglit 3s ease-in-out infinite}
+@keyframes vglit{50%{opacity:.5;transform:scaleX(.8)}}
+.v-academy .sand{left:0;right:0;bottom:0;height:15%;background:linear-gradient(180deg,#CDB590,#B99D77)}
+.v-academy .apple{left:50%;top:50%;width:230px;height:240px;margin:-150px 0 0 -115px;transform:scale(1.35);animation:vbob 7s ease-in-out infinite}
+@keyframes vbob{50%{translate:0 -8px}}
+
+/* Oracle: glass tower, cloud, metrics */
+.v-oracle{background:#0B1A33}
+.v-oracle .tower{right:-60px;top:70px;width:420px;bottom:-20px;border-radius:200px 0 0 0;background:#10264A;overflow:hidden;box-shadow:inset 30px 0 60px rgba(0,0,0,.35)}
+.v-oracle .tower i{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
+.v-oracle .tower b{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 54%);animation:vglint 8s ease-in-out infinite}
+@keyframes vglint{50%{transform:translateX(70px)}}
+.v-oracle .cloud{left:20px;top:36px;width:420px;height:200px;animation:vdrift 9s ease-in-out infinite}
+@keyframes vdrift{50%{translate:14px 0}}
+.v-oracle .panel{left:44px;top:200px;width:300px;padding:16px 18px;border-radius:14px;background:rgba(8,20,40,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;color:#D6E1F2}
+.v-oracle .panel .k{font-family:var(--mono);font-size:11px;color:#9FB3D1}
+.v-oracle .spark{display:block;width:100%;height:46px;margin:8px 0 10px}
+.v-oracle .spark path{stroke-dasharray:420;animation:vdraw 4s ease-in-out infinite}
+@keyframes vdraw{from{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.v-oracle .barbg{height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:6px 0 10px}
+.v-oracle .bar{height:12px;border-radius:6px}
+.v-oracle .after{width:6%;background:#FF6B5A;animation:vshrink 3.2s ease-in-out infinite}
+@keyframes vshrink{0%,20%{width:100%}60%,100%{width:6%}}
+.v-oracle .pt{left:0;top:0;width:6px;height:6px;border-radius:50%;background:#9FD0FF;box-shadow:0 0 10px #9FD0FF;offset-path:path("M 440 330 C 400 280, 360 230, 300 170");animation:vup 3.6s linear infinite}
+@keyframes vup{from{offset-distance:0%;opacity:0}20%{opacity:1}to{offset-distance:100%;opacity:0}}
+
+/* Charmz: pastel, three phones */
+.v-charmz{background:#F6E8F4}
+.v-charmz .dots{inset:0;background-image:radial-gradient(#C9D8FF 1.6px,transparent 1.8px);background-size:14px 14px;opacity:.9}
+.v-charmz .glow{inset:0;background:linear-gradient(180deg,#FFF3C4 0%,rgba(255,243,196,0) 35%,rgba(246,232,244,0) 70%,#E3EBFF 100%)}
+.v-charmz .ph{top:50%;width:31%;max-width:190px;border-radius:26px;border:6px solid #2F4E9A;box-shadow:0 20px 40px rgba(47,78,154,.3);overflow:hidden;background:#fff}
+.v-charmz .ph img{display:block;width:100%;height:auto}
+.v-charmz .p1{left:6%;transform:translateY(-50%) rotate(-6deg)}
+.v-charmz .p2{left:50%;transform:translate(-50%,-54%);z-index:2}
+.v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
+.detail .vcharm{position:absolute;right:14px;top:-8px;width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.detail .vcharm.held{animation:none;cursor:grabbing}
+@keyframes vsw{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+
+/* Rawrndry: cozy paper, river */
+.v-rawrndry{background:#EFE2C6}
+.v-rawrndry .paper{inset:0;background-image:repeating-linear-gradient(0deg,rgba(122,74,42,.05) 0 1px,transparent 1px 6px)}
+.v-rawrndry .leaf{border-radius:0 70% 0 70%;background:#7C9A5A}
+.v-rawrndry .shot{left:7%;right:7%;border:5px solid #6B3F22;border-radius:26px;box-shadow:6px 8px 0 #6B3F22;overflow:hidden;background:#6B3F22;line-height:0}
+.v-rawrndry .shot img{display:block;width:100%;height:auto;border-radius:21px}
+.v-rawrndry .s1{top:7%;transform:rotate(-1.5deg)}
+.v-rawrndry .s2{bottom:12%;transform:rotate(1.2deg)}
+.dtext .links a.store img{width:26px;height:26px;border-radius:7px;margin-right:10px}
+.detail .vdino{position:absolute;right:10px;bottom:0;z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0}
+.detail .vdino img{display:block;width:150px;height:auto;transform-origin:70% 100%;transition:transform .3s var(--ease)}
+.detail .vdino:hover img{transform:rotate(-4deg)}
+.detail .vdino[aria-pressed="true"] img{animation:vdinob 1.6s ease-in-out infinite}
+@keyframes vdinob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.vbub{position:absolute;z-index:7;border:0;padding:0;background:none;cursor:pointer;line-height:0;animation:vrise var(--t) linear forwards}
+.vbub img{display:block;width:100%;height:auto;pointer-events:none;animation:vwob 2.2s ease-in-out infinite}
+@keyframes vrise{to{transform:translate(var(--dx),var(--dy));opacity:.15}}
+@keyframes vwob{50%{transform:scale(1.06,.95)}}
+.vbub.pop{animation:none;pointer-events:none}
+.vbub.pop img{animation:vpop .28s ease-out forwards}
+@keyframes vpop{to{transform:scale(1.6);opacity:0}}
+.v-rawrndry .river{left:0;right:0;bottom:0;height:9%;background:#8FA9B8}
+.v-rawrndry .river i{position:absolute;left:10%;right:55%;top:40%;height:3px;border-radius:2px;background:#C8D7DF;animation:vflow 3s linear infinite}
+@keyframes vflow{50%{transform:translateX(30px)}}
+
+/* Stiffn't: soft green, rays, Steven */
+.v-stiffnt{background:#DDF3B6}
+.v-stiffnt .rays{left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.35) 0 8deg,rgba(255,255,255,0) 8deg 20deg);animation:vspin 40s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.v-stiffnt .sw{border-radius:22px;border:4px solid #141414;box-shadow:8px 10px 0 #141414;overflow:hidden;background:#fff}
+.v-stiffnt .sw img{display:block;width:100%;height:auto}
+.v-stiffnt .w1{left:6%;top:6%;width:58%;transform:rotate(-2deg)}
+.v-stiffnt .w2{right:5%;bottom:7%;width:66%;transform:rotate(1.5deg)}
+.detail{position:relative}
+.detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.detail .vsteven.held{cursor:grabbing;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
+.detail .vsteven img{display:block;width:96px;height:auto;transform-origin:50% 100%;pointer-events:none}
+.detail .vsteven.held img{width:56px}
+.detail .vsteven.sq img{animation:vsq .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes vsq{30%{transform:scale(1.12,.78)}}
+
 /* motifs */
+.nod{transform-origin:50% 90%}
+.play .nod,.win:hover .nod,.item:hover .nod{animation:nod .9s ease-in-out}
+@keyframes nod{30%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+.chomp{transform-origin:20% 80%}
+.play .chomp,.win:hover .chomp,.item:hover .chomp{animation:chomp .7s ease-in-out}
+@keyframes chomp{25%{transform:rotate(-8deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-5deg)}}
 .swing{transform-origin:50% 0}
 .play .swing,.win:hover .swing,.item:hover .swing,.dock a:hover .swing{animation:sw 1.2s ease-out}
 @keyframes sw{20%{transform:rotate(16deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(5deg)}100%{transform:rotate(0)}}
@@ -142,9 +255,11 @@ body.list .desk{display:none}
 .dock a:hover .hop:nth-child(3){transform:translateY(-5px);transition-delay:.12s}
 
 /* Steven */
-.steven{position:absolute;right:46px;top:-38px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
+.steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
 .win.max .steven{display:none}
-.steven.poked svg{animation:wob .5s}
+.steven.poked .stv{animation:wob .5s}
+.steven .stv{display:block;transform-origin:50% 100%}
+.win.dragging .steven .stv{transform:rotate(-8deg)}
 @keyframes wob{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
 .bubble{position:absolute;right:-6px;top:-34px;line-height:1.3;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:.18s}
 .bubble.on{opacity:1;transform:none}
@@ -174,7 +289,7 @@ section.group{padding-top:56px;scroll-margin-top:90px}
 .ghead h2{margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}
 .ghead .bar2{width:28px;height:6px;border-radius:3px;background:var(--c);align-self:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.item{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141414;border:1px solid #262626;border-top:3px solid var(--c);transition:transform .2s var(--ease),border-color .2s}
+.item{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;cursor:pointer;border-radius:16px;background:#141414;border:1px solid #262626;border-top:3px solid var(--c);transition:transform .2s var(--ease),border-color .2s}
 .item:hover{transform:translateY(-4px);border-color:#383838;border-top-color:var(--c)}
 .item[hidden]{display:none}
 .itop{display:flex;gap:14px;align-items:flex-start}
@@ -189,6 +304,7 @@ section.group{padding-top:56px;scroll-margin-top:90px}
 .item .links{display:flex;gap:6px 14px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
 .item .links a{color:var(--c);text-decoration:none}
 .item .links a:hover{text-decoration:underline}
+.item .more{margin-top:auto;align-self:flex-start}
 .empty{font-family:var(--mono);font-size:12px;color:var(--faint);padding:8px 0}
 footer{display:none;padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;color:var(--faint);border-top:1px solid #1c1c1c;gap:16px;flex-wrap:wrap}
 body.list footer{display:flex}
@@ -206,9 +322,24 @@ body.list footer{display:flex}
   .win.max{position:fixed!important;top:34px!important;left:0!important;right:0;bottom:0;width:auto!important;height:auto;border-radius:0}
   .dtext{padding-bottom:110px}
   .win.max .detail{grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);gap:16px}
+  .win.max .detail:has(.vibe),.sheet .detail:has(.vibe){display:block;overflow:auto}
+  .detail .stage.vibe{height:440px;margin-bottom:18px}
+  .detail:has(.vibe) .dtext{overflow:visible}
+  .v-charmz .ph{border-width:4px;border-radius:18px}
+  .v-academy .apple{transform:scale(1.1)}
+  .v-oracle .panel{left:16px;width:260px}
+  .v-oracle .tower{width:230px;top:150px;border-radius:120px 0 0 0}
+  .detail .vsteven{position:static;display:block;margin:6px 0 10px auto}
+  .detail .vsteven img{width:84px}
+  .detail .vcharm{right:16px;top:-14px;width:60px}
+  .detail .vdino{position:static;display:block;margin:6px 0 10px auto}
+  .detail .vdino img{width:110px}
   .detail .stage{min-height:0}
   .win.max .detail .mot{transform:scale(3.4)}
   .desk.has-max .win:not(.max){opacity:0}
+  .sheet{inset:34px 0 0 0;border-radius:0}
+  .sheet .detail{grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);gap:16px}
+  .sheet .detail .mot{transform:scale(3.4)}
   .dock{position:fixed;bottom:10px;gap:8px;padding:8px 10px 6px}
   .icon{width:40px;height:40px}
   .dock .sep{display:none}
@@ -253,6 +384,9 @@ body.list footer{display:flex}
   <div id="groups"></div>
 </main>
 
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+
 <footer>
   <span>© <span id="yr"></span> Eunice Santos Galindo</span>
   <span>Hand-built, one HTML file.</span>
@@ -263,9 +397,9 @@ body.list footer{display:flex}
   // =================== content (edit here) ===================
   const C = {pink:'var(--pink)',lime:'var(--lime)',blue:'var(--blue)',orange:'var(--orange)',teal:'var(--teal)',ink:'var(--ink)',accent:'var(--accent)'};
   const MOTIF = {
-    charm:'<svg class="swing" width="24" height="38" viewBox="0 0 90 140" aria-hidden="true"><line x1="45" y1="0" x2="45" y2="60" stroke="currentColor" stroke-width="6"/><circle cx="45" cy="64" r="8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M20 80 h50 l-8 50 h-34z" fill="currentColor"/></svg>',
-    cat:'<svg class="stretch" width="34" height="31" viewBox="0 0 120 110" aria-hidden="true"><path d="M15 108 C15 60 30 40 45 40 L40 12 L56 32 L64 32 L80 12 L75 40 C90 40 105 60 105 108 Z" fill="currentColor"/><circle cx="50" cy="66" r="5" fill="#0E0E0E"/><circle cx="70" cy="66" r="5" fill="#0E0E0E"/></svg>',
-    wave:'<span style="width:42px;overflow:hidden;display:block"><svg class="wave" width="84" height="30" viewBox="0 0 240 90" aria-hidden="true"><path d="M0 30 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="9"/><path d="M0 62 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="9"/></svg></span>',
+    charm:'<svg class="swing" width="30" height="46" viewBox="0 0 60 92" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="20" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="4"/><g transform="translate(30 58) rotate(-10)"><path d="M-15 -22 h30 v4 h4 v36 h-4 v4 h-30 v-4 h-4 v-36 h4 z" fill="currentColor"/><path d="M-9 -13 h18 v7 h-11 v12 h11 v7 h-18 z" fill="#0E0E0E"/></g></svg>',
+    cat:'<svg class="nod" width="36" height="32" viewBox="0 0 40 36" aria-hidden="true"><path d="M7 34 C2 34 2 27 3 21 L5 3 L15 12 C18 11 22 11 25 12 L35 3 L37 21 C38 27 38 34 33 34 Z" fill="currentColor"/><circle cx="14" cy="22" r="3.6" fill="#0E0E0E"/><circle cx="26" cy="22" r="3.6" fill="#0E0E0E"/></svg>',
+    wave:'<svg class="chomp" width="46" height="31" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 38 C3 20 10 7 24 7 C32 7 38 11 46 13 L57 17 C59 21 57 24 52 24 L36 24 L34 30 C30 36 22 38 14 38 Z" fill="currentColor"/><circle cx="22" cy="17" r="4.5" fill="#0E0E0E"/><circle cx="23.5" cy="16" r="1.4" fill="currentColor"/><circle cx="52" cy="17" r="1.3" fill="#0E0E0E"/><path d="M40 24 l2.5 5 l2.5 -5 z" fill="currentColor"/></svg>',
     drop:'<span class="dropbar" style="display:block;width:12px;height:26px;background:currentColor;border-radius:3px"></span>',
     phone:'<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
     dots:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-9px,-9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,-8px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-8px,9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,9px)"/></svg>',
@@ -278,30 +412,79 @@ body.list footer{display:flex}
   };
   const PAPER = 'https://www.rcs.cic.ipn.mx/2024_153_12/Predicting%20University%20Student%20Dropout%20with%20Extracurricular%20Activities.pdf';
 
+  // ---------- project worlds for the full-screen detail (round 4 of the canvas) ----------
+  const APPLE = 'M115 62 C92 46 40 44 26 92 C12 140 40 214 82 226 C98 231 106 222 115 222 C124 222 132 231 148 226 C190 214 218 140 204 92 C190 44 138 46 115 62 Z';
+  const CLOUD = 'M70 190 C26 190 4 160 14 126 C24 94 56 82 84 90 C92 48 130 24 172 32 C200 4 262 4 290 44 C330 34 374 62 374 104 C408 114 418 166 386 190 Z';
+  const PALM = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21c0-5-1-9-3-12"/><path d="M10 9C8 6 4 6 2 8"/><path d="M10 9c1-3 5-5 8-3"/><path d="M10 9c-3 0-6 2-6 5"/><path d="M10 9c3-1 7 1 8 4"/><path d="M10 9c0-3-2-6-4-6"/><path d="M7 21h10"/></svg>';
+  const VIBE = {
+    academy: `<div class="sky"></div><div class="sun"></div><div class="sea"><div class="glit"></div></div><div class="sand"></div>
+      <svg class="apple" viewBox="0 0 230 240" aria-hidden="true"><defs>
+        <clipPath id="vac"><path d="${APPLE}"/></clipPath>
+        <linearGradient id="vrefr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4A58"/><stop offset=".42" stop-color="#7A6E70"/><stop offset=".6" stop-color="#F2BE8E"/><stop offset=".66" stop-color="#FFE6C4"/><stop offset=".74" stop-color="#8A8480"/><stop offset="1" stop-color="#26343E"/></linearGradient>
+        <filter id="vsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="vrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset="1" stop-color="#FFD2A6" stop-opacity=".95"/></linearGradient>
+        <radialGradient id="vinner" cx="50%" cy="62%" r="62%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>
+        <g clip-path="url(#vac)"><rect width="230" height="240" fill="url(#vrefr)" opacity=".92"/><ellipse cx="118" cy="160" rx="70" ry="30" fill="#FFE2B8" filter="url(#vsoft)"/><ellipse cx="80" cy="110" rx="40" ry="70" fill="#FFFFFF" opacity=".10" filter="url(#vsoft)"/></g>
+        <path d="${APPLE}" fill="url(#vinner)" stroke="url(#vrim)" stroke-width="2.4"/>
+        <path d="M50 84 C58 64 76 56 94 58" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+        <path d="M38 118 C38 108 40 100 44 94" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+        <path d="M182 176 C176 196 164 210 150 216" fill="none" stroke="#FFD9B0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M115 62 C114 44 118 30 126 18" fill="none" stroke="#D9C4A2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M124 30 C140 12 168 14 176 22 C160 36 138 40 124 30 Z" fill="#A9C79E" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.4"/></svg>`,
+    oracle: `<div class="tower" aria-hidden="true">${[60,120,180,240,300,360,420,480,540,600].map(t => `<i style="top:${t}px"></i>`).join('')}<b></b></div>
+      <span class="pt" aria-hidden="true"></span><span class="pt" style="animation-delay:1.2s" aria-hidden="true"></span><span class="pt" style="animation-delay:2.4s" aria-hidden="true"></span>
+      <svg class="cloud" viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset="1" stop-color="#9FC4FF" stop-opacity=".06"/></linearGradient></defs><path d="${CLOUD}" fill="url(#vcf)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M98 96 C108 64 138 46 170 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+      <div class="panel"><span class="k">metrics · cloud resource utilization</span>
+        <svg class="spark" viewBox="0 0 300 46" aria-hidden="true"><path d="M0 34 L30 30 L60 36 L90 22 L120 26 L150 14 L180 20 L210 8 L240 16 L270 6 L300 12" fill="none" stroke="#9FD0FF" stroke-width="2.5"/></svg>
+        <div>critical page load · before: 1+ minute</div><div class="barbg"><div class="bar" style="width:100%;background:#5A6F92"></div></div>
+        <div>after: seconds</div><div class="barbg"><div class="bar after"></div></div></div>`,
+    charmz: `<div class="dots"></div><div class="glow"></div>
+      <div class="ph p1"><img src="assets/charmz-bag.webp" alt="Charmz: the bag with charms hanging" loading="lazy"></div>
+      <div class="ph p2"><img src="assets/charmz-pile.webp" alt="Charmz: the open bag, charms colliding" loading="lazy"></div>
+      <div class="ph p3"><img src="assets/charmz-detail.webp" alt="Charmz: a charm's detail" loading="lazy"></div>
+`,
+    rawrndry: `<div class="paper"></div>
+      <span class="leaf" style="left:-18px;top:40%;width:70px;height:40px;transform:rotate(30deg)" aria-hidden="true"></span>
+      <span class="leaf" style="right:-14px;top:20px;width:60px;height:34px;transform:rotate(-20deg);background:#A3B97A" aria-hidden="true"></span>
+      <div class="shot s1"><img src="assets/rawrndry-order.webp" alt="Rawrndry: a caveman client orders a wash" loading="lazy"></div>
+      <div class="shot s2"><img src="assets/rawrndry-river.webp" alt="Rawrndry: washing clothes by the river" loading="lazy"></div>
+      <div class="river" aria-hidden="true"><i></i></div>`,
+    stiffnt: `<div class="rays" aria-hidden="true"></div>
+      <div class="sw w1"><img src="assets/stiffnt-accessories.webp" alt="Stiffn't: accessories for Steven" loading="lazy"></div>
+      <div class="sw w2"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't: Nice Stretch, a coin earned" loading="lazy"></div>`
+  };
+  const chip = (t, bg, fg, bd) => `<span style="background:${bg};color:${fg}${bd ? ';border:' + bd : ''}">${t}</span>`;
+
   const ITEMS = {
     charmz:{ title:'Charmz', bar:'iOS · TestFlight', meta:'iOS · TestFlight', m:'charm', c:C.pink, note:523,
       short:'Photos become cutout charms that hang on a 3D backpack. Trade them with people nearby.',
       text:'Keep a day or a trip as a charm. Take a photo, Vision cuts out the object, and you arrange cutouts into keychain collages. They hang from a 3D backpack and swing and collide as you move the phone. Trade charms with people nearby: to get one, you give one.',
       role:'<b>Programmer:</b> Vision cutouts, haptics, the nearby trade protocol and experience (Network framework + Bonjour), frontend.',
-      tags:['iOS','Swift','Vision','CoreMotion','Networking','Haptics'] },
+      tags:['iOS','Swift','Vision','CoreMotion','Networking','Haptics'],
+      chips:[['Trade nearby · Bonjour','#2F4E9A','#FFF3C4'],['Vision cutouts','#FF7AC8','#2A0F22'],['Charms swing with CoreMotion','#FFE066','#2F2A10']] },
     stiffnt:{ title:"Stiffn't", bar:'macOS · TestFlight', meta:'macOS · TestFlight · launching soon', m:'cat', c:C.lime, note:392,
       short:'Steven the cat reminds you to stretch, and stretches with you. Hold him and feel the purr.',
       text:'A wellness app for desk workers. Steven the cat prompts you to stretch hands, neck and back, and stretches with you. Hold him to feel him purr through the trackpad, drag him by the scruff, shake him and he gets dizzy. Stretches earn coins for playtime and mystery-box accessories.',
       role:'<b>Programmer and product.</b>',
-      tags:['macOS','Swift','Haptics','Product'] },
+      tags:['macOS','Swift','Haptics','Product'],
+      chips:[['Stretches with you','#3E7B27','#F2FBE4'],['Purrs through the trackpad','#FFFFFF','#1E3A10','2px solid #141414'],['Carry him, shake him: he gets mad','#DDF3B6','#141414']] },
     rawrndry:{ title:'Rawrndry', bar:'iOS · App Store', meta:'iOS · App Store', m:'wave', c:C.blue, note:330,
       short:'A prehistoric laundry simulator. Scrub with haptics, blow on the mic to dry.',
       text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
       role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
-      tags:['iOS','Swift','Haptics','Game'] },
+      tags:['iOS','Swift','Haptics','Game'],
+      links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img src="assets/rawrndry-icon.webp" alt="">Get it on the App Store ↗</a>'],
+      chips:[['Live on the App Store','#6B3F22','#F5E9D2'],['Blow on the mic to dry','#7C9A5A','#FFFFFF'],['Haptic scrubbing','#8FA9B8','#14232B']] },
     oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', meta:'Software Engineer 2 · Oracle Cloud Infrastructure · Jun 2023 – Sep 2025 · Guadalajara', m:'drop', c:C.orange, note:262,
       short:'Full stack on an OCI observability service. Cut critical page loads from over a minute to seconds.',
       pts:['Full stack on an observability and monitoring service used by enterprise customers.',
            'Cut critical page load times from over a minute to seconds by consolidating calls and using internal APIs.',
            'Led a frontend migration to a new framework.',
            'Monitoring agents and metrics pipelines at scale; production troubleshooting; API, architecture and onboarding docs, with product, UX and backend teams across countries.'],
-      tags:['Cloud','Observability','Full stack','Performance'] },
-    academy:{ title:'Apple Developer Academy', bar:'Mar 2026 – present', meta:'Bali, Indonesia · Mar 2026 – present', m:'phone', c:C.ink, note:294,
+      tags:['Cloud','Observability','Full stack','Performance'],
+      chips:[['1+ min → seconds','#FF6B5A','#1A0905'],['Led a frontend migration','rgba(255,255,255,.08)','#E6EEFA','1px solid rgba(255,255,255,.25)'],['Metrics pipelines at scale','rgba(255,255,255,.08)','#E6EEFA','1px solid rgba(255,255,255,.25)']] },
+    academy:{ title:'Apple Developer Academy', bar:'Mar 2026 – present', meta:'Bali, Indonesia · Mar 2026 – present', dmeta:'Mar 2026 – present', m:'phone', c:C.ink, note:294, hc:'#F3C99A',
+      hl:[[PALM + 'Bali, Indonesia','−8.65°, 115.22°'],['3 apps','Charmz, Stiffn\'t, Rawrndry'],['Swift · SwiftUI','iOS and macOS'],['Product','UX, market and competitive research']],
       short:'Apps in Swift and SwiftUI built in teams, plus product work: UX, market and competitive research.',
       text:'Built multiple apps in Swift and SwiftUI in teams, and did product work: user experience, market research and competitive analysis. Charmz, Stiffn\'t and Rawrndry are the highlights.',
       tags:['Swift','SwiftUI','Product','UX'] },
@@ -398,6 +581,23 @@ body.list footer{display:flex}
     it.pts ? `<ul class="pts">${it.pts.map(p => `<li>${p}</li>`).join('')}</ul>` : '',
     it.role ? `<p class="role">${it.role}</p>` : ''
   ].join('');
+  // The full-screen detail: the only place with the complete text. Windows and list cards show the short line.
+  const detailHtml = (it, titleId) => `
+      <div class="detail">
+        ${VIBE[it.id] ? `<div class="stage vibe v-${it.id}">${VIBE[it.id]}</div>` : `<div class="stage"><span class="mot">${MOTIF[it.m]}</span></div>`}
+        <div class="dtext">
+          <h2${titleId ? ` id="${titleId}"` : ''}>${it.full || it.title}</h2>
+          <span class="meta">${it.dmeta || it.meta}</span>
+          ${it.hl ? `<div class="hlrow" style="--hc:${it.hc}">${it.hl.map(h => `<div><b>${h[0]}</b><small>${h[1]}</small></div>`).join('')}</div>` : ''}
+          ${it.chips ? `<div class="chips">${it.chips.map(c => chip(...c)).join('')}</div>` : ''}
+          ${bodyHtml(it)}
+          ${tagsHtml(it.tags)}
+          ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
+        </div>
+        ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
+        ${it.id === 'rawrndry' ? '<button class="vdino" aria-pressed="false" aria-label="The dinosaur. Click to start or stop the bubbles."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
+        ${it.id === 'charmz' ? '<img class="vcharm" src="assets/charmz-c.webp" alt="Charmz logo. Grab it and let go." width="84" height="111" draggable="false">' : ''}
+      </div>`;
 
   // =================== sound ===================
   let soundOn = false, ctx = null;
@@ -436,7 +636,7 @@ body.list footer{display:flex}
   function winHtml(it, mode) {
     return `<article class="win ${mode} enter" data-id="${it.id}" style="--c:${it.c}" aria-labelledby="t-${it.id}">
       <div class="bar">
-        <button class="light r" tabindex="-1" aria-hidden="true"></button>
+        <button class="light r" aria-label="Close ${esc(it.title)} details"></button>
         <button class="light y" tabindex="-1" aria-hidden="true"></button>
         <button class="light g" aria-label="Open ${esc(it.title)}" aria-expanded="false"></button>
         <span class="t" id="t-${it.id}">${it.title}</span><span class="m">${it.bar}</span>
@@ -447,19 +647,9 @@ body.list footer{display:flex}
         ${tagsHtml(it.tags, mode === 'compact' ? 3 : 4)}
         <button class="more">more →</button>
       </div>
-      <div class="detail">
-        <div class="stage"><span class="mot">${MOTIF[it.m]}</span></div>
-        <div class="dtext">
-          <h2>${it.full || it.title}</h2>
-          <span class="meta">${it.meta}</span>
-          ${bodyHtml(it)}
-          ${tagsHtml(it.tags)}
-          ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
-          <button class="back">← back · esc</button>
-        </div>
-      </div>
+      ${detailHtml(it)}
       ${it.id === 'stiffnt' ? `<button class="steven" aria-label="Poke Steven the cat">
-        <svg width="54" height="40" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 46 C8 26 14 16 22 16 L20 4 L29 13 L35 13 L44 4 L42 16 C50 16 56 26 56 46 Z" fill="#EDEDED"/><circle cx="26" cy="27" r="3" fill="var(--accent)"/><circle cx="38" cy="27" r="3" fill="var(--accent)"/></svg>
+        <img class="stv" src="assets/steven-carried.png" alt="" width="40" height="57" draggable="false">
         <span class="bubble" aria-live="polite"></span></button>` : ''}
     </article>`;
   }
@@ -512,7 +702,7 @@ body.list footer{display:flex}
     w.classList.add('max'); desk.classList.add('has-max');
     w.querySelector('.light.g').setAttribute('aria-expanded', 'true');
     tone(ITEMS[w.dataset.id].note); tone(ITEMS[w.dataset.id].note * 1.5, 0.08);
-    setTimeout(() => w.querySelector('.back').focus({ preventScroll:true }), 50);
+    setTimeout(() => w.querySelector('.light.r').focus({ preventScroll:true }), 50);
   }
   function restore() {
     if (!maxed) return;
@@ -529,32 +719,37 @@ body.list footer{display:flex}
     w.addEventListener('pointerdown', () => front(w));
     w.addEventListener('pointerenter', () => { if (!maxed) tone(it.note); });
     w.querySelector('.light.g').addEventListener('click', e => { e.stopPropagation(); maxed === w ? restore() : maximize(w); });
-    w.querySelector('.light.r').addEventListener('click', e => { e.stopPropagation(); nope(w); });
+    // Red light: closes the full-screen view (Mac convention); on a normal window it can't close, so it shakes.
+    w.querySelector('.light.r').addEventListener('click', e => { e.stopPropagation(); maxed === w ? restore() : nope(w); });
     w.querySelector('.light.y').addEventListener('click', e => { e.stopPropagation(); nope(w); });
     w.querySelector('.wbody').addEventListener('click', e => { if (!e.target.closest('a')) maximize(w); });
-    w.querySelector('.back').addEventListener('click', restore);
     const bar = w.querySelector('.bar');
     bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) maxed === w ? restore() : maximize(w); });
     bar.addEventListener('pointerdown', e => {
       if (isPhone() || maxed || e.target.closest('button')) return;
       e.preventDefault(); bar.setPointerCapture(e.pointerId); w.classList.add('dragging');
+      w.dispatchEvent(new CustomEvent('stevenpose', { detail:'carried' }));
       const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop;
       const move = ev => {
         w.style.left = Math.max(-w.offsetWidth + 80, Math.min(desk.clientWidth - 80, ev.clientX - dx)) + 'px';
         w.style.top = Math.max(8, Math.min(desk.clientHeight - 60, ev.clientY - dy)) + 'px';
       };
-      const up = () => { w.classList.remove('dragging'); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+      const up = () => { w.classList.remove('dragging'); w.dispatchEvent(new CustomEvent('stevenpose', { detail:'carried' })); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
       bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up);
     });
     const st = w.querySelector('.steven');
     if (st) {
       const bubble = st.querySelector('.bubble'), says = ['mrrp?', 'hey!', 'stretch your neck', '>:(', 'purrr'];
-      let pokes = 0, bt;
+      let pokes = 0, bt, pt;
+      const img = st.querySelector('.stv');
+      const pose = n => { img.src = 'assets/steven-' + n + '.png'; const big = n === 'carried' ? [40, 57] : [52, 62]; img.width = big[0]; img.height = big[1]; };
+      w.addEventListener('stevenpose', e => pose(e.detail));
       st.addEventListener('pointerdown', e => e.stopPropagation());
       st.addEventListener('click', e => {
         e.stopPropagation();
         bubble.textContent = says[pokes++ % says.length]; bubble.classList.add('on');
         st.classList.remove('poked'); void st.offsetWidth; st.classList.add('poked');
+        pose('stretch'); clearTimeout(pt); pt = setTimeout(() => pose('carried'), 1400);
         tone([392, 440, 494, 311, 349][(pokes - 1) % 5]);
         clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('on'), 1600);
       });
@@ -562,10 +757,93 @@ body.list footer{display:flex}
   }
   addEventListener('resize', layout);
 
+  // Steven in the open Stiffn't window: poke = squish; drag = carried pose, kept inside the window
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.vsteven'); if (!b || isPhone()) return;
+    e.preventDefault(); e.stopPropagation();
+    const box = b.parentElement, img = b.querySelector('img'), txt = box.querySelector('.dtext');
+    const r = box.getBoundingClientRect(), br = b.getBoundingClientRect();
+    // Root cause of "he disappears": he could be dropped over the picture or the window edge. Rule: keep him on the text side.
+    const minX = txt ? txt.getBoundingClientRect().left - r.left : 0;
+    const dx = e.clientX - br.left, dy = e.clientY - br.top, x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
+    b.setPointerCapture(e.pointerId);
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+      if (!moved) { moved = true; b.classList.add('held'); img.src = 'assets/steven-carried.png'; tone(330); }
+      const w = b.offsetWidth, h = b.offsetHeight;
+      b.style.right = 'auto'; b.style.bottom = 'auto';
+      b.style.left = Math.max(minX, Math.min(r.width - w - 8, ev.clientX - r.left - w / 2)) + 'px';
+      b.style.top = Math.max(8, Math.min(r.height - h - 8, ev.clientY - r.top - 12)) + 'px';
+    };
+    const up = () => {
+      b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+      if (moved) { b.classList.remove('held'); img.src = 'assets/steven-stretch.webp'; tone(392, 0); }
+      else { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
+    };
+    b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.vsteven'); if (!b) return;
+    e.stopPropagation();
+    if (isPhone()) { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
+  });
+
+  // Charmz C in the open window: grab it, pull, let go, it swings back (a damped spring)
+  document.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.vcharm'); if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    const r = c.getBoundingClientRect(), ox = r.left + r.width * .42, oy = r.top;
+    let a = 0, v = 0; c.classList.add('held'); c.setPointerCapture(e.pointerId); tone(523);
+    const ang = ev => Math.max(-70, Math.min(70, Math.atan2(ox - ev.clientX, ev.clientY - oy) * 180 / Math.PI));
+    const move = ev => { a = ang(ev); c.style.transform = `rotate(${a}deg)`; };
+    const up = () => {
+      c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.style.transform = ''; c.classList.remove('held'); return; }
+      tone(659, 0.05);
+      const step = () => {
+        v += -a * 0.06; v *= 0.94; a += v;
+        if (Math.abs(a) < 0.3 && Math.abs(v) < 0.3) { c.style.transform = ''; c.classList.remove('held'); return; }
+        c.style.transform = `rotate(${a}deg)`; requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  });
+
+  // Rawrndry dino: click to start bubbles, click again to stop; click a bubble to pop it
+  let bubbleTimer = null;
+  function stopBubbles(d) { clearInterval(bubbleTimer); bubbleTimer = null; if (d) d.setAttribute('aria-pressed', 'false'); }
+  document.addEventListener('click', e => {
+    const pop = e.target.closest('.vbub');
+    if (pop) { e.stopPropagation(); pop.classList.add('pop'); tone(700 + Math.random() * 500); setTimeout(() => pop.remove(), 300); return; }
+    const d = e.target.closest('.vdino'); if (!d) return;
+    e.stopPropagation();
+    if (d.getAttribute('aria-pressed') === 'true') { stopBubbles(d); tone(262); return; }
+    stopBubbles(); d.setAttribute('aria-pressed', 'true'); tone(330); tone(440, 0.08);
+    const box = d.parentElement;
+    const blow = () => {
+      if (!box.isConnected || !box.closest('.max, .sheet.on')) { stopBubbles(d); box.querySelectorAll('.vbub').forEach(x => x.remove()); return; }
+      if (box.querySelectorAll('.vbub').length > 14) return;
+      const s = 34 + Math.random() * 46, b = document.createElement('button');
+      b.className = 'vbub'; b.setAttribute('aria-label', 'Pop the bubble');
+      b.style.width = s + 'px';
+      b.style.left = (box.clientWidth - 150 + Math.random() * 60) + 'px';
+      b.style.top = (box.clientHeight - 170 + Math.random() * 40) + 'px';
+      b.style.setProperty('--dx', -(120 + Math.random() * (box.clientWidth * .5)) + 'px');
+      b.style.setProperty('--dy', -(box.clientHeight * (.55 + Math.random() * .4)) + 'px');
+      b.style.setProperty('--t', (5 + Math.random() * 4) + 's');
+      b.innerHTML = '<img src="assets/bubble.webp" alt="">';
+      b.addEventListener('animationend', ev => { if (ev.target === b) b.remove(); });
+      box.appendChild(b);
+    };
+    blow(); bubbleTimer = setInterval(blow, 650);
+  });
+
   // =================== keys ===================
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    if (e.key === 'Escape' && maxed) { restore(); return; }
+    if (e.key === 'Escape') { if (sheet.classList.contains('on')) { closeSheet(); return; } if (maxed) { restore(); return; } }
     if (document.body.classList.contains('list')) return;
     if (/^[1-7]$/.test(e.key)) { openGroup(GROUPS[+e.key - 1].id, true); return; }
     const i = 'abcdef'.indexOf(e.key.toLowerCase());
@@ -580,16 +858,39 @@ body.list footer{display:flex}
       <div class="grid">
         ${s.items.map(k => { const it = ITEMS[k]; return `
           <article class="item" style="--c:${it.c}" data-tags="${it.nofilter ? '*' : it.tags.join('|')}" data-note="${it.note}">
-            <div class="itop"><span class="mini">${MOTIF[it.m]}</span>
+            <div class="itop" data-id="${k}"><span class="mini">${MOTIF[it.m]}</span>
               <div><h3>${it.full || it.title}</h3><span class="meta">${it.meta}</span></div></div>
-            ${bodyHtml(it)}
+            <p>${it.short}</p>
             ${tagsHtml(it.tags)}
-            ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
+            <button class="more" style="--c:${it.c}" aria-label="More about ${esc(it.full || it.title)}">more →</button>
           </article>`; }).join('')}
       </div>
       <p class="empty" hidden>Nothing here with this tag.</p>
     </section>`).join('');
-  document.querySelectorAll('.item').forEach(el => el.addEventListener('pointerenter', () => tone(+el.dataset.note)));
+  document.querySelectorAll('.item').forEach(el => {
+    el.addEventListener('pointerenter', () => tone(+el.dataset.note));
+    el.addEventListener('click', e => { if (!e.target.closest('a')) openSheet(el.querySelector('.itop').dataset.id, el); });
+  });
+
+  // =================== list detail sheet ===================
+  const sheet = $('#sheet'), scrim = $('#scrim');
+  let sheetFrom = null;
+  function openSheet(id, from) {
+    const it = ITEMS[id]; sheetFrom = from;
+    sheet.style.setProperty('--c', it.c);
+    sheet.innerHTML = `<div class="bar"><button class="light r" aria-label="Close ${esc(it.title)}"></button><span class="light y" aria-hidden="true"></span><span class="light g" aria-hidden="true"></span>
+      <span class="t">${it.title}</span><span class="m">${it.bar}</span></div>${detailHtml(it, 'sheetTitle')}`;
+    sheet.classList.add('on'); scrim.classList.add('on'); document.body.style.overflow = 'hidden';
+    sheet.querySelector('.light.r').addEventListener('click', closeSheet);
+    sheet.querySelector('.light.r').focus({ preventScroll:true });
+    tone(it.note); tone(it.note * 1.5, 0.08);
+  }
+  function closeSheet() {
+    if (!sheet.classList.contains('on')) return;
+    sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = '';
+    if (sheetFrom) sheetFrom.querySelector('.more').focus({ preventScroll:true });
+  }
+  scrim.addEventListener('click', closeSheet);
 
   const all = Object.values(ITEMS).filter(it => !it.nofilter);
   const counts = {};
