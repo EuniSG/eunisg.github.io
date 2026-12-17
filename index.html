@@ -73,6 +73,9 @@ body.list .desk{display:none}
 .light{width:12px;height:12px;border-radius:50%;border:0;padding:0;flex:none;position:relative;cursor:default;font-size:9px;line-height:12px;font-weight:700;color:rgba(0,0,0,.55)}
 .light.r{background:#FF5F57}.light.y{background:#FEBC2E}.light.g{background:#28C840;cursor:pointer}
 .bar:hover .light.g::after{content:'+';position:absolute;inset:0;text-align:center}
+.win.flat .light.g{background:#4A4A4A;cursor:default}
+.win.flat .bar:hover .light.g::after{content:none}
+.flatbody .more.fun,.item.flat .more.fun{margin-top:8px}
 .win.max .bar:hover .light.g::after{content:'–'}
 .win.max .light.r,.sheet .light.r{cursor:pointer}
 .win.max .bar:hover .light.r::after,.sheet .bar:hover .light.r::after{content:'×';position:absolute;inset:0;text-align:center;font-size:11px;line-height:11px}
@@ -134,8 +137,13 @@ body.list .desk{display:none}
 .dtext .hlrow small{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--dim)}
 .dtext .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 .dtext .chips span{display:inline-block;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
-.dtext .links a.store{align-self:flex-start;display:inline-flex;align-items:center;padding:12px 20px;border-radius:12px;background:#E0B07A;color:#2A1608;font-family:var(--sans);font-size:16px;font-weight:700;box-shadow:4px 5px 0 #6B3F22}
-.dtext .links a.store:hover{text-decoration:none;color:#2A1608;transform:translate(-1px,-1px);box-shadow:5px 6px 0 #6B3F22}
+.dtext .links a.store{align-self:flex-start;display:inline-flex;align-items:center;gap:0;color:#2A1608;font-family:var(--sans);text-decoration:none}
+.dtext .links a.store span{display:flex;flex-direction:column;gap:2px;margin-left:-14px;padding:10px 20px 10px 28px;border-radius:0 14px 14px 0;background:#E0B07A;box-shadow:4px 5px 0 #6B3F22;transition:transform .2s var(--ease),box-shadow .2s}
+.dtext .links a.store small{font-family:var(--mono);font-size:11px;color:#5A3518}
+.dtext .links a.store b{font-size:19px;line-height:1.1}
+.dtext .links a.store:hover{text-decoration:none;color:#2A1608}
+.dtext .links a.store:hover span{transform:translate(-1px,-1px);box-shadow:5px 6px 0 #6B3F22}
+.dtext .links a.store:hover img{transform:rotate(-2deg) scale(1.04)}
 
 /* Academy: glass apple, Bali sunset */
 .v-academy{background:#0F161C}
@@ -178,7 +186,8 @@ body.list .desk{display:none}
 .v-charmz .p2{left:50%;transform:translate(-50%,-54%);z-index:2}
 .v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
 .detail .vcharm{position:absolute;right:14px;top:-8px;width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.detail .vcharm.held{animation:none;cursor:grabbing}
+.detail .vcharm{cursor:pointer}
+.swing.live{animation:none!important}
 @keyframes vsw{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
 
 /* Rawrndry: cozy paper, river */
@@ -189,19 +198,23 @@ body.list .desk{display:none}
 .v-rawrndry .shot img{display:block;width:100%;height:auto;border-radius:21px}
 .v-rawrndry .s1{top:7%;transform:rotate(-1.5deg)}
 .v-rawrndry .s2{bottom:12%;transform:rotate(1.2deg)}
-.dtext .links a.store img{width:26px;height:26px;border-radius:7px;margin-right:10px}
-.detail .vdino{position:absolute;right:10px;bottom:0;z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0}
-.detail .vdino img{display:block;width:150px;height:auto;transform-origin:70% 100%;transition:transform .3s var(--ease)}
+.dtext .links a.store img{position:relative;z-index:1;width:64px;height:64px;border-radius:16px;border:3px solid #6B3F22;box-shadow:4px 5px 0 #6B3F22;transform:rotate(-6deg);transition:transform .25s var(--ease)}
+.win.max .detail:has(.vdino),.sheet .detail:has(.vdino){overflow:hidden}
+.detail .vdino{position:absolute;right:-52px;bottom:-78px;z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .35s var(--ease)}
+.detail .vdino:hover,.detail .vdino[aria-pressed="true"]{transform:rotate(-8deg) translate(-10px,-14px)}
+.detail .vdino img{display:block;width:180px;height:auto;transform-origin:70% 100%;transition:transform .3s var(--ease)}
 .detail .vdino:hover img{transform:rotate(-4deg)}
 .detail .vdino[aria-pressed="true"] img{animation:vdinob 1.6s ease-in-out infinite}
 @keyframes vdinob{50%{transform:translateY(-6px) rotate(-3deg)}}
-.vbub{position:absolute;z-index:7;border:0;padding:0;background:none;cursor:pointer;line-height:0;animation:vrise var(--t) linear forwards}
 .vbub img{display:block;width:100%;height:auto;pointer-events:none;animation:vwob 2.2s ease-in-out infinite}
-@keyframes vrise{to{transform:translate(var(--dx),var(--dy));opacity:.15}}
 @keyframes vwob{50%{transform:scale(1.06,.95)}}
-.vbub.pop{animation:none;pointer-events:none}
-.vbub.pop img{animation:vpop .28s ease-out forwards}
-@keyframes vpop{to{transform:scale(1.6);opacity:0}}
+.vbub{position:absolute;left:0;top:0;z-index:7;border:0;padding:0;background:none;cursor:pointer;line-height:0;will-change:transform}
+.vbub:hover img{transform:scale(1.08)}
+.vbub.pop{pointer-events:none}
+.vdrop{position:absolute;z-index:7;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#BFE3EA;box-shadow:0 0 0 1px #5AA6B8;pointer-events:none;animation:vdrop .42s ease-out forwards}
+@keyframes vdrop{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.vbub.pop img{animation:vpop .26s ease-out forwards}
+@keyframes vpop{0%{transform:scale(1)}35%{transform:scale(1.18,.86)}100%{transform:scale(1.7);opacity:0}}
 .v-rawrndry .river{left:0;right:0;bottom:0;height:9%;background:#8FA9B8}
 .v-rawrndry .river i{position:absolute;left:10%;right:55%;top:40%;height:3px;border-radius:2px;background:#C8D7DF;animation:vflow 3s linear infinite}
 @keyframes vflow{50%{transform:translateX(30px)}}
@@ -216,12 +229,27 @@ body.list .desk{display:none}
 .v-stiffnt .w2{right:5%;bottom:7%;width:66%;transform:rotate(1.5deg)}
 .detail{position:relative}
 .detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-.detail .vsteven.held{cursor:grabbing;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
+/* Root cause of the lag and the trail: moving left/top with a drop-shadow filter repaints every frame. Rule: move with transform, drop the filter while dragging. */
+.detail .vsteven.held{cursor:grabbing;filter:none;will-change:transform}
 .detail .vsteven img{display:block;width:96px;height:auto;transform-origin:50% 100%;pointer-events:none}
 .detail .vsteven.held img{width:56px}
 .detail .vsteven.sq img{animation:vsq .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes vsq{30%{transform:scale(1.12,.78)}}
 
+/* windows and cards that show everything up front */
+.win.flat .wbody,.item.flat{cursor:default}
+.win.flat .stage{height:90px}
+.win.flat .mot{transform:scale(1.8)}
+.flatbody p{margin:12px 0 0;font-size:14px;line-height:1.5;color:#D6D6D6}
+.flatbody .role{color:var(--dim)}
+.flatbody .links,.item.flat .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;font-family:var(--mono);font-size:13px}
+.flatbody .links a{color:var(--c);text-decoration:none}
+.flatbody .links a:hover{text-decoration:underline}
+.win.flat .tags{margin-top:10px}
+.wip{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;font-family:var(--mono);font-size:11px;color:#FEBC2E}
+.wip::before{content:'';width:7px;height:7px;border-radius:50%;background:#FEBC2E;animation:wipb 1.6s ease-in-out infinite}
+@keyframes wipb{50%{opacity:.3}}
+.item .wip{margin:0}
 /* motifs */
 .nod{transform-origin:50% 90%}
 .play .nod,.win:hover .nod,.item:hover .nod{animation:nod .9s ease-in-out}
@@ -256,7 +284,16 @@ body.list .desk{display:none}
 
 /* Steven */
 .steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
-.win.max .steven{display:none}
+.win.max .steven,.win.max .wcharm,.win.max .wdino{display:none}
+.wcharm{position:absolute;right:54px;bottom:-52px;width:46px;height:auto;z-index:2;cursor:pointer;transform-origin:42% 0;animation:vsw 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
+.wdino{position:absolute;right:-30px;bottom:-40px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
+.wdino img{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.wdino:hover{transform:rotate(-8deg) translate(-4px,-6px)}
+.wdino.puff img{animation:wob .5s}
+.wbub{position:absolute;right:52px;bottom:42px;z-index:3;width:30px;height:30px;background:url(assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
+@keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
+.more.nudge{animation:nudge .7s ease-in-out}
+@keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
 .steven.poked .stv{animation:wob .5s}
 .steven .stv{display:block;transform-origin:50% 100%}
 .win.dragging .steven .stv{transform:rotate(-8deg)}
@@ -473,7 +510,7 @@ body.list footer{display:flex}
       text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
       role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
       tags:['iOS','Swift','Haptics','Game'],
-      links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img src="assets/rawrndry-icon.webp" alt="">Get it on the App Store ↗</a>'],
+      links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img src="assets/rawrndry-icon.webp" alt="" width="64" height="64"><span><b>Get it on the App Store ↗</b></span></a>'],
       chips:[['Live on the App Store','#6B3F22','#F5E9D2'],['Blow on the mic to dry','#7C9A5A','#FFFFFF'],['Haptic scrubbing','#8FA9B8','#14232B']] },
     oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', meta:'Software Engineer 2 · Oracle Cloud Infrastructure · Jun 2023 – Sep 2025 · Guadalajara', m:'drop', c:C.orange, note:262,
       short:'Full stack on an OCI observability service. Cut critical page loads from over a minute to seconds.',
@@ -514,28 +551,29 @@ body.list footer{display:flex}
       text:'Kids "collect" fruits with the camera and unlock content on topics like color theory and the water cycle, for curiosity-driven learning.',
       role:'<b>Integrated</b> the CoreML-based machine learning model.',
       tags:['iOS','CoreML','AI/ML','Hackathon'] },
-    perficient:{ title:'Perficient', bar:'Partnership', meta:'College partnership project', m:'dot', c:C.pink, note:698,
+    perficient:{ title:'Perficient', bar:'Partnership', meta:'College partnership project', m:'dot', c:C.pink, note:698, flat:true,
       short:'An AI assistant connected to Outlook and Jira.',
       text:'An AI assistant connected to Outlook and Jira, with OCR for an HR use case.',
       tags:['AI/ML'] },
-    grapher:{ title:'Electromagnetism grapher', bar:'Matlab', meta:'Matlab · class project', m:'dot', c:C.pink, note:740,
+    grapher:{ title:'Electromagnetism grapher', bar:'Matlab', meta:'Matlab · class project', m:'dot', c:C.pink, note:740, flat:true, wip:true,
       short:'An app that graphs a function, for an electromagnetism class.',
       text:'An app that graphs a function, for an electromagnetism class.', tags:['Matlab'] },
-    syntax:{ title:'Syntax highlighter', bar:'Class project', meta:'Class project', m:'dot', c:C.pink, note:784,
+    syntax:{ title:'Syntax highlighter', bar:'Class project', meta:'Class project', m:'dot', c:C.pink, note:784, flat:true, wip:true,
       short:'A syntax highlighter written in a functional language.',
       text:'A syntax highlighter written in a functional language.', tags:['Functional'] },
-    paper:{ title:'Student dropout', bar:'Dec 2024', meta:'Research in Computing Science · vol. 153, no. 12 · Dec 2024', m:'tree', c:C.lime, note:880,
+    paper:{ title:'Student dropout', bar:'Dec 2024', meta:'Research in Computing Science · vol. 153, no. 12 · Dec 2024', m:'tree', c:C.lime, note:880, flat:true,
       full:'Predicting university student dropout',
       short:'Machine-learning models on extracurricular participation as a factor in dropout.',
       text:'Machine-learning models (SVM, decision trees, random forests) on extracurricular participation as a factor in dropout at Tec de Monterrey.',
       tags:['AI/ML','Research','Education'],
       links:[`<a href="${PAPER}" target="_blank" rel="noopener">Read the paper ↗</a>`] },
-    me:{ title:'Me', bar:'Mexico', meta:'English (fluent) · Spanish (native)', m:'me', c:C.accent, note:349, nofilter:true,
+    me:{ title:'Me', bar:'Mexico', meta:'English (fluent) · Spanish (native)', m:'me', c:C.accent, note:349, nofilter:true, flat:true,
       short:'Mexican. Tec de Monterrey, then Oracle Cloud Infrastructure, now the Apple Developer Academy in Bali.',
       paras:['Mexican. Software engineer from Tec de Monterrey, then Oracle Cloud Infrastructure, now finishing the Apple Developer Academy in Bali.',
-             'I dance, draw, explore, and learn whatever I can: languages, movies, and other cultures and what we have in common. I watch a lot of animation, and I built a cinema in my room with a projector and a soundbar.'],
+             ],
+      extra:['I dance, draw, explore, and learn whatever I can: languages, movies, and other cultures and what we have in common. I watch a lot of animation, and I built a cinema in my room with a projector and a soundbar.'],
       tags:[] },
-    contact:{ title:'Contact', bar:'say hi', meta:'Email, LinkedIn and resume', m:'mail', c:C.accent, note:392, nofilter:true,
+    contact:{ title:'Contact', bar:'say hi', meta:'Email, LinkedIn and resume', m:'mail', c:C.accent, note:392, nofilter:true, flat:true,
       short:'eunisantos218@gmail.com · LinkedIn · Resume (PDF)',
       links:['<a href="mailto:eunisantos218@gmail.com">eunisantos218@gmail.com</a>',
              '<a href="https://www.linkedin.com/in/eunice-santos-galindo/" target="_blank" rel="noopener">LinkedIn ↗</a>',
@@ -543,6 +581,14 @@ body.list footer{display:flex}
       tags:[] }
   };
   Object.keys(ITEMS).forEach(k => ITEMS[k].id = k);
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.more.fun'); if (!b) return;
+    e.stopPropagation();
+    const x = b.previousElementSibling, open = x.hidden;
+    x.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'less ↑' : 'fun facts ↓';
+    tone(open ? 523 : 392);
+  }, true);
 
   // dock: what each icon opens on the desktop
   const DOCK = [
@@ -579,7 +625,8 @@ body.list footer{display:flex}
     it.text ? `<p>${it.text}</p>` : '',
     it.paras ? it.paras.map(p => `<p>${p}</p>`).join('') : '',
     it.pts ? `<ul class="pts">${it.pts.map(p => `<li>${p}</li>`).join('')}</ul>` : '',
-    it.role ? `<p class="role">${it.role}</p>` : ''
+    it.role ? `<p class="role">${it.role}</p>` : '',
+    it.extra ? `<div class="extra" hidden>${it.extra.map(p => `<p>${p}</p>`).join('')}</div><button class="more fun" aria-expanded="false">fun facts ↓</button>` : ''
   ].join('');
   // The full-screen detail: the only place with the complete text. Windows and list cards show the short line.
   const detailHtml = (it, titleId) => `
@@ -596,16 +643,27 @@ body.list footer{display:flex}
         </div>
         ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
         ${it.id === 'rawrndry' ? '<button class="vdino" aria-pressed="false" aria-label="The dinosaur. Click to start or stop the bubbles."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
-        ${it.id === 'charmz' ? '<img class="vcharm" src="assets/charmz-c.webp" alt="Charmz logo. Grab it and let go." width="84" height="111" draggable="false">' : ''}
+        ${it.id === 'charmz' ? '<img class="vcharm swing" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="84" height="111" draggable="false">' : ''}
       </div>`;
 
   // =================== sound ===================
   let soundOn = false, ctx = null;
   const soundBtn = $('#soundBtn');
+  // Root cause of sound going quiet: the browser suspends (or Safari "interrupts") the AudioContext after the tab
+  // sleeps, or closes it when the page comes back from the back/forward cache; we kept scheduling into a stopped clock.
+  // Rule: before every sound, make sure the context exists, isn't closed, and is running.
+  function audio() {
+    if (!ctx || ctx.state === 'closed') ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (soundOn && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true));
+  addEventListener('pageshow', () => { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
   function tone(f, delay) {
     if (!soundOn || !f) return;
     try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      audio();
       const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + (delay || 0);
       o.type = 'triangle'; o.frequency.value = f;
       g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
@@ -634,20 +692,23 @@ body.list footer{display:flex}
   let current = null, z = 10, maxed = null;
 
   function winHtml(it, mode) {
-    return `<article class="win ${mode} enter" data-id="${it.id}" style="--c:${it.c}" aria-labelledby="t-${it.id}">
+    return `<article class="win ${mode} enter${it.flat ? ' flat' : ''}" data-id="${it.id}" style="--c:${it.c}" aria-labelledby="t-${it.id}">
       <div class="bar">
         <button class="light r" aria-label="Close ${esc(it.title)} details"></button>
         <button class="light y" tabindex="-1" aria-hidden="true"></button>
-        <button class="light g" aria-label="Open ${esc(it.title)}" aria-expanded="false"></button>
+        ${it.flat ? '<button class="light g" disabled aria-label="Nothing more to open"></button>' : `<button class="light g" aria-label="Open ${esc(it.title)}" aria-expanded="false"></button>`}
         <span class="t" id="t-${it.id}">${it.title}</span><span class="m">${it.bar}</span>
       </div>
       <div class="wbody">
         <div class="stage"><span class="mot">${MOTIF[it.m]}</span></div>
-        <p class="wline">${it.short}</p>
+        ${it.flat ? `<div class="flatbody">${bodyHtml(it)}${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}</div>` : `<p class="wline">${it.short}</p>`}
+        ${it.wip ? '<span class="wip">update in progress</span>' : ''}
         ${tagsHtml(it.tags, mode === 'compact' ? 3 : 4)}
-        <button class="more">more →</button>
+        ${it.flat ? '' : '<button class="more">more →</button>'}
       </div>
-      ${detailHtml(it)}
+      ${it.flat ? '' : detailHtml(it)}
+      ${it.id === 'charmz' ? '<img class="wcharm swing" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="46" height="61" draggable="false">' : ''}
+      ${it.id === 'rawrndry' ? '<button class="wdino" aria-label="Poke the dino"><img src="assets/rawrndry-dino.webp" alt="" width="78" height="98" draggable="false"></button>' : ''}
       ${it.id === 'stiffnt' ? `<button class="steven" aria-label="Poke Steven the cat">
         <img class="stv" src="assets/steven-carried.png" alt="" width="40" height="57" draggable="false">
         <span class="bubble" aria-live="polite"></span></button>` : ''}
@@ -718,13 +779,13 @@ body.list footer{display:flex}
     const it = ITEMS[w.dataset.id];
     w.addEventListener('pointerdown', () => front(w));
     w.addEventListener('pointerenter', () => { if (!maxed) tone(it.note); });
-    w.querySelector('.light.g').addEventListener('click', e => { e.stopPropagation(); maxed === w ? restore() : maximize(w); });
+    w.querySelector('.light.g').addEventListener('click', e => { e.stopPropagation(); if (it.flat) { nope(w); return; } maxed === w ? restore() : maximize(w); });
     // Red light: closes the full-screen view (Mac convention); on a normal window it can't close, so it shakes.
     w.querySelector('.light.r').addEventListener('click', e => { e.stopPropagation(); maxed === w ? restore() : nope(w); });
     w.querySelector('.light.y').addEventListener('click', e => { e.stopPropagation(); nope(w); });
-    w.querySelector('.wbody').addEventListener('click', e => { if (!e.target.closest('a')) maximize(w); });
+    w.querySelector('.wbody').addEventListener('click', e => { if (!it.flat && !e.target.closest('a')) maximize(w); });
     const bar = w.querySelector('.bar');
-    bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) maxed === w ? restore() : maximize(w); });
+    bar.addEventListener('dblclick', e => { if (it.flat || e.target.closest('button')) return; maxed === w ? restore() : maximize(w); });
     bar.addEventListener('pointerdown', e => {
       if (isPhone() || maxed || e.target.closest('button')) return;
       e.preventDefault(); bar.setPointerCapture(e.pointerId); w.classList.add('dragging');
@@ -768,17 +829,22 @@ body.list footer{display:flex}
     const dx = e.clientX - br.left, dy = e.clientY - br.top, x0 = e.clientX, y0 = e.clientY;
     let moved = false;
     b.setPointerCapture(e.pointerId);
+    let bx = 0, by = 0, tx = 0, ty = 0, raf = 0;
     const move = ev => {
       if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
-      if (!moved) { moved = true; b.classList.add('held'); img.src = 'assets/steven-carried.png'; tone(330); }
+      if (!moved) {
+        moved = true; b.classList.add('held'); img.src = 'assets/steven-carried.png'; tone(330);
+        bx = b.offsetLeft; by = b.offsetTop;
+        b.style.left = bx + 'px'; b.style.top = by + 'px'; b.style.right = 'auto'; b.style.bottom = 'auto';
+      }
       const w = b.offsetWidth, h = b.offsetHeight;
-      b.style.right = 'auto'; b.style.bottom = 'auto';
-      b.style.left = Math.max(minX, Math.min(r.width - w - 8, ev.clientX - r.left - w / 2)) + 'px';
-      b.style.top = Math.max(8, Math.min(r.height - h - 8, ev.clientY - r.top - 12)) + 'px';
+      tx = Math.max(minX, Math.min(r.width - w - 8, ev.clientX - r.left - w / 2)) - bx;
+      ty = Math.max(8, Math.min(r.height - h - 8, ev.clientY - r.top - 12)) - by;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; b.style.transform = `translate3d(${tx}px,${ty}px,0)`; });
     };
     const up = () => {
       b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
-      if (moved) { b.classList.remove('held'); img.src = 'assets/steven-stretch.webp'; tone(392, 0); }
+      if (moved) { cancelAnimationFrame(raf); raf = 0; b.style.left = (bx + tx) + 'px'; b.style.top = (by + ty) + 'px'; b.style.transform = ''; b.classList.remove('held'); img.src = 'assets/steven-stretch.webp'; tone(392, 0); }
       else { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
     };
     b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
@@ -789,55 +855,166 @@ body.list footer{display:flex}
     if (isPhone()) { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
   });
 
-  // Charmz C in the open window: grab it, pull, let go, it swings back (a damped spring)
-  document.addEventListener('pointerdown', e => {
-    const c = e.target.closest('.vcharm'); if (!c) return;
-    e.preventDefault(); e.stopPropagation();
-    const r = c.getBoundingClientRect(), ox = r.left + r.width * .42, oy = r.top;
-    let a = 0, v = 0; c.classList.add('held'); c.setPointerCapture(e.pointerId); tone(523);
-    const ang = ev => Math.max(-70, Math.min(70, Math.atan2(ox - ev.clientX, ev.clientY - oy) * 180 / Math.PI));
-    const move = ev => { a = ang(ev); c.style.transform = `rotate(${a}deg)`; };
-    const up = () => {
-      c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.style.transform = ''; c.classList.remove('held'); return; }
-      tone(659, 0.05);
-      const step = () => {
-        v += -a * 0.06; v *= 0.94; a += v;
-        if (Math.abs(a) < 0.3 && Math.abs(v) < 0.3) { c.style.transform = ''; c.classList.remove('held'); return; }
-        c.style.transform = `rotate(${a}deg)`; requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-  });
-
-  // Rawrndry dino: click to start bubbles, click again to stop; click a bubble to pop it
-  let bubbleTimer = null;
-  function stopBubbles(d) { clearInterval(bubbleTimer); bubbleTimer = null; if (d) d.setAttribute('aria-pressed', 'false'); }
+  // Hanging charms (Charmz C on the desktop window and in the open view): click = a swing,
+  // and the cursor brushing past pushes it along (sweep left past it, it swings left).
+  // Bug found: grab-and-drag on the open C felt weird (it jumped to the pointer angle). Rule: never drag it; only kick it.
+  const swings = new Map(); let swRaf = 0, lastMx = null, lastMy = null;
+  function swStep() {
+    swRaf = 0;
+    for (const [el, s] of swings) {
+      s.v += -s.a * 0.045; s.v *= 0.955; s.a = Math.max(-65, Math.min(65, s.a + s.v));
+      if (Math.abs(s.a) < 0.25 && Math.abs(s.v) < 0.25) { el.style.transform = ''; el.classList.remove('live'); swings.delete(el); continue; }
+      el.style.transform = `rotate(${s.a}deg)`;
+    }
+    if (swings.size) swRaf = requestAnimationFrame(swStep);
+  }
+  function kick(el, imp) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let s = swings.get(el);
+    if (!s) { s = { a: 0, v: 0 }; swings.set(el, s); el.classList.add('live'); }
+    s.v += imp; if (!swRaf) swRaf = requestAnimationFrame(swStep);
+  }
+  document.addEventListener('pointermove', e => {
+    const mvx = lastMx === null ? 0 : e.clientX - lastMx, mvy = lastMy === null ? 0 : e.clientY - lastMy;
+    lastMx = e.clientX; lastMy = e.clientY;
+    if (Math.hypot(mvx, mvy) < 1 || Math.hypot(mvx, mvy) > 200) return;
+    document.querySelectorAll('.swing').forEach(el => {
+      const r = el.getBoundingClientRect(); if (!r.width) return;
+      const cx = r.left + r.width / 2, dx = cx - e.clientX;
+      const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10, near = Math.abs(dx) < r.width / 2 + 34;
+      if (!inY || !near) return;
+      const f = 1 - Math.abs(dx) / (r.width / 2 + 34);
+      kick(el, Math.max(-2, Math.min(2, -mvx * 0.15)) * f);   // carried along the cursor's motion (positive angle = bottom swings left)
+    });
+  }, { passive: true });
+  let swDir = 1;
+  document.addEventListener('pointerdown', e => { if (e.target.closest('.swing, .wdino')) e.stopPropagation(); }, true);
   document.addEventListener('click', e => {
-    const pop = e.target.closest('.vbub');
-    if (pop) { e.stopPropagation(); pop.classList.add('pop'); tone(700 + Math.random() * 500); setTimeout(() => pop.remove(), 300); return; }
+    const c = e.target.closest('.swing'); if (!c) return;
+    e.stopPropagation(); e.preventDefault();
+    swDir = -swDir; kick(c, swDir * 9); tone(523); tone(659, 0.07);
+    nudgeMore(c);
+  }, true);
+  // After you play with a window's toy, its "more →" wiggles: there's more to see.
+  function nudgeMore(el) {
+    const w = el.closest('.win'); if (!w || w.classList.contains('max')) return;
+    const m = w.querySelector('.more'); if (!m) return;
+    m.classList.remove('nudge'); void m.offsetWidth; m.classList.add('nudge');
+  }
+  // Rawrndry dino on the desktop window: click and it blows one bubble that floats off and pops.
+  document.addEventListener('click', e => {
+    const d = e.target.closest('.wdino'); if (!d) return;
+    e.stopPropagation(); e.preventDefault();
+    d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff');
+    const b = document.createElement('span'); b.className = 'wbub';
+    b.style.setProperty('--dx', -(30 + Math.random() * 40) + 'px');
+    d.parentElement.appendChild(b);
+    b.addEventListener('animationend', () => b.remove());
+    tone(440); tone(660, 0.1); setTimeout(() => popSound(), 1500);
+    nudgeMore(d);
+  }, true);
+
+  // Rawrndry dino: click to start bubbles, click again to stop.
+  // Bubbles float up slowly, a quick swipe pushes them, and they pop the moment you press one (squash, burst, droplets, a "pop").
+  let bubbleTimer = null, bubbleRaf = 0;
+  const bubbles = [];
+  // Bug found: pushing bubbles away whenever the cursor came near meant they always fled, so you could never pop one.
+  // Rule: only a quick swipe pushes; a slow approach leaves them still (and slows the one under you) so you can pop it.
+  const cursor = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+  function stopBubbles(d) { clearInterval(bubbleTimer); bubbleTimer = null; if (d) d.setAttribute('aria-pressed', 'false'); }
+  function popSound() {
+    if (!soundOn) return;
+    try {
+      const c = audio(), t = c.currentTime;
+      const n = c.createBuffer(1, c.sampleRate * 0.06, c.sampleRate), d = n.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 1400; bp.Q.value = 1.2;
+      g.gain.value = 0.5; src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+      const o = c.createOscillator(), og = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(900 + Math.random() * 500, t); o.frequency.exponentialRampToValueAtTime(220, t + 0.09);
+      og.gain.setValueAtTime(0.18, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.11);
+    } catch (e) {}
+  }
+  function popBubble(bb) {
+    if (bb.popped) return;
+    bb.popped = true; popSound();
+    const el = bb.el, box = el.parentElement, cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+    el.classList.add('pop');
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + Math.random() * .4, dist = bb.s * (.55 + Math.random() * .35);
+      const dr = document.createElement('span'); dr.className = 'vdrop';
+      dr.style.left = cx + 'px'; dr.style.top = cy + 'px';
+      dr.style.setProperty('--x', Math.cos(a) * dist + 'px'); dr.style.setProperty('--y', Math.sin(a) * dist + 'px');
+      box.appendChild(dr); setTimeout(() => dr.remove(), 420);
+    }
+    setTimeout(() => { el.remove(); const i = bubbles.indexOf(bb); if (i >= 0) bubbles.splice(i, 1); }, 260);
+  }
+  function stepBubbles() {
+    bubbleRaf = 0;
+    const now = performance.now();
+    for (const bb of bubbles.slice()) {
+      if (bb.popped) continue;
+      const box = bb.el.parentElement;
+      if (!box || !box.closest('.max, .sheet.on')) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+      const r = box.getBoundingClientRect(), cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+      const mx = cursor.x - r.left, my = cursor.y - r.top, dx = cx - mx, dy = cy - my, dist = Math.hypot(dx, dy), reach = bb.s * .5 + 70;
+      if (dist < bb.s * .5 + 6 && Math.hypot(cursor.vx, cursor.vy) < 6) { bb.vx *= 0.8; bb.vy *= 0.8; }  // hovering: it slows under you
+      bb.vx += Math.sin(now / 900 + bb.phase) * 0.012;                  // gentle sway
+      bb.vy += (-0.32 - bb.vy) * 0.02;                                   // slow rise
+      bb.vx *= 0.96; bb.vy *= 0.97;
+      bb.x += bb.vx; bb.y += bb.vy;
+      if (bb.x < 0) { bb.x = 0; bb.vx = Math.abs(bb.vx) * .6; }
+      if (bb.x > box.clientWidth - bb.s) { bb.x = box.clientWidth - bb.s; bb.vx = -Math.abs(bb.vx) * .6; }
+      if (bb.y < -bb.s) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+      bb.el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+    }
+    if (bubbles.length) bubbleRaf = requestAnimationFrame(stepBubbles);
+  }
+  // Bug found: popping on 'click' failed because a click needs press and release on the same element,
+  // and the bubble floats away in between. Rule: pop on pointerdown, the instant you touch it.
+  document.addEventListener('pointerdown', e => {
+    const p = e.target.closest('.vbub'); if (!p) return;
+    e.stopPropagation(); e.preventDefault();
+    const bb = bubbles.find(x => x.el === p); if (bb) popBubble(bb);
+  }, true);
+  document.addEventListener('pointermove', e => {
+    cursor.vx = e.clientX - cursor.x; cursor.vy = e.clientY - cursor.y;
+    if (Math.abs(cursor.vx) > 300 || Math.abs(cursor.vy) > 300) cursor.vx = cursor.vy = 0;  // first move / jump
+    cursor.x = e.clientX; cursor.y = e.clientY;
+    const speed = Math.hypot(cursor.vx, cursor.vy);
+    if (speed < 8) return;                                                // slow approach: no push, so you can pop them
+    for (const bb of bubbles) {                                           // quick swipe: carried along the cursor's path
+      if (bb.popped || !bb.el.parentElement) continue;
+      const r = bb.el.parentElement.getBoundingClientRect();
+      const ex = cursor.x - r.left, ey = cursor.y - r.top, k = Math.max(0, Math.min(1,  // closest point on this move's segment
+        ((bb.x + bb.s / 2 - ex + cursor.vx) * cursor.vx + (bb.y + bb.s / 2 - ey + cursor.vy) * cursor.vy) / (speed * speed)));
+      const px = ex - cursor.vx + cursor.vx * k, py = ey - cursor.vy + cursor.vy * k;
+      const d = Math.hypot(bb.x + bb.s / 2 - px, bb.y + bb.s / 2 - py), reach = bb.s * .5 + 50;
+      if (d < reach) { const f = (1 - d / reach) * Math.min(speed, 60) * 0.2; bb.vx += cursor.vx / speed * f; bb.vy += cursor.vy / speed * f; }
+    }
+  }, { passive: true });
+  document.addEventListener('click', e => {
+    if (e.target.closest('.vbub')) { e.stopPropagation(); return; }
     const d = e.target.closest('.vdino'); if (!d) return;
     e.stopPropagation();
     if (d.getAttribute('aria-pressed') === 'true') { stopBubbles(d); tone(262); return; }
     stopBubbles(); d.setAttribute('aria-pressed', 'true'); tone(330); tone(440, 0.08);
     const box = d.parentElement;
     const blow = () => {
-      if (!box.isConnected || !box.closest('.max, .sheet.on')) { stopBubbles(d); box.querySelectorAll('.vbub').forEach(x => x.remove()); return; }
-      if (box.querySelectorAll('.vbub').length > 14) return;
-      const s = 34 + Math.random() * 46, b = document.createElement('button');
-      b.className = 'vbub'; b.setAttribute('aria-label', 'Pop the bubble');
-      b.style.width = s + 'px';
-      b.style.left = (box.clientWidth - 150 + Math.random() * 60) + 'px';
-      b.style.top = (box.clientHeight - 170 + Math.random() * 40) + 'px';
-      b.style.setProperty('--dx', -(120 + Math.random() * (box.clientWidth * .5)) + 'px');
-      b.style.setProperty('--dy', -(box.clientHeight * (.55 + Math.random() * .4)) + 'px');
-      b.style.setProperty('--t', (5 + Math.random() * 4) + 's');
-      b.innerHTML = '<img src="assets/bubble.webp" alt="">';
-      b.addEventListener('animationend', ev => { if (ev.target === b) b.remove(); });
-      box.appendChild(b);
+      if (!box.isConnected || !box.closest('.max, .sheet.on')) { stopBubbles(d); return; }
+      if (bubbles.filter(x => !x.popped).length >= 12) return;
+      const s = 38 + Math.random() * 46, el = document.createElement('button');
+      el.className = 'vbub'; el.setAttribute('aria-label', 'Pop the bubble'); el.style.width = s + 'px';
+      el.innerHTML = '<img src="assets/bubble.webp" alt="">';
+      const bb = { el, s, x: box.clientWidth - 150 - Math.random() * 50, y: box.clientHeight - 140 - Math.random() * 30,
+                   vx: -(0.4 + Math.random() * 0.6), vy: -(0.2 + Math.random() * 0.3), phase: Math.random() * 6 };
+      el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+      box.appendChild(el); bubbles.push(bb);
+      if (!bubbleRaf) bubbleRaf = requestAnimationFrame(stepBubbles);
     };
-    blow(); bubbleTimer = setInterval(blow, 650);
+    blow(); bubbleTimer = setInterval(blow, 1100);
   });
 
   // =================== keys ===================
@@ -857,19 +1034,20 @@ body.list footer{display:flex}
       <div class="ghead"><span class="bar2"></span><h2>${s.title}</h2></div>
       <div class="grid">
         ${s.items.map(k => { const it = ITEMS[k]; return `
-          <article class="item" style="--c:${it.c}" data-tags="${it.nofilter ? '*' : it.tags.join('|')}" data-note="${it.note}">
+          <article class="item${it.flat ? ' flat' : ''}" style="--c:${it.c}" data-tags="${it.nofilter ? '*' : it.tags.join('|')}" data-note="${it.note}">
             <div class="itop" data-id="${k}"><span class="mini">${MOTIF[it.m]}</span>
               <div><h3>${it.full || it.title}</h3><span class="meta">${it.meta}</span></div></div>
-            <p>${it.short}</p>
+            ${it.flat ? bodyHtml(it) + (it.links ? `<div class="links">${it.links.join('')}</div>` : '') : `<p>${it.short}</p>`}
+            ${it.wip ? '<span class="wip">update in progress</span>' : ''}
             ${tagsHtml(it.tags)}
-            <button class="more" style="--c:${it.c}" aria-label="More about ${esc(it.full || it.title)}">more →</button>
+            ${it.flat ? '' : `<button class="more" style="--c:${it.c}" aria-label="More about ${esc(it.full || it.title)}">more →</button>`}
           </article>`; }).join('')}
       </div>
       <p class="empty" hidden>Nothing here with this tag.</p>
     </section>`).join('');
   document.querySelectorAll('.item').forEach(el => {
     el.addEventListener('pointerenter', () => tone(+el.dataset.note));
-    el.addEventListener('click', e => { if (!e.target.closest('a')) openSheet(el.querySelector('.itop').dataset.id, el); });
+    if (!el.classList.contains('flat')) el.addEventListener('click', e => { if (!e.target.closest('a')) openSheet(el.querySelector('.itop').dataset.id, el); });
   });
 
   // =================== list detail sheet ===================
