@@ -13,10 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0A0A; --panel:#151515; --panel2:#111; --line:#262626; --ink:#EDEDED; --dim:#A3A3A3; --faint:#707070;
+  --bg:#0A0A0A; --panel:#151515; --ink:#EDEDED; --dim:#A3A3A3; --faint:#707070;
   --pink:#FF3D7F; --lime:#E8FF4F; --blue:#6B93FF; --orange:#FF8A00; --teal:#2FD3C0;
   --accent:var(--pink);
   --sans:'Space Grotesk',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,52 +27,238 @@ a:hover{color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button{font:inherit;color:inherit}
 .mono{font-family:var(--mono)}
-.ph{font-family:var(--mono);font-size:.85em;color:var(--faint);border:1px dashed #3a3a3a;border-radius:6px;padding:0 5px;white-space:nowrap}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:999}
+.blink{animation:bl 1s steps(1) infinite;color:var(--accent)}
+@keyframes bl{50%{opacity:0}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:2000}
 .skip:focus{left:8px}
 
-/* menu bar */
-.menubar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:20px;height:34px;padding:0 18px;background:rgba(20,20,20,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #222;font-family:var(--mono);font-size:12px}
+/* ---------- menu bar ---------- */
+.menubar{position:sticky;top:0;z-index:1500;display:flex;align-items:center;gap:18px;height:34px;padding:0 18px;background:rgba(20,20,20,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #222;font-family:var(--mono);font-size:12px}
 .menubar .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
-.menubar strong{font-family:var(--sans);font-size:13px}
-.menubar a{text-decoration:none;color:var(--dim)}
-.menubar a:hover{color:var(--ink)}
-.menubar .grow{flex:1}
-.load{color:var(--faint)}
+.menubar strong{font-family:var(--sans);font-size:13px;white-space:nowrap}
+.menulinks{display:none;gap:16px}
+.menulinks a{text-decoration:none;color:var(--dim)}
+.menulinks a:hover{color:var(--ink)}
+body.list .menulinks{display:flex}
+.grow{flex:1}
+.view{display:flex;border:1px solid #333;border-radius:8px;padding:2px;gap:2px}
+.view button{border:0;background:none;border-radius:6px;padding:2px 10px;font-family:var(--mono);font-size:11px;color:var(--dim);cursor:pointer}
+.view button[aria-pressed="true"]{background:#2A2A2A;color:var(--ink)}
+.load{color:var(--faint);white-space:nowrap}
 .load b{color:var(--accent);font-weight:400}
 .swatches{display:flex;gap:4px;background:none;border:0;padding:6px;cursor:pointer}
 .swatches span{width:10px;height:10px;border-radius:50%}
-.soundbtn{font-family:var(--mono);font-size:11px;border:1px solid #444;border-radius:999px;background:none;padding:3px 10px;cursor:pointer}
+.soundbtn{font-family:var(--mono);font-size:11px;border:1px solid #444;border-radius:999px;background:none;padding:3px 10px;cursor:pointer;white-space:nowrap}
 .soundbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.menulinks{display:flex;gap:16px}
 
-/* desktop */
-.desk{position:relative;height:calc(100vh - 34px);min-height:640px;max-height:900px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.hello{position:absolute;left:40px;bottom:130px;max-width:380px;z-index:2}
+/* ---------- desktop ---------- */
+.desk{position:relative;height:calc(100vh - 34px);height:calc(100dvh - 34px);min-height:600px;overflow:hidden;user-select:none;-webkit-user-select:none}
+body.list .desk{display:none}
+.hello{position:absolute;left:40px;bottom:130px;max-width:380px;z-index:1;pointer-events:none}
 .hello h1{margin:0;font-size:clamp(44px,6vw,72px);line-height:.95;font-weight:700;letter-spacing:-.03em}
 .hello p{margin:14px 0 0;font-size:16px;line-height:1.45;color:#BDBDBD}
-.hint{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--faint)}
-.blink{animation:bl 1s steps(1) infinite;color:var(--accent)}
-@keyframes bl{50%{opacity:0}}
+.hint{margin-top:14px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--faint)}
 
-.win{position:absolute;background:var(--panel);border:1px solid #2A2A2A;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);transition:box-shadow .2s}
-.win.top{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
-.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #242424;cursor:grab;touch-action:none}
+.win{position:absolute;display:flex;flex-direction:column;background:var(--panel);border:1px solid #2A2A2A;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);
+  transition:left .38s var(--ease),top .38s var(--ease),width .38s var(--ease),height .38s var(--ease),box-shadow .2s,opacity .25s}
+.win.dragging{transition:box-shadow .2s}
+.win.top{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.win.enter{animation:pop .42s var(--ease) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.92)}}
+.win.nope{animation:nope .4s}
+@keyframes nope{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+.bar{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid #242424;cursor:grab;touch-action:none;flex:none}
 .bar:active{cursor:grabbing}
-.light{width:11px;height:11px;border-radius:50%}
-.bar .t{margin-left:10px;font-weight:700;font-size:14px}
-.bar .m{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
-.wbody{padding:12px}
+.light{width:12px;height:12px;border-radius:50%;border:0;padding:0;flex:none;position:relative;cursor:default;font-size:9px;line-height:12px;font-weight:700;color:rgba(0,0,0,.55)}
+.light.r{background:#FF5F57}.light.y{background:#FEBC2E}.light.g{background:#28C840;cursor:pointer}
+.bar:hover .light.g::after{content:'+';position:absolute;inset:0;text-align:center}
+.win.flat .light.g{background:#4A4A4A;cursor:default}
+.win.flat .bar:hover .light.g::after{content:none}
+.flatbody .more.fun,.item.flat .more.fun{margin-top:8px}
+.win.max .bar:hover .light.g::after{content:'–'}
+.win.max .light.r,.sheet .light.r{cursor:pointer}
+.win.max .bar:hover .light.r::after,.sheet .bar:hover .light.r::after{content:'×';position:absolute;inset:0;text-align:center;font-size:11px;line-height:11px}
+.bar .t{margin-left:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.bar .m{margin-left:auto;padding-left:10px;font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.wbody{padding:12px;cursor:pointer;flex:1}
 .stage{position:relative;height:150px;border-radius:8px;background:#0E0E0E;border:1px solid #222;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--c)}
-.stage .ph{position:absolute;right:8px;bottom:6px;border:0;font-size:10px}
-.wline{margin:12px 0 8px;font-size:14px;line-height:1.4;color:#D6D6D6}
+.mot{display:flex;align-items:center;justify-content:center;transform:scale(2.6)}
+.win.solo .stage{height:190px}
+.win.solo .mot{transform:scale(3.2)}
+.win.compact .stage{height:78px}
+.win.compact .mot{transform:scale(1.6)}
+.wline{margin:12px 0 10px;font-size:14px;line-height:1.4;color:#D6D6D6}
+.win.compact .wline{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
 .tags li{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid #333;color:#BDBDBD}
-.wlink{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--c)}
+.more{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--c);background:none;border:0;padding:0;cursor:pointer}
+.more:hover{text-decoration:underline}
 
+/* maximized */
+.detail{display:none}
+.win.max{left:16px!important;top:16px!important;width:calc(100% - 32px)!important;height:calc(100% - 132px);z-index:900!important}
+.win.max .wbody{display:none}
+.win.max .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px;flex:1;min-height:0}
+.win .detail .stage{height:auto;min-height:0}
+.win.max .detail .mot{transform:scale(5)}
+.dtext{overflow:auto;padding-right:6px;user-select:text;-webkit-user-select:text}
+.dtext h2{margin:0;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em;line-height:1}
+.dtext .meta{display:block;margin:10px 0 18px;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.6}
+.dtext p,.dtext li{font-size:16px;line-height:1.6;color:#D6D6D6}
+.dtext p{margin:0 0 14px}
+.dtext ul.pts{margin:0 0 14px;padding-left:20px}
+.dtext .role{font-size:15px;color:var(--dim)}
+.dtext .role b{color:var(--ink);font-weight:500}
+.dtext .tags{margin:6px 0 18px}
+.dtext .tags li{font-size:11px;line-height:normal}
+.dtext .links{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.dtext .links a{font-family:var(--mono);font-size:14px;color:var(--c);text-decoration:none}
+.dtext .links a:hover{text-decoration:underline}
+/* list view: full-screen sheet with the same detail */
+.sheet{position:fixed;inset:50px 16px 16px;z-index:1400;display:none;flex-direction:column;background:var(--panel);border:1px solid #2A2A2A;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.sheet.on{display:flex;animation:pop .35s var(--ease)}
+.sheet .bar{cursor:default}
+.sheet .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px;flex:1;min-height:0}
+.sheet .detail .mot{transform:scale(5)}
+.sheet .detail .stage{height:auto;min-height:0}
+.scrim{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.6);display:none}
+.scrim.on{display:block}
+.desk.has-max .win:not(.max){opacity:.18;pointer-events:none}
+
+/* ===== project worlds in the full-screen detail (round 4) ===== */
+.stage.vibe{display:block;border:0;border-radius:10px}
+.vibe>*{position:absolute}
+.dtext .hlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin:0 0 24px}
+.dtext .hlrow div{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid var(--hc)}
+.dtext .hlrow b{font-size:21px;line-height:1.15;color:var(--hc)}
+.dtext .hlrow b svg{vertical-align:-2px;margin-right:6px}
+.dtext .hlrow small{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--dim)}
+.dtext .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.dtext .chips span{display:inline-block;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.dtext .links a.store{align-self:flex-start;display:inline-flex;align-items:center;gap:0;color:#2A1608;font-family:var(--sans);text-decoration:none}
+.dtext .links a.store span{display:flex;flex-direction:column;gap:2px;margin-left:-14px;padding:10px 20px 10px 28px;border-radius:0 14px 14px 0;background:#E0B07A;box-shadow:4px 5px 0 #6B3F22;transition:transform .2s var(--ease),box-shadow .2s}
+.dtext .links a.store small{font-family:var(--mono);font-size:11px;color:#5A3518}
+.dtext .links a.store b{font-size:19px;line-height:1.1}
+.dtext .links a.store:hover{text-decoration:none;color:#2A1608}
+.dtext .links a.store:hover span{transform:translate(-1px,-1px);box-shadow:5px 6px 0 #6B3F22}
+.dtext .links a.store:hover img{transform:rotate(-2deg) scale(1.04)}
+
+/* Academy: glass apple, Bali sunset */
+.v-academy{background:#0F161C}
+.v-academy .sky{left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#0F161C 0%,#1C2A35 38%,#4A4E58 66%,#B7896A 88%,#EDB98A 100%)}
+.v-academy .sun{left:50%;top:62%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;background:radial-gradient(circle,#FFE3BF 0%,#F6B47F 38%,rgba(246,180,127,0) 70%)}
+.v-academy .sea{left:0;right:0;top:62%;bottom:15%;background:linear-gradient(180deg,#6A6A70 0%,#2C3A44 55%,#1C2830 100%);overflow:hidden}
+.v-academy .glit{position:absolute;left:50%;top:0;width:120px;margin-left:-60px;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,220,180,.55) 0 2px,transparent 2px 9px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);animation:vglit 3s ease-in-out infinite}
+@keyframes vglit{50%{opacity:.5;transform:scaleX(.8)}}
+.v-academy .sand{left:0;right:0;bottom:0;height:15%;background:linear-gradient(180deg,#CDB590,#B99D77)}
+.v-academy .apple{left:50%;top:50%;width:230px;height:240px;margin:-150px 0 0 -115px;transform:scale(1.35);animation:vbob 7s ease-in-out infinite}
+@keyframes vbob{50%{translate:0 -8px}}
+
+/* Oracle: glass tower, cloud, metrics */
+.v-oracle{background:#0B1A33}
+.v-oracle .tower{right:-60px;top:70px;width:420px;bottom:-20px;border-radius:200px 0 0 0;background:#10264A;overflow:hidden;box-shadow:inset 30px 0 60px rgba(0,0,0,.35)}
+.v-oracle .tower i{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
+.v-oracle .tower b{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 54%);animation:vglint 8s ease-in-out infinite}
+@keyframes vglint{50%{transform:translateX(70px)}}
+.v-oracle .cloud{left:20px;top:36px;width:420px;height:200px;animation:vdrift 9s ease-in-out infinite}
+@keyframes vdrift{50%{translate:14px 0}}
+.v-oracle .panel{left:44px;top:200px;width:300px;padding:16px 18px;border-radius:14px;background:rgba(8,20,40,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;color:#D6E1F2}
+.v-oracle .panel .k{font-family:var(--mono);font-size:11px;color:#9FB3D1}
+.v-oracle .spark{display:block;width:100%;height:46px;margin:8px 0 10px}
+.v-oracle .spark path{stroke-dasharray:420;animation:vdraw 4s ease-in-out infinite}
+@keyframes vdraw{from{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.v-oracle .barbg{height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:6px 0 10px}
+.v-oracle .bar{height:12px;border-radius:6px}
+.v-oracle .after{width:6%;background:#FF6B5A;animation:vshrink 3.2s ease-in-out infinite}
+@keyframes vshrink{0%,20%{width:100%}60%,100%{width:6%}}
+.v-oracle .pt{left:0;top:0;width:6px;height:6px;border-radius:50%;background:#9FD0FF;box-shadow:0 0 10px #9FD0FF;offset-path:path("M 440 330 C 400 280, 360 230, 300 170");animation:vup 3.6s linear infinite}
+@keyframes vup{from{offset-distance:0%;opacity:0}20%{opacity:1}to{offset-distance:100%;opacity:0}}
+
+/* Charmz: pastel, three phones */
+.v-charmz{background:#F6E8F4}
+.v-charmz .dots{inset:0;background-image:radial-gradient(#C9D8FF 1.6px,transparent 1.8px);background-size:14px 14px;opacity:.9}
+.v-charmz .glow{inset:0;background:linear-gradient(180deg,#FFF3C4 0%,rgba(255,243,196,0) 35%,rgba(246,232,244,0) 70%,#E3EBFF 100%)}
+.v-charmz .ph{top:50%;width:31%;max-width:190px;border-radius:26px;border:6px solid #2F4E9A;box-shadow:0 20px 40px rgba(47,78,154,.3);overflow:hidden;background:#fff}
+.v-charmz .ph img{display:block;width:100%;height:auto}
+.v-charmz .p1{left:6%;transform:translateY(-50%) rotate(-6deg)}
+.v-charmz .p2{left:50%;transform:translate(-50%,-54%);z-index:2}
+.v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
+.detail .vcharm{position:absolute;right:14px;top:-8px;width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.detail .vcharm{cursor:pointer}
+.hang.live{animation:none!important}
+@keyframes vsw{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+
+/* Rawrndry: cozy paper, river */
+.v-rawrndry{background:#EFE2C6}
+.v-rawrndry .paper{inset:0;background-image:repeating-linear-gradient(0deg,rgba(122,74,42,.05) 0 1px,transparent 1px 6px)}
+.v-rawrndry .leaf{border-radius:0 70% 0 70%;background:#7C9A5A}
+.v-rawrndry .shot{left:7%;right:7%;border:5px solid #6B3F22;border-radius:26px;box-shadow:6px 8px 0 #6B3F22;overflow:hidden;background:#6B3F22;line-height:0}
+.v-rawrndry .shot img{display:block;width:100%;height:auto;border-radius:21px}
+.v-rawrndry .s1{top:7%;transform:rotate(-1.5deg)}
+.v-rawrndry .s2{bottom:12%;transform:rotate(1.2deg)}
+.dtext .links a.store img{position:relative;z-index:1;width:64px;height:64px;border-radius:16px;border:3px solid #6B3F22;box-shadow:4px 5px 0 #6B3F22;transform:rotate(-6deg);transition:transform .25s var(--ease)}
+.win.max .detail:has(.vdino),.sheet .detail:has(.vdino){overflow:hidden}
+.detail .vdino{position:absolute;right:-52px;bottom:-78px;z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .35s var(--ease)}
+.detail .vdino:hover{transform:rotate(-8deg) translate(-10px,-14px)}
+.detail .vdino img{display:block;width:180px;height:auto;transform-origin:70% 100%;transition:transform .3s var(--ease)}
+.detail .vdino:hover img{transform:rotate(-4deg)}
+.detail .vdino.puff img{animation:vdinob .5s ease-in-out}
+@keyframes vdinob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.vbub img{display:block;width:100%;height:auto;pointer-events:none;animation:vwob 2.2s ease-in-out infinite}
+@keyframes vwob{50%{transform:scale(1.06,.95)}}
+.vbub{position:absolute;left:0;top:0;z-index:7;border:0;padding:0;background:none;cursor:pointer;line-height:0;will-change:transform}
+.vbub:hover img{transform:scale(1.08)}
+.vbub.pop{pointer-events:none}
+.vdrop{position:absolute;z-index:7;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#BFE3EA;box-shadow:0 0 0 1px #5AA6B8;pointer-events:none;animation:vdrop .42s ease-out forwards}
+@keyframes vdrop{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.vbub.pop img{animation:vpop .26s ease-out forwards}
+@keyframes vpop{0%{transform:scale(1)}35%{transform:scale(1.18,.86)}100%{transform:scale(1.7);opacity:0}}
+.v-rawrndry .river{left:0;right:0;bottom:0;height:9%;background:#8FA9B8}
+.v-rawrndry .river i{position:absolute;left:10%;right:55%;top:40%;height:3px;border-radius:2px;background:#C8D7DF;animation:vflow 3s linear infinite}
+@keyframes vflow{50%{transform:translateX(30px)}}
+
+/* Stiffn't: soft green, rays, Steven */
+.v-stiffnt{background:#DDF3B6}
+.v-stiffnt .rays{left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.35) 0 8deg,rgba(255,255,255,0) 8deg 20deg);animation:vspin 40s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.v-stiffnt .sw{border-radius:22px;border:4px solid #141414;box-shadow:8px 10px 0 #141414;overflow:hidden;background:#fff}
+.v-stiffnt .sw img{display:block;width:100%;height:auto}
+.v-stiffnt .w1{left:6%;top:6%;width:58%;transform:rotate(-2deg)}
+.v-stiffnt .w2{right:5%;bottom:7%;width:66%;transform:rotate(1.5deg)}
+.detail{position:relative}
+.detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+/* Root cause of the lag and the trail: moving left/top with a drop-shadow filter repaints every frame. Rule: move with transform, drop the filter while dragging. */
+.detail .vsteven.held{cursor:grabbing;filter:none;will-change:transform}
+.detail .vsteven img{display:block;width:96px;height:auto;transform-origin:50% 100%;pointer-events:none}
+.detail .vsteven.held img{width:56px}
+.detail .vsteven.sq img{animation:vsq .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes vsq{30%{transform:scale(1.12,.78)}}
+
+/* windows and cards that show everything up front */
+.win.flat .wbody,.item.flat{cursor:default}
+.win.flat .stage{height:90px}
+.win.flat .mot{transform:scale(1.8)}
+.flatbody p{margin:12px 0 0;font-size:14px;line-height:1.5;color:#D6D6D6}
+.flatbody .role{color:var(--dim)}
+.flatbody .links,.item.flat .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;font-family:var(--mono);font-size:13px}
+.flatbody .links a{color:var(--c);text-decoration:none}
+.flatbody .links a:hover{text-decoration:underline}
+.win.flat .tags{margin-top:10px}
+.wip{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;font-family:var(--mono);font-size:11px;color:#FEBC2E}
+.wip::before{content:'';width:7px;height:7px;border-radius:50%;background:#FEBC2E;animation:wipb 1.6s ease-in-out infinite}
+@keyframes wipb{50%{opacity:.3}}
+.item .wip{margin:0}
 /* motifs */
+.nod{transform-origin:50% 90%}
+.play .nod,.win:hover .nod,.item:hover .nod{animation:nod .9s ease-in-out}
+@keyframes nod{30%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+.chomp{transform-origin:20% 80%}
+.play .chomp,.win:hover .chomp,.item:hover .chomp{animation:chomp .7s ease-in-out}
+@keyframes chomp{25%{transform:rotate(-8deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-5deg)}}
 .swing{transform-origin:50% 0}
-.play .swing,.win:hover .swing,.item:hover .swing{animation:sw 1.2s ease-out}
+.play .swing,.win:hover .swing,.item:hover .swing,.dock a:hover .swing{animation:sw 1.2s ease-out}
 @keyframes sw{20%{transform:rotate(16deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(5deg)}100%{transform:rotate(0)}}
 .stretch{transform-origin:50% 100%}
 .play .stretch,.win:hover .stretch,.item:hover .stretch{animation:st 1s ease-in-out}
@@ -80,79 +267,131 @@ button{font:inherit;color:inherit}
 .play .wave,.win:hover .wave,.item:hover .wave{animation-duration:.8s}
 @keyframes wv{to{transform:translateX(-40px)}}
 .dropbar{transform-origin:50% 100%}
-.play .dropbar,.dock a:hover .dropbar,.item:hover .dropbar{animation:dp .9s cubic-bezier(.2,.8,.2,1)}
+.play .dropbar,.win:hover .dropbar,.dock a:hover .dropbar,.item:hover .dropbar{animation:dp .9s var(--ease)}
 @keyframes dp{50%{transform:scaleY(.15)}}
 .gd{transition:transform .7s ease-out}
-.play .gd,.dock a:hover .gd,.item:hover .gd{transform:translate(0,0)!important}
-.growp{stroke-dasharray:60}
-.play .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .8s ease-out}
-@keyframes gr{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.play .gd,.win:hover .gd,.dock a:hover .gd,.item:hover .gd{transform:translate(0,0)!important}
+/* The tree grows like a tree: trunk first, then the two branches together, then the four twigs.
+   (Before, it was one path drawn in order, so the left branch and its twigs finished before the right one started.) */
+.growp{stroke-dasharray:1 1}
+.play .growp,.win:hover .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .3s ease-out both}
+.play .g2,.win:hover .g2,.dock a:hover .g2,.item:hover .g2{animation-delay:.25s}
+.play .g3,.win:hover .g3,.dock a:hover .g3,.item:hover .g3{animation-delay:.5s}
+.win.enter .growp{stroke-dashoffset:1}
+@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .spin{transform-origin:50% 50%}
-.play .spin,.dock a:hover .spin,.item:hover .spin{animation:sp .9s cubic-bezier(.2,.8,.2,1)}
+.play .spin,.win:hover .spin,.dock a:hover .spin,.item:hover .spin{animation:sp .9s var(--ease)}
 @keyframes sp{to{transform:rotate(144deg)}}
+.hop{transition:transform .25s var(--ease)}
+.dock a:hover .hop:nth-child(1){transform:translateY(-5px)}
+.dock a:hover .hop:nth-child(2){transform:translateY(-5px);transition-delay:.06s}
+.dock a:hover .hop:nth-child(3){transform:translateY(-5px);transition-delay:.12s}
 
 /* Steven */
-.steven{position:absolute;right:46px;top:-38px;background:none;border:0;padding:0;cursor:pointer;line-height:0}
-.steven.poked svg{animation:wob .5s}
+.steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
+.win.max .steven,.win.max .wcharm,.win.max .wdino{display:none}
+.wcharm{position:absolute;right:54px;bottom:-52px;width:46px;height:auto;z-index:2;cursor:pointer;transform-origin:42% 0;animation:vsw 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
+.wdino{position:absolute;right:-18px;bottom:-24px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
+.wdino img{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.wdino:hover{transform:rotate(-8deg) translate(-4px,-6px)}
+.wdino.puff img{animation:wob .5s}
+.wbub{position:absolute;right:26px;bottom:26px;z-index:3;width:30px;height:30px;background:url(assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
+@keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
+.more.nudge{animation:nudge .7s ease-in-out}
+@keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
+.steven.poked .stv{animation:wob .5s}
+.steven .stv{display:block;transform-origin:50% 100%}
+.win.dragging .steven .stv{transform:rotate(-8deg)}
 @keyframes wob{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
 .bubble{position:absolute;right:-6px;top:-34px;line-height:1.3;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:.18s}
 .bubble.on{opacity:1;transform:none}
 
 /* dock */
-.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;padding:10px 14px;background:#161616;border:1px solid #2A2A2A;border-radius:18px;z-index:90;max-width:calc(100% - 24px);overflow-x:auto}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;transition:transform .18s cubic-bezier(.2,.8,.2,1);flex:none}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;padding:10px 14px 8px;background:#161616;border:1px solid #2A2A2A;border-radius:18px;z-index:1000;max-width:calc(100% - 24px);overflow-x:auto}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;transition:transform .18s var(--ease);flex:none}
 .dock a:hover,.dock a:focus-visible{transform:translateY(-8px) scale(1.12)}
-.icon{width:48px;height:48px;border-radius:12px;background:#0E0E0E;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.icon{width:48px;height:48px;border-radius:12px;background:#0E0E0E;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
 .dock .lbl{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.dock .run{width:4px;height:4px;border-radius:50%;background:transparent}
+.dock a[aria-current="true"] .run{background:var(--ink)}
+.dock a[aria-current="true"] .lbl{color:var(--ink)}
+.dock .sep{width:1px;align-self:stretch;margin:4px 2px 18px;background:#2E2E2E;flex:none}
 
-/* sections */
-main{padding:0 clamp(16px,4vw,56px) 80px}
+/* ---------- list view ---------- */
+main{display:none;padding:0 clamp(16px,4vw,56px) 80px}
+body.list main{display:block}
 .filters{position:sticky;top:34px;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0;background:linear-gradient(var(--bg) 80%,transparent)}
 .filters .lab{font-family:var(--mono);font-size:11px;color:var(--faint);margin-right:4px}
 .chip{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid #333;background:none;cursor:pointer;color:#CFCFCF}
 .chip sup{color:var(--faint);margin-left:4px}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
 .chip[aria-pressed="true"] sup{color:#0A0A0A}
-section.group{padding-top:56px}
-.ghead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+section.group{padding-top:56px;scroll-margin-top:90px}
+.ghead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
 .ghead h2{margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}
-.ghead .k{font-family:var(--mono);font-size:12px;color:var(--faint)}
 .ghead .bar2{width:28px;height:6px;border-radius:3px;background:var(--c);align-self:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.item{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141414;border:1px solid #262626;border-top:3px solid var(--c);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.item{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;cursor:pointer;border-radius:16px;background:#141414;border:1px solid #262626;border-top:3px solid var(--c);transition:transform .2s var(--ease),border-color .2s}
 .item:hover{transform:translateY(-4px);border-color:#383838;border-top-color:var(--c)}
 .item[hidden]{display:none}
 .itop{display:flex;gap:14px;align-items:flex-start}
 .mini{flex:0 0 54px;height:54px;border-radius:12px;background:#0E0E0E;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--c)}
 .item h3{margin:0;font-size:18px}
-.meta{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.item .meta{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
 .item p{margin:0;font-size:14px;line-height:1.5;color:#D0D0D0}
+.item p+p{margin-top:8px}
 .item ul.pts{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:#D0D0D0}
-.item ul.pts li{margin:2px 0}
-.role{font-size:13px;color:var(--dim)}
-.role b{color:var(--ink);font-weight:500}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px}
-.links a{color:var(--c);text-decoration:none}
+.item .role{font-size:13px;color:var(--dim)}
+.item .role b{color:var(--ink);font-weight:500}
+.item .links{display:flex;gap:6px 14px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.item .links a{color:var(--c);text-decoration:none}
+.item .links a:hover{text-decoration:underline}
+.item .more{margin-top:auto;align-self:flex-start}
 .empty{font-family:var(--mono);font-size:12px;color:var(--faint);padding:8px 0}
+footer{display:none;padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;color:var(--faint);border-top:1px solid #1c1c1c;gap:16px;flex-wrap:wrap}
+body.list footer{display:flex}
 
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.about .item p+p{margin-top:8px}
-.contact a{display:block;font-family:var(--mono);font-size:14px;margin:6px 0;text-decoration:none}
-.contact a:hover{color:var(--c)}
-footer{padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;color:var(--faint);border-top:1px solid #1c1c1c;display:flex;gap:16px;flex-wrap:wrap}
-
-/* phone: windows stack, no dragging */
+/* ---------- phone ---------- */
 @media (max-width:820px){
-  .menulinks,.load{display:none}
-  .desk{height:auto;max-height:none;min-height:0;padding:24px 16px 110px;display:flex;flex-direction:column;gap:22px;overflow:visible}
-  .hello{position:static;max-width:none;order:-1}
+  .load,.swatches{display:none}
+  body.list .menulinks{display:none}
+  .menubar{gap:10px;padding:0 12px}
+  .desk{height:auto;min-height:0;padding:24px 16px 120px;display:flex;flex-direction:column;gap:22px;overflow:visible}
+  .hello{position:static;max-width:none;order:-1;pointer-events:auto}
   .hint{display:none}
-  .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important}
+  .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transition:opacity .25s}
+  /* Phone: windows stack, so leave room for the toys between them (the C hangs into the gap, Steven sits in it) */
+  #wins{display:flex;flex-direction:column;gap:22px}
+  .win:has(.wcharm){margin-bottom:44px}
+  .win:has(.steven){margin-top:40px}
+  .wcharm{right:auto;left:70px;bottom:-56px}
+  /* Root cause of the sideways scroll on phones: the dino peeked past the screen edge. Rule: on phones it stays inside. */
+  .wdino{right:-6px;bottom:-24px}
   .bar{cursor:default}
-  .dock{position:fixed;bottom:10px;gap:10px;padding:8px 10px}
-  .icon{width:42px;height:42px}
-  .filters{top:34px}
-  footer{padding-bottom:110px}
+  .win.max{position:fixed!important;top:34px!important;left:0!important;right:0;bottom:0;width:auto!important;height:auto;border-radius:0}
+  .dtext{padding-bottom:110px}
+  .win.max .detail{grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);gap:16px}
+  .win.max .detail:has(.vibe),.sheet .detail:has(.vibe){display:block;overflow:auto}
+  .detail .stage.vibe{height:440px;margin-bottom:18px}
+  .detail:has(.vibe) .dtext{overflow:visible}
+  .v-charmz .ph{border-width:4px;border-radius:18px}
+  .v-academy .apple{transform:scale(1.1)}
+  .v-oracle .panel{left:16px;width:260px}
+  .v-oracle .tower{width:230px;top:150px;border-radius:120px 0 0 0}
+  .detail .vsteven{position:static;display:block;margin:6px 0 10px auto}
+  .detail .vsteven img{width:84px}
+  .detail .vcharm{right:16px;top:-14px;width:60px}
+  .detail .vdino{position:static;display:block;margin:6px 0 10px auto}
+  .detail .vdino img{width:110px}
+  .detail .stage{min-height:0}
+  .win.max .detail .mot{transform:scale(3.4)}
+  .desk.has-max .win:not(.max){opacity:0}
+  .sheet{inset:34px 0 0 0;border-radius:0}
+  .sheet .detail{grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);gap:16px}
+  .sheet .detail .mot{transform:scale(3.4)}
+  .dock{position:fixed;bottom:10px;gap:8px;padding:8px 10px 6px}
+  .icon{width:40px;height:40px}
+  .dock .sep{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -161,19 +400,21 @@ footer{padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#list" id="skip">Skip to the list of work</a>
 
 <header class="menubar">
   <span class="dot" aria-hidden="true"></span>
   <strong>Eunice Santos</strong>
-  <nav class="menulinks" aria-label="Sections">
-    <a href="#apps">Apps</a><a href="#experience">Experience</a><a href="#social">Social</a><a href="#college">College</a><a href="#research">Research</a><a href="#about">About</a>
-  </nav>
+  <nav class="menulinks" aria-label="Sections" id="menulinks"></nav>
   <span class="grow"></span>
   <span class="load">loaded in <b id="loadms">…</b></span>
   <button class="swatches" id="accentBtn" aria-label="Change accent color">
     <span style="background:#FF3D7F"></span><span style="background:#E8FF4F"></span><span style="background:#6B93FF"></span><span style="background:#FF8A00"></span>
   </button>
+  <div class="view" role="group" aria-label="View">
+    <button id="vDesk" aria-pressed="true">Desktop</button>
+    <button id="vList" aria-pressed="false">List</button>
+  </div>
   <button class="soundbtn" id="soundBtn" aria-pressed="false">sound off</button>
 </header>
 
@@ -181,75 +422,19 @@ footer{padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;
   <div class="hello">
     <h1>Eunice<br>Santos<span class="blink">_</span></h1>
     <p>Software engineer. Apple platforms, cloud and observability.</p>
-    <div class="hint">drag the windows · poke the cat · turn sound on and press A–H</div>
+    <div class="hint">drag the windows · poke the cat · open one with +<br>keys 1–7 switch · sound on, then A–F</div>
   </div>
-
-  <article class="win" data-id="charmz" style="--c:var(--pink);width:300px" aria-labelledby="w-charmz">
-    <div class="bar"><span class="light" style="background:#FF5F57"></span><span class="light" style="background:#FEBC2E"></span><span class="light" style="background:#28C840"></span><span class="t" id="w-charmz">Charmz</span><span class="m">iOS · TestFlight</span></div>
-    <div class="wbody">
-      <div class="stage"><svg class="swing" width="70" height="120" viewBox="0 0 90 140" aria-hidden="true"><line x1="45" y1="0" x2="45" y2="60" stroke="currentColor" stroke-width="3"/><circle cx="45" cy="64" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 80 h50 l-8 50 h-34z" fill="currentColor"/></svg></div>
-      <p class="wline">Photos become cutout charms that hang on a 3D backpack. Trade them with people nearby.</p>
-      <ul class="tags"><li>Vision</li><li>CoreMotion</li><li>Bonjour</li><li>Haptics</li></ul>
-      <a class="wlink" href="#apps">more ↓</a>
-    </div>
-  </article>
-
-  <article class="win" data-id="stiffnt" style="--c:var(--lime);width:330px" aria-labelledby="w-stiffnt">
-    <div class="bar"><span class="light" style="background:#FF5F57"></span><span class="light" style="background:#FEBC2E"></span><span class="light" style="background:#28C840"></span><span class="t" id="w-stiffnt">Stiffn't</span><span class="m">macOS · TestFlight</span></div>
-    <div class="wbody">
-      <div class="stage"><svg class="stretch" width="100" height="92" viewBox="0 0 120 110" aria-hidden="true"><path d="M15 108 C15 60 30 40 45 40 L40 12 L56 32 L64 32 L80 12 L75 40 C90 40 105 60 105 108 Z" fill="currentColor"/><circle cx="50" cy="66" r="4" fill="#0E0E0E"/><circle cx="70" cy="66" r="4" fill="#0E0E0E"/></svg></div>
-      <p class="wline">Steven the cat reminds you to stretch, and stretches with you. Hold him and feel the purr.</p>
-      <ul class="tags"><li>macOS</li><li>Trackpad haptics</li><li>Product</li></ul>
-      <a class="wlink" href="#apps">more ↓</a>
-    </div>
-    <button class="steven" id="steven" aria-label="Poke Steven the cat">
-      <svg width="54" height="40" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 46 C8 26 14 16 22 16 L20 4 L29 13 L35 13 L44 4 L42 16 C50 16 56 26 56 46 Z" fill="#EDEDED"/><circle cx="26" cy="27" r="3" fill="var(--accent)"/><circle cx="38" cy="27" r="3" fill="var(--accent)"/></svg>
-      <span class="bubble" id="bubble" aria-live="polite"></span>
-    </button>
-  </article>
-
-  <article class="win" data-id="rawrndry" style="--c:var(--blue);width:300px" aria-labelledby="w-rawrndry">
-    <div class="bar"><span class="light" style="background:#FF5F57"></span><span class="light" style="background:#FEBC2E"></span><span class="light" style="background:#28C840"></span><span class="t" id="w-rawrndry">Rawrndry</span><span class="m">iOS · App Store</span></div>
-    <div class="wbody">
-      <div class="stage"><span style="width:160px;overflow:hidden;display:block"><svg class="wave" width="240" height="90" viewBox="0 0 240 90" aria-hidden="true"><path d="M0 30 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="5"/><path d="M0 60 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="5"/></svg></span></div>
-      <p class="wline">A prehistoric laundry simulator. Scrub with haptics, blow on the mic to dry.</p>
-      <ul class="tags"><li>Haptics</li><li>Microphone</li></ul>
-      <a class="wlink" href="#apps">more ↓</a>
-    </div>
-  </article>
-
-  <nav class="dock" aria-label="Jump to">
-    <a href="#experience" data-key="D" aria-label="Oracle"><span class="icon" style="color:var(--orange)"><span class="dropbar" style="display:block;width:14px;height:28px;background:currentColor;border-radius:3px"></span></span><span class="lbl">Oracle</span></a>
-    <a href="#experience" data-key="E" aria-label="Apple Developer Academy"><span class="icon" style="color:var(--ink)"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span class="lbl">Academy</span></a>
-    <a href="#social" data-key="F" aria-label="Social"><span class="icon" style="color:var(--teal)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-9px,-9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,-8px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-8px,9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,9px)"/></svg></span><span class="lbl">Social</span></a>
-    <a href="#college" data-key="G" aria-label="College"><span class="icon" style="color:var(--pink)"><svg class="spin" width="26" height="26" viewBox="0 0 110 110" aria-hidden="true"><path d="M55 5 L66 42 L105 42 L73 64 L85 102 L55 79 L25 102 L37 64 L5 42 L44 42 Z" fill="currentColor"/></svg></span><span class="lbl">College</span></a>
-    <a href="#research" data-key="H" aria-label="Research"><span class="icon" style="color:var(--lime)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="growp" d="M15 28 V16 M15 16 L7 8 M15 16 L23 8 M7 8 L4 2 M7 8 L10 2 M23 8 L20 2 M23 8 L26 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="lbl">Research</span></a>
-    <a href="#about" aria-label="About and contact"><span class="icon" style="color:var(--accent)"><span class="blink mono" style="font-size:20px">_</span></span><span class="lbl">About</span></a>
-  </nav>
+  <div id="wins"></div>
+  <nav class="dock" id="dock" aria-label="Open"></nav>
 </div>
 
-<main id="work">
+<main id="list">
   <div class="filters" id="filters" role="group" aria-label="Filter by tag"></div>
   <div id="groups"></div>
-
-  <section class="group" id="about" style="--c:var(--accent)">
-    <div class="ghead"><span class="bar2"></span><h2>About</h2></div>
-    <div class="about">
-      <div class="item">
-        <h3>Me</h3>
-        <p>Mexican. Software engineer from Tec de Monterrey, then Oracle Cloud Infrastructure, now finishing the Apple Developer Academy in Bali.</p>
-        <p>I dance, draw, explore, and learn whatever I can: languages, movies, and other cultures and what we have in common. I watch a lot of animation, and I built a cinema in my room with a projector and a soundbar.</p>
-        <p class="role">English (fluent) · Spanish (native)</p>
-      </div>
-      <div class="item contact">
-        <h3>Contact</h3>
-        <a href="mailto:eunisantos218@gmail.com">eunisantos218@gmail.com</a>
-        <a href="https://www.linkedin.com/in/eunice-santos-galindo/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="resume_public.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
-      </div>
-    </div>
-  </section>
 </main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
 
 <footer>
   <span>© <span id="yr"></span> Eunice Santos Galindo</span>
@@ -258,139 +443,242 @@ footer{padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;
 
 <script>
 (() => {
-  // ---------- content (edit here) ----------
-  const C = {pink:'var(--pink)',lime:'var(--lime)',blue:'var(--blue)',orange:'var(--orange)',teal:'var(--teal)',ink:'var(--ink)'};
-  const P = (t) => `<span class="ph">[${t}]</span>`;
+  // =================== content (edit here) ===================
+  const C = {pink:'var(--pink)',lime:'var(--lime)',blue:'var(--blue)',orange:'var(--orange)',teal:'var(--teal)',ink:'var(--ink)',accent:'var(--accent)'};
   const MOTIF = {
-    charm:'<svg class="swing" width="24" height="38" viewBox="0 0 90 140" aria-hidden="true"><line x1="45" y1="0" x2="45" y2="60" stroke="currentColor" stroke-width="6"/><path d="M20 80 h50 l-8 50 h-34z" fill="currentColor"/></svg>',
-    cat:'<svg class="stretch" width="34" height="31" viewBox="0 0 120 110" aria-hidden="true"><path d="M15 108 C15 60 30 40 45 40 L40 12 L56 32 L64 32 L80 12 L75 40 C90 40 105 60 105 108 Z" fill="currentColor"/></svg>',
-    wave:'<span style="width:38px;overflow:hidden;display:block"><svg class="wave" width="80" height="30" viewBox="0 0 240 90" aria-hidden="true"><path d="M0 45 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="12"/></svg></span>',
+    charm:'<svg class="swing" width="30" height="46" viewBox="0 0 60 92" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="20" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="4"/><g transform="translate(30 58) rotate(-10)"><path d="M-15 -22 h30 v4 h4 v36 h-4 v4 h-30 v-4 h-4 v-36 h4 z" fill="currentColor"/><path d="M-9 -13 h18 v7 h-11 v12 h11 v7 h-18 z" fill="#0E0E0E"/></g></svg>',
+    cat:'<svg class="nod" width="36" height="32" viewBox="0 0 40 36" aria-hidden="true"><path d="M7 34 C2 34 2 27 3 21 L5 3 L15 12 C18 11 22 11 25 12 L35 3 L37 21 C38 27 38 34 33 34 Z" fill="currentColor"/><circle cx="14" cy="22" r="3.6" fill="#0E0E0E"/><circle cx="26" cy="22" r="3.6" fill="#0E0E0E"/></svg>',
+    wave:'<svg class="chomp" width="46" height="31" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 38 C3 20 10 7 24 7 C32 7 38 11 46 13 L57 17 C59 21 57 24 52 24 L36 24 L34 30 C30 36 22 38 14 38 Z" fill="currentColor"/><circle cx="22" cy="17" r="4.5" fill="#0E0E0E"/><circle cx="23.5" cy="16" r="1.4" fill="currentColor"/><circle cx="52" cy="17" r="1.3" fill="#0E0E0E"/><path d="M40 24 l2.5 5 l2.5 -5 z" fill="currentColor"/></svg>',
     drop:'<span class="dropbar" style="display:block;width:12px;height:26px;background:currentColor;border-radius:3px"></span>',
     phone:'<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
     dots:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-9px,-9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,-8px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-8px,9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,9px)"/></svg>',
     star:'<svg class="spin" width="24" height="24" viewBox="0 0 110 110" aria-hidden="true"><path d="M55 5 L66 42 L105 42 L73 64 L85 102 L55 79 L25 102 L37 64 L5 42 L44 42 Z" fill="currentColor"/></svg>',
-    tree:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="growp" d="M15 28 V16 M15 16 L7 8 M15 16 L23 8 M7 8 L4 2 M7 8 L10 2 M23 8 L20 2 M23 8 L26 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    dot:'<span style="width:12px;height:12px;border-radius:50%;background:currentColor"></span>'
+    tree:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="growp g1" pathLength="1" d="M15 28 V16"/><path class="growp g2" pathLength="1" d="M15 16 L7 8"/><path class="growp g2" pathLength="1" d="M15 16 L23 8"/><path class="growp g3" pathLength="1" d="M7 8 L4 2"/><path class="growp g3" pathLength="1" d="M7 8 L10 2"/><path class="growp g3" pathLength="1" d="M23 8 L20 2"/><path class="growp g3" pathLength="1" d="M23 8 L26 2"/></g></svg>',
+    dot:'<span style="width:12px;height:12px;border-radius:50%;background:currentColor;display:block"></span>',
+    me:'<span class="mono" style="font-size:18px;font-weight:700;color:var(--ink)">E<span class="blink">_</span></span>',
+    mail:'<svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="2" y="2" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 4 L14 12 L25 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
+    apps:'<span class="hop" style="width:9px;height:9px;border-radius:3px;background:var(--pink)"></span><span class="hop" style="width:9px;height:9px;border-radius:3px;background:var(--lime)"></span><span class="hop" style="width:9px;height:9px;border-radius:3px;background:var(--blue)"></span>'
   };
+  const PAPER = 'https://www.rcs.cic.ipn.mx/2024_153_12/Predicting%20University%20Student%20Dropout%20with%20Extracurricular%20Activities.pdf';
 
-  const GROUPS = [
-    { id:'apps', title:'Apps', key:'A–C', c:C.pink, items:[
-      { title:'Charmz', meta:'iOS · TestFlight', m:'charm', c:C.pink, note:523,
-        text:'Keep a day or a trip as a charm. Take a photo, Vision cuts out the object, and you arrange cutouts into keychain collages. They hang from a 3D backpack and swing and collide as you move the phone. Trade charms with people nearby: to get one, you give one.',
-        role:'<b>Programmer:</b> Vision cutouts, haptics, the nearby trade protocol and experience (Network framework + Bonjour), frontend.',
-        tags:['iOS','Swift','Vision','CoreMotion','Networking','Haptics'] },
-      { title:"Stiffn't", meta:'macOS · TestFlight · launching soon', m:'cat', c:C.lime, note:392,
-        text:'A wellness app for desk workers. Steven the cat prompts you to stretch hands, neck and back, and stretches with you. Hold him to feel him purr through the trackpad, drag him by the scruff, shake him and he gets dizzy. Stretches earn coins for playtime and mystery-box accessories.',
-        role:'<b>Programmer and product.</b>',
-        tags:['macOS','Swift','Haptics','Product'] },
-      { title:'Rawrndry', meta:'iOS · App Store', m:'wave', c:C.blue, note:330,
-        text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
-        role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
-        tags:['iOS','Swift','Haptics','Game'] }
-    ]},
-    { id:'experience', title:'Experience', key:'D–E', c:C.orange, items:[
-      { title:'Oracle Cloud Infrastructure', meta:'Software Engineer 2 · Jun 2023 – Sep 2025 · Guadalajara', m:'drop', c:C.orange, note:262,
-        pts:['Full stack on an observability and monitoring service used by enterprise customers.',
-             'Cut critical page load times from over a minute to seconds by consolidating calls and using internal APIs.',
-             'Led a frontend migration to a new framework.',
-             'Monitoring agents and metrics pipelines at scale; production troubleshooting; API, architecture and onboarding docs, with product, UX and backend teams across countries.'],
-        tags:['Cloud','Observability','Full stack','Performance'] },
-      { title:'Apple Developer Academy', meta:'Bali, Indonesia · Mar 2026 – present', m:'phone', c:C.ink, note:294,
-        text:'Built multiple apps in Swift and SwiftUI in teams, and did product work: user experience, market research and competitive analysis. The three apps above are the highlights.',
-        tags:['Swift','SwiftUI','Product','UX'] }
-    ]},
-    { id:'social', title:'Social', key:'F', c:C.teal, items:[
-      { title:'TalentSea', meta:'Founder & director · 2022–2023', m:'dots', c:C.teal, note:440,
-        text:'A program that gave about 60 high-school students per edition, from 25+ municipalities in Veracruz, tools they couldn\'t otherwise reach. Soft skills: presenting, debating, office software. Hard skills: math, language and English. Everything taught through interactive games, plus inspiration talks on topics like art, and guidance on scholarships and programs from people who explained how to apply. Nominated for best social service in its first semester.',
-        tags:['Education','Leadership','Program design'] },
-      { title:'AEVER', meta:'Social Responsibility Director', m:'dots', c:C.teal, note:466,
-        text:'Directed the social responsibility area of AEVER, the Veracruz student association at Tec. AEVER won recognition for social initiative among all student groups, and the Premio Evolución.',
-        tags:['Education','Leadership','Program design'] },
-      { title:'Beautiful Patterns', meta:'Instructor · MIT & ITESM · 2022', m:'dots', c:C.teal, note:494,
-        text:'Taught girls algorithmic thinking through coding workshops.',
-        tags:['Education','Teaching'] }
-    ]},
-    { id:'college', title:'College', key:'G', c:C.pink, items:[
-      { title:'Impulsa', meta:'iOS · 1st of 12+ teams · ITESM iOS Hackathon 2023', m:'star', c:C.pink, note:587,
-        text:'A gamified guide to applying to university: majors, deadlines, tests, tuition and living costs, financial aid.',
-        tags:['iOS','SwiftUI','Hackathon','Education'] },
-      { title:'Olive', meta:'iOS · National Hackathon 2023, representing ITESM', m:'star', c:C.pink, note:622,
-        text:'A safe-space health app for LGBTQ+ users with an AI cat companion, trusted resources, help lines and storage for medical tests.',
-        role:'<b>Built:</b> the user-profile module and the OpenAI integration.',
-        tags:['iOS','SwiftUI','AI/ML','Hackathon'] },
-      { title:'FruitHunters!', meta:'iOS · 1st place, Apple × Enactus AIML Nanochallenge 2023', m:'star', c:C.pink, note:659,
-        text:'Kids "collect" fruits with the camera and unlock content on topics like color theory and the water cycle, for curiosity-driven learning.',
-        role:'<b>Integrated</b> the CoreML-based machine learning model.',
-        tags:['iOS','CoreML','AI/ML','Hackathon'] },
-      { title:'Perficient partnership', meta:'College partnership project', m:'dot', c:C.pink, note:698,
-        text:'An AI assistant connected to Outlook and Jira, with OCR for an HR use case.',
-        tags:['AI/ML'] },
-      { title:'Electromagnetism grapher', meta:'Matlab · class project', m:'dot', c:C.pink, note:740,
-        text:'An app that graphs a function, for an electromagnetism class.', tags:['Matlab'] },
-      { title:'Syntax highlighter', meta:'Class project', m:'dot', c:C.pink, note:784,
-        text:'A syntax highlighter written in a functional language.', tags:['Functional'] }
-    ]},
-    { id:'research', title:'Research', key:'H', c:C.lime, items:[
-      { title:'Predicting university student dropout', meta:'Research in Computing Science · vol. 153, no. 12 · Dec 2024', m:'tree', c:C.lime, note:880,
-        text:'Machine-learning models (SVM, decision trees, random forests) on extracurricular participation as a factor in dropout at Tec de Monterrey.',
-        tags:['AI/ML','Research','Education'],
-        links:['<a href="https://www.rcs.cic.ipn.mx/2024_153_12/Predicting%20University%20Student%20Dropout%20with%20Extracurricular%20Activities.pdf" target="_blank" rel="noopener">Read the paper ↗</a>'] }
-    ]}
+  // ---------- project worlds for the full-screen detail (round 4 of the canvas) ----------
+  const APPLE = 'M115 62 C92 46 40 44 26 92 C12 140 40 214 82 226 C98 231 106 222 115 222 C124 222 132 231 148 226 C190 214 218 140 204 92 C190 44 138 46 115 62 Z';
+  const CLOUD = 'M70 190 C26 190 4 160 14 126 C24 94 56 82 84 90 C92 48 130 24 172 32 C200 4 262 4 290 44 C330 34 374 62 374 104 C408 114 418 166 386 190 Z';
+  const PALM = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21c0-5-1-9-3-12"/><path d="M10 9C8 6 4 6 2 8"/><path d="M10 9c1-3 5-5 8-3"/><path d="M10 9c-3 0-6 2-6 5"/><path d="M10 9c3-1 7 1 8 4"/><path d="M10 9c0-3-2-6-4-6"/><path d="M7 21h10"/></svg>';
+  const VIBE = {
+    academy: `<div class="sky"></div><div class="sun"></div><div class="sea"><div class="glit"></div></div><div class="sand"></div>
+      <svg class="apple" viewBox="0 0 230 240" aria-hidden="true"><defs>
+        <clipPath id="vac"><path d="${APPLE}"/></clipPath>
+        <linearGradient id="vrefr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4A58"/><stop offset=".42" stop-color="#7A6E70"/><stop offset=".6" stop-color="#F2BE8E"/><stop offset=".66" stop-color="#FFE6C4"/><stop offset=".74" stop-color="#8A8480"/><stop offset="1" stop-color="#26343E"/></linearGradient>
+        <filter id="vsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="vrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset="1" stop-color="#FFD2A6" stop-opacity=".95"/></linearGradient>
+        <radialGradient id="vinner" cx="50%" cy="62%" r="62%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>
+        <g clip-path="url(#vac)"><rect width="230" height="240" fill="url(#vrefr)" opacity=".92"/><ellipse cx="118" cy="160" rx="70" ry="30" fill="#FFE2B8" filter="url(#vsoft)"/><ellipse cx="80" cy="110" rx="40" ry="70" fill="#FFFFFF" opacity=".10" filter="url(#vsoft)"/></g>
+        <path d="${APPLE}" fill="url(#vinner)" stroke="url(#vrim)" stroke-width="2.4"/>
+        <path d="M50 84 C58 64 76 56 94 58" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+        <path d="M38 118 C38 108 40 100 44 94" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+        <path d="M182 176 C176 196 164 210 150 216" fill="none" stroke="#FFD9B0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M115 62 C114 44 118 30 126 18" fill="none" stroke="#D9C4A2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M124 30 C140 12 168 14 176 22 C160 36 138 40 124 30 Z" fill="#A9C79E" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.4"/></svg>`,
+    oracle: `<div class="tower" aria-hidden="true">${[60,120,180,240,300,360,420,480,540,600].map(t => `<i style="top:${t}px"></i>`).join('')}<b></b></div>
+      <span class="pt" aria-hidden="true"></span><span class="pt" style="animation-delay:1.2s" aria-hidden="true"></span><span class="pt" style="animation-delay:2.4s" aria-hidden="true"></span>
+      <svg class="cloud" viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset="1" stop-color="#9FC4FF" stop-opacity=".06"/></linearGradient></defs><path d="${CLOUD}" fill="url(#vcf)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M98 96 C108 64 138 46 170 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+      <div class="panel"><span class="k">metrics · cloud resource utilization</span>
+        <svg class="spark" viewBox="0 0 300 46" aria-hidden="true"><path d="M0 34 L30 30 L60 36 L90 22 L120 26 L150 14 L180 20 L210 8 L240 16 L270 6 L300 12" fill="none" stroke="#9FD0FF" stroke-width="2.5"/></svg>
+        <div>critical page load · before: 1+ minute</div><div class="barbg"><div class="bar" style="width:100%;background:#5A6F92"></div></div>
+        <div>after: seconds</div><div class="barbg"><div class="bar after"></div></div></div>`,
+    charmz: `<div class="dots"></div><div class="glow"></div>
+      <div class="ph p1"><img src="assets/charmz-bag.webp" alt="Charmz: the bag with charms hanging" loading="lazy"></div>
+      <div class="ph p2"><img src="assets/charmz-pile.webp" alt="Charmz: the open bag, charms colliding" loading="lazy"></div>
+      <div class="ph p3"><img src="assets/charmz-detail.webp" alt="Charmz: a charm's detail" loading="lazy"></div>
+`,
+    rawrndry: `<div class="paper"></div>
+      <span class="leaf" style="left:-18px;top:40%;width:70px;height:40px;transform:rotate(30deg)" aria-hidden="true"></span>
+      <span class="leaf" style="right:-14px;top:20px;width:60px;height:34px;transform:rotate(-20deg);background:#A3B97A" aria-hidden="true"></span>
+      <div class="shot s1"><img src="assets/rawrndry-order.webp" alt="Rawrndry: a caveman client orders a wash" loading="lazy"></div>
+      <div class="shot s2"><img src="assets/rawrndry-river.webp" alt="Rawrndry: washing clothes by the river" loading="lazy"></div>
+      <div class="river" aria-hidden="true"><i></i></div>`,
+    stiffnt: `<div class="rays" aria-hidden="true"></div>
+      <div class="sw w1"><img src="assets/stiffnt-accessories.webp" alt="Stiffn't: accessories for Steven" loading="lazy"></div>
+      <div class="sw w2"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't: Nice Stretch, a coin earned" loading="lazy"></div>`
+  };
+  const chip = (t, bg, fg, bd) => `<span style="background:${bg};color:${fg}${bd ? ';border:' + bd : ''}">${t}</span>`;
+
+  const ITEMS = {
+    charmz:{ title:'Charmz', bar:'iOS · TestFlight', meta:'iOS · TestFlight', m:'charm', c:C.pink, note:523,
+      short:'Photos become cutout charms that hang on a 3D backpack. Trade them with people nearby.',
+      text:'Keep a day or a trip as a charm. Take a photo, Vision cuts out the object, and you arrange cutouts into keychain collages. They hang from a 3D backpack and swing and collide as you move the phone. Trade charms with people nearby: to get one, you give one.',
+      role:'<b>Programmer:</b> Vision cutouts, haptics, the nearby trade protocol and experience (Network framework + Bonjour), frontend.',
+      tags:['iOS','Swift','Vision','CoreMotion','Networking','Haptics'],
+      chips:[['Trade nearby · Bonjour','#2F4E9A','#FFF3C4'],['Vision cutouts','#FF7AC8','#2A0F22'],['Charms swing with CoreMotion','#FFE066','#2F2A10']] },
+    stiffnt:{ title:"Stiffn't", bar:'macOS · TestFlight', meta:'macOS · TestFlight · launching soon', m:'cat', c:C.lime, note:392,
+      short:'Steven the cat reminds you to stretch, and stretches with you. Hold him and feel the purr.',
+      text:'A wellness app for desk workers. Steven the cat prompts you to stretch hands, neck and back, and stretches with you. Hold him to feel him purr through the trackpad, drag him by the scruff, shake him and he gets dizzy. Stretches earn coins for playtime and mystery-box accessories.',
+      role:'<b>Programmer and product.</b>',
+      tags:['macOS','Swift','Haptics','Product'],
+      chips:[['Stretches with you','#3E7B27','#F2FBE4'],['Purrs through the trackpad','#FFFFFF','#1E3A10','2px solid #141414'],['Carry him, shake him: he gets mad','#DDF3B6','#141414']] },
+    rawrndry:{ title:'Rawrndry', bar:'iOS · App Store', meta:'iOS · App Store', m:'wave', c:C.blue, note:330,
+      short:'A prehistoric laundry simulator. Scrub with haptics, blow on the mic to dry.',
+      text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
+      role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
+      tags:['iOS','Swift','Haptics','Game'],
+      links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img src="assets/rawrndry-icon.webp" alt="" width="64" height="64"><span><b>Get it on the App Store ↗</b></span></a>'],
+      chips:[['Live on the App Store','#6B3F22','#F5E9D2'],['Blow on the mic to dry','#7C9A5A','#FFFFFF'],['Haptic scrubbing','#8FA9B8','#14232B']] },
+    oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', meta:'Software Engineer 2 · Oracle Cloud Infrastructure · Jun 2023 – Sep 2025 · Guadalajara', m:'drop', c:C.orange, note:262,
+      short:'Full stack on an OCI observability service. Cut critical page loads from over a minute to seconds.',
+      pts:['Full stack on an observability and monitoring service used by enterprise customers.',
+           'Cut critical page load times from over a minute to seconds by consolidating calls and using internal APIs.',
+           'Led a frontend migration to a new framework.',
+           'Monitoring agents and metrics pipelines at scale; production troubleshooting; API, architecture and onboarding docs, with product, UX and backend teams across countries.'],
+      tags:['Cloud','Observability','Full stack','Performance'],
+      chips:[['1+ min → seconds','#FF6B5A','#1A0905'],['Led a frontend migration','rgba(255,255,255,.08)','#E6EEFA','1px solid rgba(255,255,255,.25)'],['Metrics pipelines at scale','rgba(255,255,255,.08)','#E6EEFA','1px solid rgba(255,255,255,.25)']] },
+    academy:{ title:'Apple Developer Academy', bar:'Mar 2026 – present', meta:'Bali, Indonesia · Mar 2026 – present', dmeta:'Mar 2026 – present', m:'phone', c:C.ink, note:294, hc:'#F3C99A',
+      hl:[[PALM + 'Bali, Indonesia','−8.65°, 115.22°'],['3 apps','Charmz, Stiffn\'t, Rawrndry'],['Swift · SwiftUI','iOS and macOS'],['Product','UX, market and competitive research']],
+      short:'Apps in Swift and SwiftUI built in teams, plus product work: UX, market and competitive research.',
+      text:'Built multiple apps in Swift and SwiftUI in teams, and did product work: user experience, market research and competitive analysis. Charmz, Stiffn\'t and Rawrndry are the highlights.',
+      tags:['Swift','SwiftUI','Product','UX'] },
+    talentsea:{ title:'TalentSea', bar:'2022–2023', meta:'Founder & director · 2022–2023', m:'dots', c:C.teal, note:440,
+      short:'A program giving high-school students in Veracruz skills and guidance they couldn\'t otherwise reach.',
+      text:'A program that gave about 60 high-school students per edition, from 25+ municipalities in Veracruz, tools they couldn\'t otherwise reach. Soft skills: presenting, debating, office software. Hard skills: math, language and English. Everything taught through interactive games, plus inspiration talks on topics like art, and guidance on scholarships and programs from people who explained how to apply. Nominated for best social service in its first semester.',
+      tags:['Education','Leadership','Program design'] },
+    aever:{ title:'AEVER', bar:'Tec de Monterrey', meta:'Social Responsibility Director', m:'dots', c:C.teal, note:466,
+      short:'Directed the social responsibility area of the Veracruz student association at Tec.',
+      text:'Directed the social responsibility area of AEVER, the Veracruz student association at Tec. AEVER won recognition for social initiative among all student groups, and the Premio Evolución.',
+      tags:['Education','Leadership','Program design'] },
+    bp:{ title:'Beautiful Patterns', bar:'MIT & ITESM · 2022', meta:'Instructor · MIT & ITESM · 2022', m:'dots', c:C.teal, note:494,
+      short:'Taught girls algorithmic thinking through coding workshops.',
+      text:'Taught girls algorithmic thinking through coding workshops.',
+      tags:['Education','Teaching'] },
+    impulsa:{ title:'Impulsa', bar:'1st place', meta:'iOS · 1st of 12+ teams · ITESM iOS Hackathon 2023', m:'star', c:C.pink, note:587,
+      short:'1st of 12+ teams. A gamified guide to applying to university.',
+      text:'A gamified guide to applying to university: majors, deadlines, tests, tuition and living costs, financial aid.',
+      tags:['iOS','SwiftUI','Hackathon','Education'] },
+    olive:{ title:'Olive', bar:'Hackathon 2023', meta:'iOS · National Hackathon 2023, representing ITESM', m:'star', c:C.pink, note:622,
+      short:'A safe-space health app with an AI cat companion.',
+      text:'A safe-space health app for LGBTQ+ users with an AI cat companion, trusted resources, help lines and storage for medical tests.',
+      role:'<b>Built:</b> the user-profile module and the OpenAI integration.',
+      tags:['iOS','SwiftUI','AI/ML','Hackathon'] },
+    fruit:{ title:'FruitHunters!', bar:'1st place', meta:'iOS · 1st place, Apple × Enactus AIML Nanochallenge 2023', m:'star', c:C.pink, note:659,
+      short:'1st place. Kids collect fruits with the camera to unlock science content.',
+      text:'Kids "collect" fruits with the camera and unlock content on topics like color theory and the water cycle, for curiosity-driven learning.',
+      role:'<b>Integrated</b> the CoreML-based machine learning model.',
+      tags:['iOS','CoreML','AI/ML','Hackathon'] },
+    perficient:{ title:'Perficient', bar:'Partnership', meta:'College partnership project', m:'dot', c:C.pink, note:698, flat:true,
+      short:'An AI assistant connected to Outlook and Jira.',
+      text:'An AI assistant connected to Outlook and Jira, with OCR for an HR use case.',
+      tags:['AI/ML'] },
+    grapher:{ title:'Electromagnetism grapher', bar:'Matlab', meta:'Matlab · class project', m:'dot', c:C.pink, note:740, flat:true, wip:true,
+      short:'An app that graphs a function, for an electromagnetism class.',
+      text:'An app that graphs a function, for an electromagnetism class.', tags:['Matlab'] },
+    syntax:{ title:'Syntax highlighter', bar:'Class project', meta:'Class project', m:'dot', c:C.pink, note:784, flat:true, wip:true,
+      short:'A syntax highlighter written in a functional language.',
+      text:'A syntax highlighter written in a functional language.', tags:['Functional'] },
+    paper:{ title:'Student dropout', bar:'Dec 2024', meta:'Research in Computing Science · vol. 153, no. 12 · Dec 2024', m:'tree', c:C.lime, note:880, flat:true,
+      full:'Predicting university student dropout',
+      short:'Machine-learning models on extracurricular participation as a factor in dropout.',
+      text:'Machine-learning models (SVM, decision trees, random forests) on extracurricular participation as a factor in dropout at Tec de Monterrey.',
+      tags:['AI/ML','Research','Education'],
+      links:[`<a href="${PAPER}" target="_blank" rel="noopener">Read the paper ↗</a>`] },
+    me:{ title:'Me', bar:'Mexico', meta:'English (fluent) · Spanish (native)', m:'me', c:C.accent, note:349, nofilter:true, flat:true,
+      short:'Mexican. Tec de Monterrey, then Oracle Cloud Infrastructure, now the Apple Developer Academy in Bali.',
+      paras:['Mexican. Software engineer from Tec de Monterrey, then Oracle Cloud Infrastructure, now finishing the Apple Developer Academy in Bali.',
+             ],
+      extra:['I dance, draw, explore, and learn whatever I can: languages, movies, and other cultures and what we have in common. I watch a lot of animation, and I built a cinema in my room with a projector and a soundbar.'],
+      tags:[] },
+    contact:{ title:'Contact', bar:'say hi', meta:'Email, LinkedIn and resume', m:'mail', c:C.accent, note:392, nofilter:true, flat:true,
+      short:'eunisantos218@gmail.com · LinkedIn · Resume (PDF)',
+      links:['<a href="mailto:eunisantos218@gmail.com">eunisantos218@gmail.com</a>',
+             '<a href="https://www.linkedin.com/in/eunice-santos-galindo/" target="_blank" rel="noopener">LinkedIn ↗</a>',
+             '<a href="resume_public.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>'],
+      tags:[] }
+  };
+  Object.keys(ITEMS).forEach(k => ITEMS[k].id = k);
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.more.fun'); if (!b) return;
+    e.stopPropagation();
+    const x = b.previousElementSibling, open = x.hidden;
+    x.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'less ↑' : 'fun facts ↓';
+    tone(open ? 523 : 392);
+  }, true);
+
+  // dock: what each icon opens on the desktop
+  const DOCK = [
+    { id:'apps', label:'Apps', icon:'apps', c:C.ink, note:523, items:['charmz','stiffnt','rawrndry'] },
+    { sep:true },
+    { id:'oracle', label:'Oracle', icon:'drop', c:C.orange, note:262, items:['oracle'] },
+    { id:'academy', label:'Academy', icon:'phone', c:C.ink, note:294, items:['academy'] },
+    { id:'social', label:'Social', icon:'dots', c:C.teal, note:440, items:['talentsea','aever','bp'] },
+    { id:'college', label:'College', icon:'star', c:C.pink, note:587, items:['impulsa','olive','fruit','perficient','grapher','syntax'] },
+    { id:'research', label:'Research', icon:'tree', c:C.lime, note:880, items:['paper'] },
+    { id:'about', label:'About', icon:'me', c:C.ink, note:698, items:['me','contact'] }
+  ];
+  const GROUPS = DOCK.filter(d => !d.sep);
+
+  // list view sections
+  const SECTIONS = [
+    { id:'s-apps', title:'Apps', c:C.pink, items:['charmz','stiffnt','rawrndry'] },
+    { id:'s-experience', title:'Experience', c:C.orange, items:['oracle','academy'] },
+    { id:'s-social', title:'Social', c:C.teal, items:['talentsea','aever','bp'] },
+    { id:'s-college', title:'College', c:C.pink, items:['impulsa','olive','fruit','perficient','grapher','syntax'] },
+    { id:'s-research', title:'Research', c:C.lime, items:['paper'] },
+    { id:'s-about', title:'About', c:C.accent, items:['me','contact'] }
   ];
 
-  // ---------- render sections ----------
-  const groupsEl = document.getElementById('groups');
-  groupsEl.innerHTML = GROUPS.map(g => `
-    <section class="group" id="${g.id}" style="--c:${g.c}">
-      <div class="ghead"><span class="bar2"></span><h2>${g.title}</h2><span class="k">[${g.key}]</span></div>
-      <div class="grid">
-        ${g.items.map(it => `
-          <article class="item" style="--c:${it.c}" data-tags="${it.tags.join('|')}" data-note="${it.note}">
-            <div class="itop"><span class="mini">${MOTIF[it.m]}</span>
-              <div><h3>${it.title}</h3><span class="meta">${it.meta}</span></div></div>
-            ${it.text ? `<p>${it.text}</p>` : ''}
-            ${it.pts ? `<ul class="pts">${it.pts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
-            ${it.role ? `<p class="role">${it.role}</p>` : ''}
-            <ul class="tags">${it.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-            ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
-          </article>`).join('')}
-      </div>
-      <p class="empty" hidden>Nothing here with this tag.</p>
-    </section>`).join('');
+  // =================== helpers ===================
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/"/g, '&quot;');
+  const isPhone = () => matchMedia('(max-width:820px)').matches;
+  // Root cause: in a sandboxed preview (iframe srcdoc) the browser throws a SecurityError on history.replaceState,
+  // which stopped the click handler midway. Rule: URL updates are a nice-to-have, so never let them break the UI.
+  const setHash = h => { try { history.replaceState(null, '', h); } catch (e) {} };
+  const tagsHtml = (t, max) => t.length ? `<ul class="tags">${t.slice(0, max || 99).map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  const bodyHtml = it => [
+    it.text ? `<p>${it.text}</p>` : '',
+    it.paras ? it.paras.map(p => `<p>${p}</p>`).join('') : '',
+    it.pts ? `<ul class="pts">${it.pts.map(p => `<li>${p}</li>`).join('')}</ul>` : '',
+    it.role ? `<p class="role">${it.role}</p>` : '',
+    it.extra ? `<div class="extra" hidden>${it.extra.map(p => `<p>${p}</p>`).join('')}</div><button class="more fun" aria-expanded="false">fun facts ↓</button>` : ''
+  ].join('');
+  // The full-screen detail: the only place with the complete text. Windows and list cards show the short line.
+  const detailHtml = (it, titleId) => `
+      <div class="detail">
+        ${VIBE[it.id] ? `<div class="stage vibe v-${it.id}">${VIBE[it.id]}</div>` : `<div class="stage"><span class="mot">${MOTIF[it.m]}</span></div>`}
+        <div class="dtext">
+          <h2${titleId ? ` id="${titleId}"` : ''}>${it.full || it.title}</h2>
+          <span class="meta">${it.dmeta || it.meta}</span>
+          ${it.hl ? `<div class="hlrow" style="--hc:${it.hc}">${it.hl.map(h => `<div><b>${h[0]}</b><small>${h[1]}</small></div>`).join('')}</div>` : ''}
+          ${it.chips ? `<div class="chips">${it.chips.map(c => chip(...c)).join('')}</div>` : ''}
+          ${bodyHtml(it)}
+          ${tagsHtml(it.tags)}
+          ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
+        </div>
+        ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
+        ${it.id === 'rawrndry' ? '<button class="vdino" aria-label="The dinosaur. Each click blows a bubble."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
+        ${it.id === 'charmz' ? '<img class="vcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="84" height="111" draggable="false">' : ''}
+      </div>`;
 
-  // ---------- filters ----------
-  const all = GROUPS.flatMap(g => g.items);
-  const counts = {};
-  all.forEach(it => it.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
-  const tags = Object.keys(counts).filter(t => counts[t] > 1).sort((a, b) => counts[b] - counts[a]);
-  const fEl = document.getElementById('filters');
-  fEl.innerHTML = '<span class="lab">filter</span>' +
-    `<button class="chip" aria-pressed="true" data-t="">All<sup>${all.length}</sup></button>` +
-    tags.map(t => `<button class="chip" aria-pressed="false" data-t="${t}">${t}<sup>${counts[t]}</sup></button>`).join('');
-  fEl.addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    fEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const t = b.dataset.t;
-    document.querySelectorAll('section.group').forEach(sec => {
-      const items = sec.querySelectorAll('.item[data-tags]');
-      if (!items.length) return;
-      let shown = 0;
-      items.forEach(it => { const ok = !t || it.dataset.tags.split('|').includes(t); it.hidden = !ok; if (ok) shown++; });
-      const em = sec.querySelector('.empty'); if (em) em.hidden = shown > 0;
-    });
-    tone(330 + 20 * tags.indexOf(t));
-  });
-
-  // ---------- sound ----------
+  // =================== sound ===================
   let soundOn = false, ctx = null;
-  const soundBtn = document.getElementById('soundBtn');
-  function tone(f) {
+  const soundBtn = $('#soundBtn');
+  // Root cause of sound going quiet: the browser suspends (or Safari "interrupts") the AudioContext after the tab
+  // sleeps, or closes it when the page comes back from the back/forward cache; we kept scheduling into a stopped clock.
+  // Rule: before every sound, make sure the context exists, isn't closed, and is running.
+  function audio() {
+    if (!ctx || ctx.state === 'closed') ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (soundOn && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true));
+  addEventListener('pageshow', () => { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
+  function tone(f, delay) {
     if (!soundOn || !f) return;
     try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      audio();
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + (delay || 0);
       o.type = 'triangle'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
       o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.62);
     } catch (e) {}
   }
@@ -400,80 +688,461 @@ footer{padding:40px clamp(16px,4vw,56px);font-family:var(--mono);font-size:11px;
     soundBtn.textContent = soundOn ? 'sound on' : 'sound off';
     tone(523);
   });
-  document.querySelectorAll('.item').forEach(el => el.addEventListener('pointerenter', () => tone(+el.dataset.note)));
 
-  // keys A–H: play the motif + its note (Patatap-style)
-  const winsById = {}; document.querySelectorAll('.win').forEach(w => winsById[w.dataset.id] = w);
-  const dockLinks = [...document.querySelectorAll('.dock a[data-key]')];
-  const KEYS = {
-    a:[winsById.charmz,523], b:[winsById.stiffnt,392], c:[winsById.rawrndry,330],
-    d:[dockLinks[0],262], e:[dockLinks[1],294], f:[dockLinks[2],440], g:[dockLinks[3],587], h:[dockLinks[4],880]
-  };
-  function flash(el) { if (!el) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 1300); }
-  document.addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
-    const k = KEYS[e.key.toLowerCase()]; if (!k) return;
-    flash(k[0]); tone(k[1]);
+  // =================== dock ===================
+  const dock = $('#dock');
+  dock.innerHTML = DOCK.map((d, i) => d.sep ? '<span class="sep" aria-hidden="true"></span>' :
+    `<a href="#${d.id}" data-g="${d.id}" aria-label="${d.label}"><span class="icon" style="color:${d.c}">${MOTIF[d.icon]}</span><span class="lbl">${d.label}</span><span class="run" aria-hidden="true"></span></a>`).join('');
+  dock.addEventListener('click', e => {
+    const a = e.target.closest('a[data-g]'); if (!a) return;
+    e.preventDefault(); openGroup(a.dataset.g, true);
   });
-  dockLinks.forEach((a, i) => a.addEventListener('pointerenter', () => tone([262,294,440,587,880][i])));
+  dock.querySelectorAll('a[data-g]').forEach(a => a.addEventListener('pointerenter', () => tone(GROUPS.find(g => g.id === a.dataset.g).note)));
 
-  // ---------- desktop windows ----------
-  const desk = document.getElementById('desk');
-  const wins = [...document.querySelectorAll('.win')];
-  const isPhone = () => matchMedia('(max-width:820px)').matches;
-  let z = 10;
-  const front = w => { wins.forEach(x => x.classList.remove('top')); w.classList.add('top'); w.style.zIndex = ++z; };
-  function layout() {
-    if (isPhone()) return;
-    const W = desk.clientWidth;
-    const H = desk.clientHeight;
-    const start = { charmz:[W*0.34, 56], stiffnt:[W*0.50, Math.max(200, Math.min(300, H - 470))], rawrndry:[W*0.68, 76] };
-    wins.forEach(w => { const p = start[w.dataset.id]; w.style.left = Math.min(p[0], W - w.offsetWidth - 16) + 'px'; w.style.top = p[1] + 'px'; });
+  // =================== windows ===================
+  const desk = $('#desk'), winsEl = $('#wins');
+  let current = null, z = 10, maxed = null;
+
+  function winHtml(it, mode) {
+    return `<article class="win ${mode} enter${it.flat ? ' flat' : ''}" data-id="${it.id}" style="--c:${it.c}" aria-labelledby="t-${it.id}">
+      <div class="bar">
+        <button class="light r" aria-label="Close ${esc(it.title)} details"></button>
+        <button class="light y" tabindex="-1" aria-hidden="true"></button>
+        ${it.flat ? '<button class="light g" disabled aria-label="Nothing more to open"></button>' : `<button class="light g" aria-label="Open ${esc(it.title)}" aria-expanded="false"></button>`}
+        <span class="t" id="t-${it.id}">${it.title}</span><span class="m">${it.bar}</span>
+      </div>
+      <div class="wbody">
+        <div class="stage"><span class="mot">${MOTIF[it.m]}</span></div>
+        ${it.flat ? `<div class="flatbody">${bodyHtml(it)}${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}</div>` : `<p class="wline">${it.short}</p>`}
+        ${it.wip ? '<span class="wip">update in progress</span>' : ''}
+        ${tagsHtml(it.tags, mode === 'compact' ? 3 : 4)}
+        ${it.flat ? '' : '<button class="more">more →</button>'}
+      </div>
+      ${it.flat ? '' : detailHtml(it)}
+      ${it.id === 'charmz' ? '<img class="wcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="46" height="61" draggable="false">' : ''}
+      ${it.id === 'rawrndry' ? '<button class="wdino" aria-label="Poke the dino"><img src="assets/rawrndry-dino.webp" alt="" width="48" height="60" draggable="false"></button>' : ''}
+      ${it.id === 'stiffnt' ? `<button class="steven" aria-label="Poke Steven the cat">
+        <img class="stv" src="assets/steven-carried.png" alt="" width="40" height="57" draggable="false">
+        <span class="bubble" aria-live="polite"></span></button>` : ''}
+    </article>`;
   }
-  layout(); front(winsById.stiffnt);
-  addEventListener('resize', layout);
-  wins.forEach(w => {
+
+  function layout() {
+    const ws = [...winsEl.querySelectorAll('.win')];
+    if (isPhone() || !ws.length) return;
+    const W = desk.clientWidth, H = desk.clientHeight, n = ws.length;
+    const cols = Math.min(n, 3), rows = Math.ceil(n / cols);
+    const x0 = W >= 1180 ? Math.max(440, W * 0.3) : 24, x1 = W - 24;
+    const colW = (x1 - x0) / cols;
+    const ww = n === 1 ? Math.min(460, colW - 24) : n > 3 ? Math.min(270, colW - 20) : Math.min(320, colW - 24);
+    const stagger = rows === 1 ? [0, 64, 24] : [0, 22, 8];
+    const rowH = Math.min(300, (H - 170) / rows);
+    ws.forEach((w, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      w.style.width = ww + 'px';
+      w.style.left = Math.round(x0 + c * colW + (colW - ww) / 2) + 'px';
+      w.style.top = Math.round((n === 1 ? 60 : 48) + r * rowH + stagger[c]) + 'px';
+    });
+  }
+
+  function front(w) {
+    winsEl.querySelectorAll('.win').forEach(x => x.classList.remove('top'));
+    w.classList.add('top'); w.style.zIndex = ++z;
+  }
+
+  function openGroup(id, user) {
+    const g = GROUPS.find(x => x.id === id) || GROUPS[0];
+    if (maxed) restore();
+    if (current === g.id) { winsEl.querySelectorAll('.win').forEach(w => flash(w)); tone(g.note); return; }
+    current = g.id;
+    const mode = g.items.length === 1 ? 'solo' : g.items.length > 3 ? 'compact' : '';
+    winsEl.innerHTML = g.items.map(k => winHtml(ITEMS[k], mode)).join('');
+    const ws = [...winsEl.querySelectorAll('.win')];
+    ws.forEach((w, i) => { w.style.animationDelay = (i * 60) + 'ms'; w.addEventListener('animationend', () => { w.classList.remove('enter'); if (w.classList.contains('flat')) flash(w); }, { once:true }); wire(w); });
+    layout();
+    front(ws[Math.min(1, ws.length - 1)]);
+    dock.querySelectorAll('a[data-g]').forEach(a => a.setAttribute('aria-current', a.dataset.g === g.id));
+    if (user) {
+      g.items.forEach((k, i) => tone(ITEMS[k].note, i * 0.07));
+      setHash(g.id === 'apps' ? location.pathname : '#' + g.id);
+    }
+  }
+
+  function maximize(w) {
+    if (maxed === w) return;
+    if (maxed) restore();
+    maxed = w; front(w);
+    w.classList.add('max'); desk.classList.add('has-max');
+    w.querySelector('.light.g').setAttribute('aria-expanded', 'true');
+    tone(ITEMS[w.dataset.id].note); tone(ITEMS[w.dataset.id].note * 1.5, 0.08);
+    setTimeout(() => w.querySelector('.light.r').focus({ preventScroll:true }), 50);
+  }
+  function restore() {
+    if (!maxed) return;
+    const w = maxed; maxed = null;
+    w.classList.remove('max'); desk.classList.remove('has-max');
+    w.querySelector('.light.g').setAttribute('aria-expanded', 'false');
+    w.querySelector('.light.g').focus({ preventScroll:true });
+  }
+  function flash(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 2200); }
+  function nope(w) { w.classList.remove('nope'); void w.offsetWidth; w.classList.add('nope'); tone(147); }
+
+  function wire(w) {
+    const it = ITEMS[w.dataset.id];
     w.addEventListener('pointerdown', () => front(w));
-    w.addEventListener('pointerenter', () => tone(KEYS[{charmz:'a',stiffnt:'b',rawrndry:'c'}[w.dataset.id]][1]));
+    w.addEventListener('pointerenter', () => { if (!maxed) tone(it.note); });
+    w.querySelector('.light.g').addEventListener('click', e => { e.stopPropagation(); if (it.flat) { nope(w); return; } maxed === w ? restore() : maximize(w); });
+    // Red light: closes the full-screen view (Mac convention); on a normal window it can't close, so it shakes.
+    w.querySelector('.light.r').addEventListener('click', e => { e.stopPropagation(); maxed === w ? restore() : nope(w); });
+    w.querySelector('.light.y').addEventListener('click', e => { e.stopPropagation(); nope(w); });
+    w.querySelector('.wbody').addEventListener('click', e => { if (!it.flat && !e.target.closest('a')) maximize(w); });
     const bar = w.querySelector('.bar');
+    bar.addEventListener('dblclick', e => { if (it.flat || e.target.closest('button')) return; maxed === w ? restore() : maximize(w); });
     bar.addEventListener('pointerdown', e => {
-      if (isPhone()) return;
-      e.preventDefault(); bar.setPointerCapture(e.pointerId);
-      const r = desk.getBoundingClientRect(), dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop;
+      if (isPhone() || maxed || e.target.closest('button')) return;
+      e.preventDefault(); bar.setPointerCapture(e.pointerId); w.classList.add('dragging');
+      w.dispatchEvent(new CustomEvent('stevenpose', { detail:'carried' }));
+      const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop;
       const move = ev => {
-        w.style.left = Math.max(-w.offsetWidth + 80, Math.min(r.width - 80, ev.clientX - dx)) + 'px';
-        w.style.top = Math.max(40, Math.min(desk.clientHeight - 60, ev.clientY - dy)) + 'px';
+        w.style.left = Math.max(-w.offsetWidth + 80, Math.min(desk.clientWidth - 80, ev.clientX - dx)) + 'px';
+        w.style.top = Math.max(8, Math.min(desk.clientHeight - 60, ev.clientY - dy)) + 'px';
       };
-      const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+      const up = () => { w.classList.remove('dragging'); w.dispatchEvent(new CustomEvent('stevenpose', { detail:'carried' })); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
       bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up);
     });
-  });
+    const st = w.querySelector('.steven');
+    if (st) {
+      const bubble = st.querySelector('.bubble'), says = ['mrrp?', 'hey!', 'stretch your neck', '>:(', 'purrr'];
+      let pokes = 0, bt, pt;
+      const img = st.querySelector('.stv');
+      const pose = n => { img.src = 'assets/steven-' + n + '.png'; const big = n === 'carried' ? [40, 57] : [52, 62]; img.width = big[0]; img.height = big[1]; };
+      w.addEventListener('stevenpose', e => pose(e.detail));
+      st.addEventListener('pointerdown', e => e.stopPropagation());
+      st.addEventListener('click', e => {
+        e.stopPropagation();
+        bubble.textContent = says[pokes++ % says.length]; bubble.classList.add('on');
+        st.classList.remove('poked'); void st.offsetWidth; st.classList.add('poked');
+        pose('stretch'); clearTimeout(pt); pt = setTimeout(() => pose('carried'), 1400);
+        tone([392, 440, 494, 311, 349][(pokes - 1) % 5]);
+        clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('on'), 1600);
+      });
+    }
+  }
+  addEventListener('resize', layout);
 
-  // ---------- Steven ----------
-  const steven = document.getElementById('steven'), bubble = document.getElementById('bubble');
-  const says = ['mrrp?', 'hey!', 'stretch your neck', '>:(', 'purrr'];
-  let pokes = 0, bt;
-  steven.addEventListener('click', e => {
+  // Steven in the open Stiffn't window: poke = squish; drag = carried pose, kept inside the window
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.vsteven'); if (!b || isPhone()) return;
+    e.preventDefault(); e.stopPropagation();
+    const box = b.parentElement, img = b.querySelector('img'), txt = box.querySelector('.dtext');
+    const r = box.getBoundingClientRect(), br = b.getBoundingClientRect();
+    // Root cause of "he disappears": he could be dropped over the picture or the window edge. Rule: keep him on the text side.
+    const minX = txt ? txt.getBoundingClientRect().left - r.left : 0;
+    const dx = e.clientX - br.left, dy = e.clientY - br.top, x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
+    b.setPointerCapture(e.pointerId);
+    let bx = 0, by = 0, tx = 0, ty = 0, raf = 0;
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+      if (!moved) {
+        moved = true; b.classList.add('held'); img.src = 'assets/steven-carried.png'; tone(330);
+        bx = b.offsetLeft; by = b.offsetTop;
+        b.style.left = bx + 'px'; b.style.top = by + 'px'; b.style.right = 'auto'; b.style.bottom = 'auto';
+      }
+      const w = b.offsetWidth, h = b.offsetHeight;
+      tx = Math.max(minX, Math.min(r.width - w - 8, ev.clientX - r.left - w / 2)) - bx;
+      ty = Math.max(8, Math.min(r.height - h - 8, ev.clientY - r.top - 12)) - by;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; b.style.transform = `translate3d(${tx}px,${ty}px,0)`; });
+    };
+    const up = () => {
+      b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+      if (moved) { cancelAnimationFrame(raf); raf = 0; b.style.left = (bx + tx) + 'px'; b.style.top = (by + ty) + 'px'; b.style.transform = ''; b.classList.remove('held'); img.src = 'assets/steven-stretch.webp'; tone(392, 0); }
+      else { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
+    };
+    b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.vsteven'); if (!b) return;
     e.stopPropagation();
-    bubble.textContent = says[pokes++ % says.length]; bubble.classList.add('on');
-    steven.classList.remove('poked'); void steven.offsetWidth; steven.classList.add('poked');
-    tone([392, 440, 494, 311, 349][(pokes - 1) % 5]);
-    clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('on'), 1600);
+    if (isPhone()) { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
   });
 
-  // ---------- accent + load time ----------
+  // Hanging charms (Charmz C on the desktop window and in the open view): click = a swing,
+  // and the cursor brushing past pushes it along (sweep left past it, it swings left).
+  // Named .hang, not .swing: .swing is already the Charmz motif's hover animation, and sharing it made the cursor kick the motif too.
+  // Bug found: grab-and-drag on the open C felt weird (it jumped to the pointer angle). Rule: never drag it; only kick it.
+  const swings = new Map(); let swRaf = 0, lastMx = null, lastMy = null;
+  function swStep() {
+    swRaf = 0;
+    for (const [el, s] of swings) {
+      s.v += -s.a * 0.045; s.v *= 0.955; s.a = Math.max(-65, Math.min(65, s.a + s.v));
+      if (Math.abs(s.a) < 0.25 && Math.abs(s.v) < 0.25) { el.style.transform = ''; el.classList.remove('live'); swings.delete(el); continue; }
+      el.style.transform = `rotate(${s.a}deg)`;
+    }
+    if (swings.size) swRaf = requestAnimationFrame(swStep);
+  }
+  function kick(el, imp) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let s = swings.get(el);
+    if (!s) { s = { a: 0, v: 0 }; swings.set(el, s); el.classList.add('live'); }
+    s.v += imp; if (!swRaf) swRaf = requestAnimationFrame(swStep);
+  }
+  document.addEventListener('pointermove', e => {
+    const mvx = lastMx === null ? 0 : e.clientX - lastMx, mvy = lastMy === null ? 0 : e.clientY - lastMy;
+    lastMx = e.clientX; lastMy = e.clientY;
+    if (Math.hypot(mvx, mvy) < 1 || Math.hypot(mvx, mvy) > 200) return;
+    document.querySelectorAll('.hang').forEach(el => {
+      const r = el.getBoundingClientRect(); if (!r.width) return;
+      const cx = r.left + r.width / 2, dx = cx - e.clientX;
+      const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10, near = Math.abs(dx) < r.width / 2 + 34;
+      if (!inY || !near) return;
+      const f = 1 - Math.abs(dx) / (r.width / 2 + 34);
+      kick(el, Math.max(-2, Math.min(2, -mvx * 0.15)) * f);   // carried along the cursor's motion (positive angle = bottom swings left)
+    });
+  }, { passive: true });
+  let swDir = 1;
+  document.addEventListener('pointerdown', e => { if (e.target.closest('.hang, .wdino')) e.stopPropagation(); }, true);
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.hang'); if (!c) return;
+    e.stopPropagation(); e.preventDefault();
+    swDir = -swDir; kick(c, swDir * 9); tone(523); tone(659, 0.07);
+    nudgeMore(c);
+  }, true);
+  // After you play with a window's toy, its "more →" wiggles: there's more to see.
+  function nudgeMore(el) {
+    const w = el.closest('.win'); if (!w || w.classList.contains('max')) return;
+    const m = w.querySelector('.more'); if (!m) return;
+    m.classList.remove('nudge'); void m.offsetWidth; m.classList.add('nudge');
+  }
+  // Rawrndry dino on the desktop window: click and it blows one bubble that floats off and pops.
+  document.addEventListener('click', e => {
+    const d = e.target.closest('.wdino'); if (!d) return;
+    e.stopPropagation(); e.preventDefault();
+    d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff');
+    const b = document.createElement('span'); b.className = 'wbub';
+    b.style.setProperty('--dx', -(30 + Math.random() * 40) + 'px');
+    d.parentElement.appendChild(b);
+    b.addEventListener('animationend', () => b.remove());
+    tone(440); tone(660, 0.1); setTimeout(() => popSound(), 1500);
+    nudgeMore(d);
+  }, true);
+
+  // Rawrndry dino: every click blows one bubble. Press and drag across bubbles to pop them all in one sweep.
+  // Bubbles float up slowly, a quick swipe pushes them, and they pop the moment you press one (squash, burst, droplets, a "pop").
+  let bubbleRaf = 0;
+  const bubbles = [];
+  // Bug found: pushing bubbles away whenever the cursor came near meant they always fled, so you could never pop one.
+  // Rule: only a quick swipe pushes; a slow approach leaves them still (and slows the one under you) so you can pop it.
+  const cursor = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+  function popSound() {
+    if (!soundOn) return;
+    try {
+      const c = audio(), t = c.currentTime;
+      const n = c.createBuffer(1, c.sampleRate * 0.06, c.sampleRate), d = n.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 1400; bp.Q.value = 1.2;
+      g.gain.value = 0.5; src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+      const o = c.createOscillator(), og = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(900 + Math.random() * 500, t); o.frequency.exponentialRampToValueAtTime(220, t + 0.09);
+      og.gain.setValueAtTime(0.18, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.11);
+    } catch (e) {}
+  }
+  function popBubble(bb) {
+    if (bb.popped) return;
+    bb.popped = true; popSound();
+    const el = bb.el, box = el.parentElement, cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+    el.classList.add('pop');
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + Math.random() * .4, dist = bb.s * (.55 + Math.random() * .35);
+      const dr = document.createElement('span'); dr.className = 'vdrop';
+      dr.style.left = cx + 'px'; dr.style.top = cy + 'px';
+      dr.style.setProperty('--x', Math.cos(a) * dist + 'px'); dr.style.setProperty('--y', Math.sin(a) * dist + 'px');
+      box.appendChild(dr); setTimeout(() => dr.remove(), 420);
+    }
+    setTimeout(() => { el.remove(); const i = bubbles.indexOf(bb); if (i >= 0) bubbles.splice(i, 1); }, 260);
+  }
+  function stepBubbles() {
+    bubbleRaf = 0;
+    const now = performance.now();
+    for (const bb of bubbles.slice()) {
+      if (bb.popped) continue;
+      const box = bb.el.parentElement;
+      if (!box || !box.closest('.max, .sheet.on')) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+      const r = box.getBoundingClientRect(), cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+      const mx = cursor.x - r.left, my = cursor.y - r.top, dx = cx - mx, dy = cy - my, dist = Math.hypot(dx, dy), reach = bb.s * .5 + 70;
+      if (dist < bb.s * .5 + 6 && Math.hypot(cursor.vx, cursor.vy) < 6) { bb.vx *= 0.8; bb.vy *= 0.8; }  // hovering: it slows under you
+      bb.vx += Math.sin(now / 900 + bb.phase) * 0.012;                  // gentle sway
+      bb.vy += (-0.32 - bb.vy) * 0.02;                                   // slow rise
+      bb.vx *= 0.96; bb.vy *= 0.97;
+      bb.x += bb.vx; bb.y += bb.vy;
+      if (bb.x < 0) { bb.x = 0; bb.vx = Math.abs(bb.vx) * .6; }
+      if (bb.x > box.clientWidth - bb.s) { bb.x = box.clientWidth - bb.s; bb.vx = -Math.abs(bb.vx) * .6; }
+      if (bb.y < -bb.s) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+      bb.el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+    }
+    if (bubbles.length) bubbleRaf = requestAnimationFrame(stepBubbles);
+  }
+  // Bug found: popping on 'click' failed because a click needs press and release on the same element,
+  // and the bubble floats away in between. Rule: pop on pointerdown, the instant you touch it.
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('.max .detail:has(.vdino), .sheet.on .detail:has(.vdino)') && !e.target.closest('a, button:not(.vbub)')) sweeping = true;
+    const p = e.target.closest('.vbub'); if (!p) return;
+    e.stopPropagation(); e.preventDefault();
+    const bb = bubbles.find(x => x.el === p); if (bb) popBubble(bb);
+  }, true);
+  let sweeping = false;
+  document.addEventListener('pointerup', () => { sweeping = false; });
+  document.addEventListener('pointermove', e => {
+    if (sweeping) for (const bb of bubbles) {
+      if (bb.popped || !bb.el.parentElement) continue;
+      const r = bb.el.getBoundingClientRect();
+      if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2 + 6) popBubble(bb);
+    }
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    cursor.vx = e.clientX - cursor.x; cursor.vy = e.clientY - cursor.y;
+    if (Math.abs(cursor.vx) > 300 || Math.abs(cursor.vy) > 300) cursor.vx = cursor.vy = 0;  // first move / jump
+    cursor.x = e.clientX; cursor.y = e.clientY;
+    const speed = Math.hypot(cursor.vx, cursor.vy);
+    if (speed < 8) return;                                                // slow approach: no push, so you can pop them
+    for (const bb of bubbles) {                                           // quick swipe: carried along the cursor's path
+      if (bb.popped || !bb.el.parentElement) continue;
+      const r = bb.el.parentElement.getBoundingClientRect();
+      const ex = cursor.x - r.left, ey = cursor.y - r.top, k = Math.max(0, Math.min(1,  // closest point on this move's segment
+        ((bb.x + bb.s / 2 - ex + cursor.vx) * cursor.vx + (bb.y + bb.s / 2 - ey + cursor.vy) * cursor.vy) / (speed * speed)));
+      const px = ex - cursor.vx + cursor.vx * k, py = ey - cursor.vy + cursor.vy * k;
+      const d = Math.hypot(bb.x + bb.s / 2 - px, bb.y + bb.s / 2 - py), reach = bb.s * .5 + 50;
+      if (d < reach) { const f = (1 - d / reach) * Math.min(speed, 60) * 0.2; bb.vx += cursor.vx / speed * f; bb.vy += cursor.vy / speed * f; }
+    }
+  }, { passive: true });
+  document.addEventListener('click', e => {
+    if (e.target.closest('.vbub')) { e.stopPropagation(); return; }
+    const d = e.target.closest('.vdino'); if (!d) return;
+    e.stopPropagation();
+    d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff'); tone(330 + Math.random() * 120);
+    const box = d.parentElement;
+    const blow = () => {
+      if (bubbles.filter(x => !x.popped).length >= 25) return;
+      const s = 38 + Math.random() * 46, el = document.createElement('button');
+      el.className = 'vbub'; el.setAttribute('aria-label', 'Pop the bubble'); el.style.width = s + 'px';
+      el.innerHTML = '<img src="assets/bubble.webp" alt="">';
+      const bb = { el, s, x: box.clientWidth - 150 - Math.random() * 50, y: box.clientHeight - 140 - Math.random() * 30,
+                   vx: -(0.4 + Math.random() * 0.6), vy: -(0.2 + Math.random() * 0.3), phase: Math.random() * 6 };
+      el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+      box.appendChild(el); bubbles.push(bb);
+      if (!bubbleRaf) bubbleRaf = requestAnimationFrame(stepBubbles);
+    };
+    blow();
+  });
+
+  // =================== keys ===================
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { if (sheet.classList.contains('on')) { closeSheet(); return; } if (maxed) { restore(); return; } }
+    if (document.body.classList.contains('list')) return;
+    if (/^[1-7]$/.test(e.key)) { openGroup(GROUPS[+e.key - 1].id, true); return; }
+    const i = 'abcdef'.indexOf(e.key.toLowerCase());
+    if (i >= 0) { const w = winsEl.querySelectorAll('.win')[i]; if (w) { flash(w); tone(ITEMS[w.dataset.id].note); } }
+  });
+
+  // =================== list view ===================
+  $('#menulinks').innerHTML = SECTIONS.map(s => `<a href="#${s.id}">${s.title}</a>`).join('');
+  $('#groups').innerHTML = SECTIONS.map(s => `
+    <section class="group" id="${s.id}" style="--c:${s.c}">
+      <div class="ghead"><span class="bar2"></span><h2>${s.title}</h2></div>
+      <div class="grid">
+        ${s.items.map(k => { const it = ITEMS[k]; return `
+          <article class="item${it.flat ? ' flat' : ''}" style="--c:${it.c}" data-tags="${it.nofilter ? '*' : it.tags.join('|')}" data-note="${it.note}">
+            <div class="itop" data-id="${k}"><span class="mini">${MOTIF[it.m]}</span>
+              <div><h3>${it.full || it.title}</h3><span class="meta">${it.meta}</span></div></div>
+            ${it.flat ? bodyHtml(it) + (it.links ? `<div class="links">${it.links.join('')}</div>` : '') : `<p>${it.short}</p>`}
+            ${it.wip ? '<span class="wip">update in progress</span>' : ''}
+            ${tagsHtml(it.tags)}
+            ${it.flat ? '' : `<button class="more" style="--c:${it.c}" aria-label="More about ${esc(it.full || it.title)}">more →</button>`}
+          </article>`; }).join('')}
+      </div>
+      <p class="empty" hidden>Nothing here with this tag.</p>
+    </section>`).join('');
+  document.querySelectorAll('.item').forEach(el => {
+    el.addEventListener('pointerenter', () => tone(+el.dataset.note));
+    if (!el.classList.contains('flat')) el.addEventListener('click', e => { if (!e.target.closest('a')) openSheet(el.querySelector('.itop').dataset.id, el); });
+  });
+
+  // =================== list detail sheet ===================
+  const sheet = $('#sheet'), scrim = $('#scrim');
+  let sheetFrom = null;
+  function openSheet(id, from) {
+    const it = ITEMS[id]; sheetFrom = from;
+    sheet.style.setProperty('--c', it.c);
+    sheet.innerHTML = `<div class="bar"><button class="light r" aria-label="Close ${esc(it.title)}"></button><span class="light y" aria-hidden="true"></span><span class="light g" aria-hidden="true"></span>
+      <span class="t">${it.title}</span><span class="m">${it.bar}</span></div>${detailHtml(it, 'sheetTitle')}`;
+    sheet.classList.add('on'); scrim.classList.add('on'); document.body.style.overflow = 'hidden';
+    sheet.querySelector('.light.r').addEventListener('click', closeSheet);
+    sheet.querySelector('.light.r').focus({ preventScroll:true });
+    tone(it.note); tone(it.note * 1.5, 0.08);
+  }
+  function closeSheet() {
+    if (!sheet.classList.contains('on')) return;
+    sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = '';
+    if (sheetFrom) sheetFrom.querySelector('.more').focus({ preventScroll:true });
+  }
+  scrim.addEventListener('click', closeSheet);
+
+  const all = Object.values(ITEMS).filter(it => !it.nofilter);
+  const counts = {};
+  all.forEach(it => it.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
+  const tags = Object.keys(counts).filter(t => counts[t] > 1).sort((a, b) => counts[b] - counts[a]);
+  const fEl = $('#filters');
+  fEl.innerHTML = '<span class="lab">filter</span>' +
+    `<button class="chip" aria-pressed="true" data-t="">All<sup>${all.length}</sup></button>` +
+    tags.map(t => `<button class="chip" aria-pressed="false" data-t="${t}">${t}<sup>${counts[t]}</sup></button>`).join('');
+  fEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    fEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const t = b.dataset.t;
+    document.querySelectorAll('section.group').forEach(sec => {
+      const items = sec.querySelectorAll('.item');
+      let shown = 0;
+      items.forEach(it => { const tg = it.dataset.tags; const ok = !t || tg === '*' || tg.split('|').includes(t); it.hidden = !ok; if (ok) shown++; });
+      sec.hidden = shown === 0;
+    });
+    tone(330 + 20 * tags.indexOf(t));
+  });
+
+  // =================== view switch ===================
+  function setView(v, user) {
+    const list = v === 'list';
+    document.body.classList.toggle('list', list);
+    $('#vDesk').setAttribute('aria-pressed', !list);
+    $('#vList').setAttribute('aria-pressed', list);
+    if (list) { if (maxed) restore(); scrollTo(0, 0); if (user) setHash('#list'); }
+    else { if (!current) openGroup('apps'); else layout(); if (user) setHash(current === 'apps' ? location.pathname : '#' + current); }
+    if (user) tone(list ? 440 : 523);
+  }
+  $('#vDesk').addEventListener('click', () => setView('desk', true));
+  $('#vList').addEventListener('click', () => setView('list', true));
+  $('#skip').addEventListener('click', e => { e.preventDefault(); setView('list', true); $('#filters button').focus(); });
+
+  // =================== start ===================
+  const h = location.hash.slice(1);
+  if (h === 'list' || h.startsWith('s-')) setView('list');
+  else { setView('desk'); openGroup(GROUPS.some(g => g.id === h) ? h : 'apps'); }
+  document.fonts && document.fonts.ready.then(layout);
+
   const accents = ['#FF3D7F', '#E8FF4F', '#6B93FF', '#FF8A00']; let ai = 0;
-  document.getElementById('accentBtn').addEventListener('click', () => {
+  $('#accentBtn').addEventListener('click', () => {
     ai = (ai + 1) % accents.length;
     document.documentElement.style.setProperty('--accent', accents[ai]);
     tone(440 + ai * 60);
   });
   addEventListener('load', () => setTimeout(() => {
     try { const n = performance.getEntriesByType('navigation')[0];
-      document.getElementById('loadms').textContent = Math.round(n ? (n.domContentLoadedEventEnd || n.duration) : performance.now()) + ' ms';
+      $('#loadms').textContent = Math.round(n ? (n.domContentLoadedEventEnd || n.duration) : performance.now()) + ' ms';
     } catch (e) {}
   }, 0));
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  $('#yr').textContent = new Date().getFullYear();
 })();
 </script>
 </body>
