@@ -187,7 +187,7 @@ body.list .desk{display:none}
 .v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
 .detail .vcharm{position:absolute;right:14px;top:-8px;width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .detail .vcharm{cursor:pointer}
-.swing.live{animation:none!important}
+.hang.live{animation:none!important}
 @keyframes vsw{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
 
 /* Rawrndry: cozy paper, river */
@@ -201,10 +201,10 @@ body.list .desk{display:none}
 .dtext .links a.store img{position:relative;z-index:1;width:64px;height:64px;border-radius:16px;border:3px solid #6B3F22;box-shadow:4px 5px 0 #6B3F22;transform:rotate(-6deg);transition:transform .25s var(--ease)}
 .win.max .detail:has(.vdino),.sheet .detail:has(.vdino){overflow:hidden}
 .detail .vdino{position:absolute;right:-52px;bottom:-78px;z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .35s var(--ease)}
-.detail .vdino:hover,.detail .vdino[aria-pressed="true"]{transform:rotate(-8deg) translate(-10px,-14px)}
+.detail .vdino:hover{transform:rotate(-8deg) translate(-10px,-14px)}
 .detail .vdino img{display:block;width:180px;height:auto;transform-origin:70% 100%;transition:transform .3s var(--ease)}
 .detail .vdino:hover img{transform:rotate(-4deg)}
-.detail .vdino[aria-pressed="true"] img{animation:vdinob 1.6s ease-in-out infinite}
+.detail .vdino.puff img{animation:vdinob .5s ease-in-out}
 @keyframes vdinob{50%{transform:translateY(-6px) rotate(-3deg)}}
 .vbub img{display:block;width:100%;height:auto;pointer-events:none;animation:vwob 2.2s ease-in-out infinite}
 @keyframes vwob{50%{transform:scale(1.06,.95)}}
@@ -271,9 +271,14 @@ body.list .desk{display:none}
 @keyframes dp{50%{transform:scaleY(.15)}}
 .gd{transition:transform .7s ease-out}
 .play .gd,.win:hover .gd,.dock a:hover .gd,.item:hover .gd{transform:translate(0,0)!important}
-.growp{stroke-dasharray:60}
-.play .growp,.win:hover .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .8s ease-out}
-@keyframes gr{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+/* The tree grows like a tree: trunk first, then the two branches together, then the four twigs.
+   (Before, it was one path drawn in order, so the left branch and its twigs finished before the right one started.) */
+.growp{stroke-dasharray:1 1}
+.play .growp,.win:hover .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .3s ease-out both}
+.play .g2,.win:hover .g2,.dock a:hover .g2,.item:hover .g2{animation-delay:.25s}
+.play .g3,.win:hover .g3,.dock a:hover .g3,.item:hover .g3{animation-delay:.5s}
+.win.enter .growp{stroke-dashoffset:1}
+@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .spin{transform-origin:50% 50%}
 .play .spin,.win:hover .spin,.dock a:hover .spin,.item:hover .spin{animation:sp .9s var(--ease)}
 @keyframes sp{to{transform:rotate(144deg)}}
@@ -286,11 +291,11 @@ body.list .desk{display:none}
 .steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
 .win.max .steven,.win.max .wcharm,.win.max .wdino{display:none}
 .wcharm{position:absolute;right:54px;bottom:-52px;width:46px;height:auto;z-index:2;cursor:pointer;transform-origin:42% 0;animation:vsw 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
-.wdino{position:absolute;right:-30px;bottom:-40px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
+.wdino{position:absolute;right:-18px;bottom:-24px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
 .wdino img{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .wdino:hover{transform:rotate(-8deg) translate(-4px,-6px)}
 .wdino.puff img{animation:wob .5s}
-.wbub{position:absolute;right:52px;bottom:42px;z-index:3;width:30px;height:30px;background:url(assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
+.wbub{position:absolute;right:26px;bottom:26px;z-index:3;width:30px;height:30px;background:url(assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
 @keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
 .more.nudge{animation:nudge .7s ease-in-out}
 @keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
@@ -355,6 +360,13 @@ body.list footer{display:flex}
   .hello{position:static;max-width:none;order:-1;pointer-events:auto}
   .hint{display:none}
   .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transition:opacity .25s}
+  /* Phone: windows stack, so leave room for the toys between them (the C hangs into the gap, Steven sits in it) */
+  #wins{display:flex;flex-direction:column;gap:22px}
+  .win:has(.wcharm){margin-bottom:44px}
+  .win:has(.steven){margin-top:40px}
+  .wcharm{right:auto;left:70px;bottom:-56px}
+  /* Root cause of the sideways scroll on phones: the dino peeked past the screen edge. Rule: on phones it stays inside. */
+  .wdino{right:-6px;bottom:-24px}
   .bar{cursor:default}
   .win.max{position:fixed!important;top:34px!important;left:0!important;right:0;bottom:0;width:auto!important;height:auto;border-radius:0}
   .dtext{padding-bottom:110px}
@@ -441,7 +453,7 @@ body.list footer{display:flex}
     phone:'<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
     dots:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-9px,-9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,-8px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-8px,9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,9px)"/></svg>',
     star:'<svg class="spin" width="24" height="24" viewBox="0 0 110 110" aria-hidden="true"><path d="M55 5 L66 42 L105 42 L73 64 L85 102 L55 79 L25 102 L37 64 L5 42 L44 42 Z" fill="currentColor"/></svg>',
-    tree:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="growp" d="M15 28 V16 M15 16 L7 8 M15 16 L23 8 M7 8 L4 2 M7 8 L10 2 M23 8 L20 2 M23 8 L26 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    tree:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="growp g1" pathLength="1" d="M15 28 V16"/><path class="growp g2" pathLength="1" d="M15 16 L7 8"/><path class="growp g2" pathLength="1" d="M15 16 L23 8"/><path class="growp g3" pathLength="1" d="M7 8 L4 2"/><path class="growp g3" pathLength="1" d="M7 8 L10 2"/><path class="growp g3" pathLength="1" d="M23 8 L20 2"/><path class="growp g3" pathLength="1" d="M23 8 L26 2"/></g></svg>',
     dot:'<span style="width:12px;height:12px;border-radius:50%;background:currentColor;display:block"></span>',
     me:'<span class="mono" style="font-size:18px;font-weight:700;color:var(--ink)">E<span class="blink">_</span></span>',
     mail:'<svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="2" y="2" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 4 L14 12 L25 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
@@ -642,8 +654,8 @@ body.list footer{display:flex}
           ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
         </div>
         ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
-        ${it.id === 'rawrndry' ? '<button class="vdino" aria-pressed="false" aria-label="The dinosaur. Click to start or stop the bubbles."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
-        ${it.id === 'charmz' ? '<img class="vcharm swing" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="84" height="111" draggable="false">' : ''}
+        ${it.id === 'rawrndry' ? '<button class="vdino" aria-label="The dinosaur. Each click blows a bubble."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
+        ${it.id === 'charmz' ? '<img class="vcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="84" height="111" draggable="false">' : ''}
       </div>`;
 
   // =================== sound ===================
@@ -707,8 +719,8 @@ body.list footer{display:flex}
         ${it.flat ? '' : '<button class="more">more →</button>'}
       </div>
       ${it.flat ? '' : detailHtml(it)}
-      ${it.id === 'charmz' ? '<img class="wcharm swing" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="46" height="61" draggable="false">' : ''}
-      ${it.id === 'rawrndry' ? '<button class="wdino" aria-label="Poke the dino"><img src="assets/rawrndry-dino.webp" alt="" width="78" height="98" draggable="false"></button>' : ''}
+      ${it.id === 'charmz' ? '<img class="wcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="46" height="61" draggable="false">' : ''}
+      ${it.id === 'rawrndry' ? '<button class="wdino" aria-label="Poke the dino"><img src="assets/rawrndry-dino.webp" alt="" width="48" height="60" draggable="false"></button>' : ''}
       ${it.id === 'stiffnt' ? `<button class="steven" aria-label="Poke Steven the cat">
         <img class="stv" src="assets/steven-carried.png" alt="" width="40" height="57" draggable="false">
         <span class="bubble" aria-live="polite"></span></button>` : ''}
@@ -746,7 +758,7 @@ body.list footer{display:flex}
     const mode = g.items.length === 1 ? 'solo' : g.items.length > 3 ? 'compact' : '';
     winsEl.innerHTML = g.items.map(k => winHtml(ITEMS[k], mode)).join('');
     const ws = [...winsEl.querySelectorAll('.win')];
-    ws.forEach((w, i) => { w.style.animationDelay = (i * 60) + 'ms'; w.addEventListener('animationend', () => w.classList.remove('enter'), { once:true }); wire(w); });
+    ws.forEach((w, i) => { w.style.animationDelay = (i * 60) + 'ms'; w.addEventListener('animationend', () => { w.classList.remove('enter'); if (w.classList.contains('flat')) flash(w); }, { once:true }); wire(w); });
     layout();
     front(ws[Math.min(1, ws.length - 1)]);
     dock.querySelectorAll('a[data-g]').forEach(a => a.setAttribute('aria-current', a.dataset.g === g.id));
@@ -772,7 +784,7 @@ body.list footer{display:flex}
     w.querySelector('.light.g').setAttribute('aria-expanded', 'false');
     w.querySelector('.light.g').focus({ preventScroll:true });
   }
-  function flash(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 1300); }
+  function flash(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 2200); }
   function nope(w) { w.classList.remove('nope'); void w.offsetWidth; w.classList.add('nope'); tone(147); }
 
   function wire(w) {
@@ -857,6 +869,7 @@ body.list footer{display:flex}
 
   // Hanging charms (Charmz C on the desktop window and in the open view): click = a swing,
   // and the cursor brushing past pushes it along (sweep left past it, it swings left).
+  // Named .hang, not .swing: .swing is already the Charmz motif's hover animation, and sharing it made the cursor kick the motif too.
   // Bug found: grab-and-drag on the open C felt weird (it jumped to the pointer angle). Rule: never drag it; only kick it.
   const swings = new Map(); let swRaf = 0, lastMx = null, lastMy = null;
   function swStep() {
@@ -878,7 +891,7 @@ body.list footer{display:flex}
     const mvx = lastMx === null ? 0 : e.clientX - lastMx, mvy = lastMy === null ? 0 : e.clientY - lastMy;
     lastMx = e.clientX; lastMy = e.clientY;
     if (Math.hypot(mvx, mvy) < 1 || Math.hypot(mvx, mvy) > 200) return;
-    document.querySelectorAll('.swing').forEach(el => {
+    document.querySelectorAll('.hang').forEach(el => {
       const r = el.getBoundingClientRect(); if (!r.width) return;
       const cx = r.left + r.width / 2, dx = cx - e.clientX;
       const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10, near = Math.abs(dx) < r.width / 2 + 34;
@@ -888,9 +901,9 @@ body.list footer{display:flex}
     });
   }, { passive: true });
   let swDir = 1;
-  document.addEventListener('pointerdown', e => { if (e.target.closest('.swing, .wdino')) e.stopPropagation(); }, true);
+  document.addEventListener('pointerdown', e => { if (e.target.closest('.hang, .wdino')) e.stopPropagation(); }, true);
   document.addEventListener('click', e => {
-    const c = e.target.closest('.swing'); if (!c) return;
+    const c = e.target.closest('.hang'); if (!c) return;
     e.stopPropagation(); e.preventDefault();
     swDir = -swDir; kick(c, swDir * 9); tone(523); tone(659, 0.07);
     nudgeMore(c);
@@ -914,14 +927,13 @@ body.list footer{display:flex}
     nudgeMore(d);
   }, true);
 
-  // Rawrndry dino: click to start bubbles, click again to stop.
+  // Rawrndry dino: every click blows one bubble. Press and drag across bubbles to pop them all in one sweep.
   // Bubbles float up slowly, a quick swipe pushes them, and they pop the moment you press one (squash, burst, droplets, a "pop").
-  let bubbleTimer = null, bubbleRaf = 0;
+  let bubbleRaf = 0;
   const bubbles = [];
   // Bug found: pushing bubbles away whenever the cursor came near meant they always fled, so you could never pop one.
   // Rule: only a quick swipe pushes; a slow approach leaves them still (and slows the one under you) so you can pop it.
   const cursor = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
-  function stopBubbles(d) { clearInterval(bubbleTimer); bubbleTimer = null; if (d) d.setAttribute('aria-pressed', 'false'); }
   function popSound() {
     if (!soundOn) return;
     try {
@@ -975,10 +987,20 @@ body.list footer{display:flex}
   // Bug found: popping on 'click' failed because a click needs press and release on the same element,
   // and the bubble floats away in between. Rule: pop on pointerdown, the instant you touch it.
   document.addEventListener('pointerdown', e => {
+    if (e.target.closest('.max .detail:has(.vdino), .sheet.on .detail:has(.vdino)') && !e.target.closest('a, button:not(.vbub)')) sweeping = true;
     const p = e.target.closest('.vbub'); if (!p) return;
     e.stopPropagation(); e.preventDefault();
     const bb = bubbles.find(x => x.el === p); if (bb) popBubble(bb);
   }, true);
+  let sweeping = false;
+  document.addEventListener('pointerup', () => { sweeping = false; });
+  document.addEventListener('pointermove', e => {
+    if (sweeping) for (const bb of bubbles) {
+      if (bb.popped || !bb.el.parentElement) continue;
+      const r = bb.el.getBoundingClientRect();
+      if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2 + 6) popBubble(bb);
+    }
+  }, { passive: true });
   document.addEventListener('pointermove', e => {
     cursor.vx = e.clientX - cursor.x; cursor.vy = e.clientY - cursor.y;
     if (Math.abs(cursor.vx) > 300 || Math.abs(cursor.vy) > 300) cursor.vx = cursor.vy = 0;  // first move / jump
@@ -999,12 +1021,10 @@ body.list footer{display:flex}
     if (e.target.closest('.vbub')) { e.stopPropagation(); return; }
     const d = e.target.closest('.vdino'); if (!d) return;
     e.stopPropagation();
-    if (d.getAttribute('aria-pressed') === 'true') { stopBubbles(d); tone(262); return; }
-    stopBubbles(); d.setAttribute('aria-pressed', 'true'); tone(330); tone(440, 0.08);
+    d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff'); tone(330 + Math.random() * 120);
     const box = d.parentElement;
     const blow = () => {
-      if (!box.isConnected || !box.closest('.max, .sheet.on')) { stopBubbles(d); return; }
-      if (bubbles.filter(x => !x.popped).length >= 12) return;
+      if (bubbles.filter(x => !x.popped).length >= 25) return;
       const s = 38 + Math.random() * 46, el = document.createElement('button');
       el.className = 'vbub'; el.setAttribute('aria-label', 'Pop the bubble'); el.style.width = s + 'px';
       el.innerHTML = '<img src="assets/bubble.webp" alt="">';
@@ -1014,7 +1034,7 @@ body.list footer{display:flex}
       box.appendChild(el); bubbles.push(bb);
       if (!bubbleRaf) bubbleRaf = requestAnimationFrame(stepBubbles);
     };
-    blow(); bubbleTimer = setInterval(blow, 1100);
+    blow();
   });
 
   // =================== keys ===================
