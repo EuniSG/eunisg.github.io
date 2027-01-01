@@ -23,12 +23,16 @@ const MOTIF = {
 
 const CLOUD = 'M70 190 C26 190 4 160 14 126 C24 94 56 82 84 90 C92 48 130 24 172 32 C200 4 262 4 290 44 C330 34 374 62 374 104 C408 114 418 166 386 190 Z';
 const VIBE = {
-  academy: `<div class="sun"></div><div class="sea"></div>
-    <svg class="palm" viewBox="0 0 200 420" aria-hidden="true"><path d="M112 420C122 300 116 200 88 112L98 108C134 200 142 300 136 420Z" fill="#7A5236"/><g fill="#3F6B52"><path d="M94 110C70 66 30 60 2 92C34 84 62 92 94 110Z"/><path d="M94 110C62 100 20 124 16 172C38 140 62 122 94 110Z"/><path d="M94 110C84 62 58 34 20 32C54 50 74 76 94 110Z"/></g><g fill="#5B8A67"><path d="M94 110C106 60 144 36 186 52C150 58 120 78 94 110Z"/><path d="M94 110C136 92 180 112 192 156C162 128 130 114 94 110Z"/><path d="M94 110C124 124 142 156 138 196C122 162 110 136 94 110Z"/></g></svg>
-    <div class="apps"><div class="mac"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't on the Mac"></div>
-    <div class="ph"><img src="assets/charmz-pile.webp" alt="Charmz on the iPhone"></div>
-    <div class="wide"><img src="assets/rawrndry-river.webp" alt="Rawrndry on the iPhone, sideways"></div></div>
-    <div class="foot"><span>CBL</span><span>Market</span><span>UX</span><span>UI</span><img src="assets/academy-binus.webp" alt="BINUS University and Apple Developer Academy"></div>`,
+  academy: `<div class="board">
+      <svg class="ink" viewBox="0 0 600 620" aria-hidden="true"><path d="M268 96C292 76 310 74 330 84"/><path d="M150 286C146 296 146 302 148 311M138 301L148 313L158 302"/><path d="M28 27C90 16 220 20 268 34C292 90 286 210 276 272C200 286 80 280 34 268C22 190 20 90 30 24" stroke-dasharray="1 9"/></svg>
+      <p class="y n1"><b>challenge</b></p><p class="y n2"><b>who is<br>it for?</b></p><p class="y n3"><b>what<br>already<br>exists?</b></p><p class="p n4"><b>let's<br>try it</b></p>
+      <img class="s1" src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't">
+      <img class="s2" src="assets/charmz-pile.webp" alt="Charmz">
+      <img class="s3" src="assets/rawrndry-river.webp" alt="Rawrndry">
+      <p class="b n5"><b>Force Touch<br>trackpad<br>purr</b></p><p class="g n6"><b>blow to<br>dry</b></p><p class="p n7"><b>swap with<br>a friend</b></p>
+      <img class="lock" src="assets/academy-binus.webp" alt="BINUS University and Apple Developer Academy">
+      <div class="card"><svg viewBox="0 0 180 122" role="img" aria-label="Postcard from Bali"><rect width="180" height="122" fill="#FBF6EA"/><svg x="7" y="7" width="166" height="108" viewBox="0 0 166 108"><rect width="166" height="108" fill="#2E8C96"/><path d="M0 40C24 30 40 46 62 42S104 20 126 28S154 30 166 20V108H0Z" fill="#62B7B4"/><path d="M0 62C22 52 44 68 66 62S108 42 130 50S156 50 166 42V108H0Z" fill="#FBF6EA"/><path d="M0 68C22 58 44 74 66 68S108 48 130 56S156 56 166 48V108H0Z" fill="#E9CB94"/><g transform="translate(128 82)"><ellipse cx="4" cy="5" rx="15" ry="14" fill="#CDAA70"/><circle r="14" fill="#F4F1EA"/><path d="M0 0L0-14A14 14 0 0 1 12.1-7ZM0 0L12.1 7A14 14 0 0 1 0 14ZM0 0L-12.1 7A14 14 0 0 1-12.1-7Z" fill="#E2553D"/><circle r="1.8" fill="#2B2620"/></g><rect x="97" y="86" width="9" height="17" rx="1.5" transform="rotate(-24 101 94)" fill="#3E6FB0"/><g transform="translate(18 104)" fill="#2F6B4F"><path d="M0 0C-12-6-20-16-20-28C-8-24 0-14 0 0ZM0 0C-4-14 0-28 10-36C14-22 10-8 0 0ZM0 0C6-12 18-20 32-20C28-8 14 0 0 0Z"/></g><text x="9" y="36" font-size="38" letter-spacing="1" fill="#FBF6EA">Bali</text></svg></svg></div>
+    </div>`,
   oracle: `<div class="tower" aria-hidden="true">${[60,120,180,240,300,360,420,480,540,600].map(t => `<i style="top:${t}px"></i>`).join('')}<b></b></div>
     <span class="pt" aria-hidden="true"></span><span class="pt" style="animation-delay:1.2s" aria-hidden="true"></span><span class="pt" style="animation-delay:2.4s" aria-hidden="true"></span>
     <svg class="cloud" viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset="1" stop-color="#9FC4FF" stop-opacity=".06"/></linearGradient></defs><path d="${CLOUD}" fill="url(#vcf)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M98 96 C108 64 138 46 170 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
