@@ -10,6 +10,9 @@ body.list .desk{display:none}
 .name .letter.on{z-index:2}
 .name .letter.on b{clip-path:inset(0)}
 .hello p{margin:14px 0 0;font-size:16px;line-height:1.45;color:#AFACA5}
+.turnon{padding:0;border:0;background:none;font:inherit;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer;pointer-events:auto}
+.turnon:hover{color:var(--ink)}
+body:has(#soundBtn[aria-pressed="true"]) :is(.turnon,.turnon+.sep){display:none}
 .hint{margin-top:14px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--faint)}
 
 .win{position:absolute;display:flex;flex-direction:column;background:var(--panel);border:1px solid #2A2A2A;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.4);
@@ -79,6 +82,7 @@ body.list .desk{display:none}
 .dtext h2{margin:0;font-family:var(--name);font-size:clamp(38px,4.2vw,60px);font-weight:400;letter-spacing:-.02em;line-height:1}
 .dtext .meta{display:block;margin:10px 0 18px;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.6}
 .dtext>*{max-width:620px}
+.dtext .meta b{font-weight:500;color:var(--c)}
 .dtext p,.dtext li{font-size:16px;line-height:1.6;color:#BEBBB4}
 .dtext p{margin:0 0 14px}
 .dtext h3{margin:22px 0 8px;font-size:18px;font-weight:600}
@@ -91,7 +95,6 @@ body.list .desk{display:none}
 .dtext .links{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
 .dtext .links a{font-family:var(--mono);font-size:14px;color:var(--c);text-decoration:none}
 .dtext .links a:hover{text-decoration:underline}
-.lockup{display:block;margin-top:-4px;width:min(210px,100%);height:auto;padding:2px 10px;border-radius:8px;background:#fff}
 .points{margin:16px 0 18px;border-bottom:1px solid #2A2A2A}
 .points details{border-top:1px solid #2A2A2A}
 .points summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 4px;font-size:17px;font-weight:500;color:var(--ink);list-style:none;cursor:pointer}

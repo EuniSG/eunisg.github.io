@@ -40,9 +40,8 @@ const detailHtml = (it, titleId) => `
         ${bodyHtml(it)}
         ${tagsHtml(it.tags)}
         ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
-        ${it.logo ? `<img class="lockup" src="${it.logo.src}" alt="${it.logo.alt}" width="${it.logo.w}" height="${it.logo.h}">` : ''}
       </div>
       ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
       ${it.id === 'rawrndry' ? '<button class="vdino" aria-label="The dinosaur. Each click blows a bubble."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
-      ${it.id === 'charmz' ? '<img class="vcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="84" height="111" draggable="false">' : ''}
+      ${it.id === 'charmz' ? '<span class="charm vcharm"><i></i><img class="hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="289" height="461" draggable="false"></span>' : ''}
     </div>`;

@@ -64,7 +64,7 @@
 /* Steven */
 .steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
 .win.max .steven,.win.max .wcharm,.win.max .wdino{display:none}
-.wcharm{position:absolute;right:54px;bottom:-52px;width:46px;height:auto;z-index:2;cursor:pointer;transform-origin:42% 0;animation:vsw 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
+.wcharm{right:52px;top:calc(100% - 9px);width:44px;z-index:2}
 .wdino{position:absolute;right:-18px;bottom:-24px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
 .wdino img{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .wdino:hover{transform:rotate(-8deg) translate(-4px,-6px)}
@@ -72,8 +72,9 @@
 .wbub{position:absolute;right:26px;bottom:26px;z-index:3;width:30px;height:30px;background:url(../assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
 @keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
 .more.nudge{animation:nudge .7s ease-in-out}
-[data-id=paper] .links a{align-self:flex-start;padding:8px 14px;border:1px solid;border-radius:999px;animation:call 4s 1s ease-in-out infinite}
-[data-id=paper] .links a:hover{background:var(--c);color:var(--bg);text-decoration:none;animation-play-state:paused}
+[data-id=paper] .links a{position:relative;align-self:flex-start;margin:3px 0 7px;transition:transform .2s var(--ease);border-radius:3px;animation:call 4s 1s ease-in-out infinite}
+[data-id=paper] .links a:hover{background:var(--c);color:var(--bg);box-shadow:0 0 0 7px var(--c);text-decoration:none;animation:none;transform:translateX(7px)}
+[data-id=paper] .links a:hover::before{content:'';position:absolute;inset:-7px}
 @keyframes call{0%,20%,100%{transform:none}4%,12%{transform:translateX(7px)}8%,16%{transform:translateX(-2px)}}
 @keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
 .steven.poked .stv{animation:wob .5s}

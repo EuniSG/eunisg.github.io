@@ -28,7 +28,7 @@ function winHtml(it, mode, ids) {
       ${it.flat ? '' : '<button class="more">more →</button>'}
     </div>
     ${it.flat ? '' : detailHtml(it)}
-    ${it.id === 'charmz' ? '<img class="wcharm hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="46" height="61" draggable="false">' : ''}
+    ${it.id === 'charmz' ? '<span class="charm wcharm"><i></i><img class="hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="289" height="461" draggable="false"></span>' : ''}
     ${it.id === 'rawrndry' ? '<button class="wdino" aria-label="Poke the dino"><img src="assets/rawrndry-dino.webp" alt="" width="48" height="60" draggable="false"></button>' : ''}
     ${it.id === 'stiffnt' ? `<button class="steven" aria-label="Poke Steven the cat">
       <img class="stv" src="assets/steven-carried.png" alt="" width="40" height="57" draggable="false">
@@ -46,7 +46,7 @@ function layout() {
   const side = besideName || n <= 6 ? 24 : Math.max(24, (W - 1180) / 2);
   const x0 = besideName ? (n > 6 ? 410 : Math.max(440, W * 0.3)) : side, x1 = W - side;
   const colW = (x1 - x0) / cols;
-  const ww = n === 1 ? Math.min(460, colW - 24) : n > 3 ? Math.min(270, colW - 18) : Math.min(320, colW - 24);
+  const ww = n === 1 ? Math.min(460, colW - 24) : n > 3 ? Math.min(270, colW - 18) : Math.min(300, colW - 24);
   const stagger = rows === 1 ? [0, 64, 24] : [0, 22, 8, 16];
   hello.classList.toggle('above', !besideName);
   const top = !besideName ? 122 : n === 1 ? 60 : 48, free = H - top - 124;
@@ -107,6 +107,7 @@ function maximize(w, loud = true) {
   maxed = w; front(w);
   w.classList.add('max'); desk.classList.add('has-max');
   w.querySelector('.light.g').setAttribute('aria-expanded', 'true');
+  const hanging = w.querySelector('.detail .hang'); if (hanging) kick(hanging, 1.6);
   if (!loud) return;
   tone(ITEMS[w.dataset.id].note); tone(ITEMS[w.dataset.id].note * 1.5, 0.08);
   setTimeout(() => w.querySelector('.light.r').focus({ preventScroll:true }), 50);

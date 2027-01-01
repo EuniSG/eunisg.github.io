@@ -35,21 +35,21 @@ document.addEventListener('click', e => {
 });
 
 // hanging charms
-const swings = new Map(); let swRaf = 0, lastMx = null, lastMy = null;
-function swStep() {
-  swRaf = 0;
+const swings = new Map(); let swRaf = 0, swAt = 0, lastMx = null, lastMy = null;
+function swStep(now) {
+  const steps = Math.min(4, Math.max(1, Math.round((now - swAt) / 16.7))); swAt = now; swRaf = 0;
   for (const [el, s] of swings) {
-    s.v += -s.a * 0.045; s.v *= 0.955; s.a = Math.max(-65, Math.min(65, s.a + s.v));
-    if (Math.abs(s.a) < 0.25 && Math.abs(s.v) < 0.25) { el.style.transform = ''; el.classList.remove('live'); swings.delete(el); continue; }
-    el.style.transform = `rotate(${s.a}deg)`;
+    for (let i = 0; i < steps; i++) { s.v = (s.v - Math.sin(s.a * Math.PI / 180) * 0.95) * 0.978; s.a += s.v; }
+    if (Math.abs(s.a) < 0.15 && Math.abs(s.v) < 0.05) { el.style.transform = ''; swings.delete(el); continue; }
+    el.style.transform = `rotate(${s.a.toFixed(2)}deg)`;
   }
   if (swings.size) swRaf = requestAnimationFrame(swStep);
 }
 function kick(el, imp) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let s = swings.get(el);
-  if (!s) { s = { a: 0, v: 0 }; swings.set(el, s); el.classList.add('live'); }
-  s.v += imp; if (!swRaf) swRaf = requestAnimationFrame(swStep);
+  if (!s) { s = { a: 0, v: 0 }; swings.set(el, s); }
+  s.v = Math.max(-5, Math.min(5, s.v + imp)); if (!swRaf) swRaf = requestAnimationFrame(swStep);
 }
 document.addEventListener('pointermove', e => {
   const mvx = lastMx === null ? 0 : e.clientX - lastMx, mvy = lastMy === null ? 0 : e.clientY - lastMy;
@@ -61,7 +61,7 @@ document.addEventListener('pointermove', e => {
     const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10, near = Math.abs(dx) < r.width / 2 + 34;
     if (!inY || !near) return;
     const f = 1 - Math.abs(dx) / (r.width / 2 + 34);
-    kick(el, Math.max(-2, Math.min(2, -mvx * 0.15)) * f);
+    kick(el, Math.max(-.7, Math.min(.7, -mvx * 0.05)) * f);
   });
 }, { passive: true });
 let swDir = 1;
@@ -69,7 +69,7 @@ document.addEventListener('pointerdown', e => { if (e.target.closest('.hang, .wd
 document.addEventListener('click', e => {
   const c = e.target.closest('.hang'); if (!c) return;
   e.stopPropagation(); e.preventDefault();
-  swDir = -swDir; kick(c, swDir * 9); tone(523); tone(659, 0.07);
+  swDir = -swDir; kick(c, swDir * 3.2); tone(523); tone(659, 0.07);
   nudgeMore(c);
 }, true);
 function nudgeMore(el) {
@@ -194,3 +194,4 @@ document.addEventListener('click', e => {
   };
   blow();
 });
+$('#hintSound').addEventListener('click', () => soundBtn.click());

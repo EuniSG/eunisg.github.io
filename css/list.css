@@ -18,7 +18,9 @@ section.group{padding-top:56px;scroll-margin-top:90px}
 .itop{display:flex;gap:14px;align-items:flex-start}
 .mini{flex:0 0 54px;height:54px;border-radius:12px;background:#0E0E0E;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--c)}
 .item h3{margin:0;font-size:18px}
+.item h3 small{margin-left:6px;font-size:12px;font-weight:400;color:var(--dim)}
 .item .meta{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.item .meta b{font-weight:400}
 .item p{margin:0;font-size:14px;line-height:1.5;color:#BEBBB4}
 .item p+p{margin-top:8px}
 .item .role{font-size:13px;color:var(--dim)}

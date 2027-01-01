@@ -3,7 +3,7 @@ const PAPER = 'https://www.rcs.cic.ipn.mx/2024_153_12/Predicting%20University%20
 const chip = (t, bg, fg, bd) => `<span style="background:${bg};color:${fg}${bd ? ';border:' + bd : ''}">${t}</span>`;
 
 const ITEMS = {
-  charmz:{ title:'Charmz', bar:'TestFlight', meta:'iOS · TestFlight', m:'charm', c:C.pink, note:523,
+  charmz:{ title:'Charmz', bar:'TestFlight', meta:'iOS · TestFlight · launching soon', m:'charm', c:C.pink, note:523,
     short:'Photos become cutout charms that hang on a 3D backpack. Trade them with people nearby.',
     text:'Keep a day or a trip as a charm. Take a photo, Vision cuts out the object, and you arrange cutouts into keychain collages. They hang from a 3D backpack and swing and collide as you move the phone. Trade charms with people nearby: to get one, you give one.',
     role:'<b>Programmer:</b> Vision cutouts, haptics, the nearby trade protocol and experience (Network framework + Bonjour), frontend.',
@@ -20,9 +20,9 @@ const ITEMS = {
     text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
     role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
     tags:['iOS','Swift','Haptics','Game'],
-    links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img src="assets/rawrndry-icon.webp" alt="" width="64" height="64"><span><b>Get it on the App Store ↗</b></span></a>'],
+    links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener" title="Open Rawrndry on the App Store"><img class="appicon" src="assets/rawrndry-icon.webp" alt="" width="56" height="56"><img src="assets/app-store-badge.png" alt="Download Rawrndry on the App Store" width="166" height="56"><span class="go" aria-hidden="true">↗</span></a>'],
     chips:[['Live on the App Store','#6B3F22','#F5E9D2'],['Blow on the mic to dry','#7C9A5A','#FFFFFF'],['Haptic scrubbing','#8FA9B8','#14232B']] },
-  oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', meta:'Software Engineer 2 · At Oracle Jun 2023 – Sep 2025 · Guadalajara', m:'pill', c:C.ink, note:262,
+  oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', when:'Jun 2023 – Sep 2025', meta:'<b>Software Engineer 2</b> · Guadalajara', m:'pill', c:C.ink, note:262,
     short:'Full stack on an OCI observability service. Led a frontend migration and added a new resource type end to end.',
     text:'Full stack on an observability service for Oracle Cloud Infrastructure, used by enterprise customers.',
     points:[
@@ -32,7 +32,7 @@ const ITEMS = {
       ['Metrics pipelines and agents','Maintained them, and resolved customer-reported issues in production.'],
       ['Work across teams','Worked with product, UX and backend teams in other countries, wrote API, architecture and onboarding docs, and presented features to the larger team.']],
     tags:['Cloud','Observability','Full stack','Performance'] },
-  academy:{ title:'Apple Developer Academy', bar:'Mar 2026 – present', meta:'iOS & macOS Developer · BINUS University, Bali · Mar 2026 – present', m:'palm', c:C.sand, note:294,
+  academy:{ title:'Apple Developer Academy', bar:'Mar 2026 – present', meta:'iOS & macOS Developer · BINUS University, Bali · Mar 2026 – present', m:'learn', c:C.sand, note:294,
     short:'Challenge Based Learning in teams: research, UX, UI, marketing and code, for iOS and macOS.',
     text:'Challenge Based Learning in teams, from the research to the app.',
     points:[
@@ -40,9 +40,8 @@ const ITEMS = {
       ['Market','Market research and competitive analysis, to know what already exists before building. Marketing too.'],
       ['UX and UI','Learned by putting them into practice on each app.'],
       ['Apps','Charmz, Stiffn\'t and Rawrndry, for iOS and macOS.'],
-      ['Swift and frameworks','SwiftUI, Vision, CoreMotion, haptics, and Network framework with Bonjour. Xcode and GitHub with the team.']],
-    logo:{ src:'assets/academy-binus.webp', alt:'BINUS University and Apple Developer Academy', w:1023, h:318 },
-    tags:['CBL','Product','UX/UI','Swift','SwiftUI','Vision','CoreMotion','Haptics','Networking'] },
+      ['Swift and frameworks','SwiftUI, UIKit, Combine, Vision, CoreMotion, haptics, and Network framework with Bonjour. Xcode and GitHub with the team.']],
+    tags:['CBL','Product','UX/UI','Swift','SwiftUI','UIKit','Combine','Vision','CoreMotion','Haptics','Networking'] },
   talentsea:{ title:'TalentSea', bar:'2022–2023', meta:'Founder & director · 2022–2023', m:'talentsea', c:C.sea, note:440,
     short:'A program for high-school students in Veracruz: soft skills like public speaking, math, language, English, and guidance on applying to university.',
     text:'A program for high-school students from 25+ municipalities in Veracruz, about 60 per edition. Workshops, interactive games and talks on soft skills like public speaking and debating, plus math, language and English, and guidance on university programs and scholarships. Nominated for best social service in its first semester.',
@@ -116,7 +115,7 @@ const DOCK = [
   { id:'apps', label:'Apps', icon:'apps', c:C.ink, note:523, items:['charmz','stiffnt','rawrndry'] },
   { sep:true },
   { id:'oracle', label:'Oracle', icon:'pill', c:C.ink, note:262, items:['oracle'] },
-  { id:'academy', label:'Academy', icon:'palm', c:C.sand, note:294, items:['academy'] },
+  { id:'academy', label:'Academy', icon:'learn', c:C.sand, note:294, items:['academy'] },
   { id:'social', label:'Social', icon:'dots', c:C.teal, note:440, items:['talentsea','aever','bp'] },
   { id:'college', label:'University', icon:'star', c:C.pink, note:587, items:['impulsa','olive','fruit','teen','perficient','grapher','syntax'] },
   { id:'research', label:'Research', icon:'tree', c:C.lime, note:880, items:['paper'] },

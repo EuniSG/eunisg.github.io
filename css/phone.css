@@ -8,9 +8,9 @@
   .hint{display:none}
   .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transition:opacity .25s}
   #wins{display:flex;flex-direction:column;gap:22px}
-  .win:has(.wcharm){margin-bottom:44px}
+  .win:has(.wcharm){margin-bottom:60px}
   .win:has(.steven){margin-top:40px}
-  .wcharm{right:auto;left:70px;bottom:-56px}
+  .wcharm{right:auto;left:70px}
   .wdino{right:-6px;bottom:-24px}
   .bar{cursor:default}
   .pager button{padding:6px 12px;font-size:16px}
@@ -27,7 +27,7 @@
   .v-oracle .tower{width:230px;top:150px;border-radius:120px 0 0 0}
   .detail .vsteven{position:static;display:block;margin:-104px 0 88px auto}
   .detail .vsteven img{width:84px}
-  .detail .vcharm,.sheet .detail .vcharm{position:static;display:block;margin:-104px 24px 88px auto;width:64px}
+  .vcharm{position:relative;right:0;bottom:0;display:block;margin:-100px 24px 92px auto;width:60px}
   .detail .vdino{position:static;display:block;margin:-104px 0 88px auto}
   .detail .vdino img{width:110px}
   .detail .stage{min-height:0}

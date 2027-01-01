@@ -84,8 +84,9 @@ function placeKeys() {
   if (list || keysEl.hidden || isPhone() || maxed) return;
 
   const ws = [...winsEl.querySelectorAll('.win')], beside = desk.clientWidth >= 1280;
-  const x0 = beside ? 440 : 28, x1 = desk.clientWidth - 36, top = beside ? 48 : 122, gap = 16;
-  const wide = Math.min(330, (x1 - x0 - gap * (ws.length - 1)) / ws.length);
+  const left = beside ? 440 : 28, x1 = desk.clientWidth - 36, top = beside ? 48 : 122, gap = 16;
+  const wide = Math.min(300, (x1 - left - gap * (ws.length - 1)) / ws.length);
+  const x0 = Math.round(left + Math.max(0, x1 - left - ws.length * (wide + gap) + gap) / 2);
   winsEl.classList.add('measuring');
   ws.forEach((w, i) => Object.assign(w.style, { width:wide + 'px', height:'auto', left:x0 + i * (wide + gap) + 'px', top:top + 'px' }));
   const facts = winsEl.querySelector('.facts'), texts = [...facts.querySelectorAll('p')];
