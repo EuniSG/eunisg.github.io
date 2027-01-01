@@ -23,8 +23,6 @@
   .detail .stage.vibe{height:440px;margin-bottom:18px}
   .detail:has(.vibe) .dtext{overflow:visible}
   .v-charmz .ph{border-width:4px;border-radius:18px}
-  .v-oracle .panel{left:16px;width:260px}
-  .v-oracle .tower{width:230px;top:150px;border-radius:120px 0 0 0}
   .detail .vsteven{position:static;display:block;margin:-104px 0 88px auto}
   .detail .vsteven img{width:84px}
   .vcharm{position:relative;right:0;bottom:0;display:block;margin:-100px 24px 92px auto;width:60px}

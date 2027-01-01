@@ -22,6 +22,7 @@ const MOTIF = {
 };
 
 const CLOUD = 'M70 190 C26 190 4 160 14 126 C24 94 56 82 84 90 C92 48 130 24 172 32 C200 4 262 4 290 44 C330 34 374 62 374 104 C408 114 418 166 386 190 Z';
+const USAGE = 'M0 58L24 52L48 60L72 38L96 46L120 30L144 36L168 22L192 31L216 14L240 24L264 10L288 17';
 const VIBE = {
   academy: `<div class="board">
       <svg class="ink" viewBox="0 0 600 620" aria-hidden="true"><path d="M268 96C292 76 310 74 330 84"/><path d="M150 286C146 296 146 302 148 311M138 301L148 313L158 302"/><path d="M28 27C90 16 220 20 268 34C292 90 286 210 276 272C200 286 80 280 34 268C22 190 20 90 30 24" stroke-dasharray="1 9"/></svg>
@@ -33,11 +34,15 @@ const VIBE = {
       <img class="lock" src="assets/academy-binus.webp" alt="BINUS University and Apple Developer Academy">
       <div class="card"><svg viewBox="0 0 180 122" role="img" aria-label="Postcard from Bali"><rect width="180" height="122" fill="#FBF6EA"/><svg x="7" y="7" width="166" height="108" viewBox="0 0 166 108"><rect width="166" height="108" fill="#2E8C96"/><path d="M0 40C24 30 40 46 62 42S104 20 126 28S154 30 166 20V108H0Z" fill="#62B7B4"/><path d="M0 62C22 52 44 68 66 62S108 42 130 50S156 50 166 42V108H0Z" fill="#FBF6EA"/><path d="M0 68C22 58 44 74 66 68S108 48 130 56S156 56 166 48V108H0Z" fill="#E9CB94"/><g transform="translate(128 82)"><ellipse cx="4" cy="5" rx="15" ry="14" fill="#CDAA70"/><circle r="14" fill="#F4F1EA"/><path d="M0 0L0-14A14 14 0 0 1 12.1-7ZM0 0L12.1 7A14 14 0 0 1 0 14ZM0 0L-12.1 7A14 14 0 0 1-12.1-7Z" fill="#E2553D"/><circle r="1.8" fill="#2B2620"/></g><rect x="97" y="86" width="9" height="17" rx="1.5" transform="rotate(-24 101 94)" fill="#3E6FB0"/><g transform="translate(18 104)" fill="#2F6B4F"><path d="M0 0C-12-6-20-16-20-28C-8-24 0-14 0 0ZM0 0C-4-14 0-28 10-36C14-22 10-8 0 0ZM0 0C6-12 18-20 32-20C28-8 14 0 0 0Z"/></g><text x="9" y="36" font-size="38" letter-spacing="1" fill="#FBF6EA">Bali</text></svg></svg></div>
     </div>`,
-  oracle: `<div class="tower" aria-hidden="true">${[60,120,180,240,300,360,420,480,540,600].map(t => `<i style="top:${t}px"></i>`).join('')}<b></b></div>
-    <span class="pt" aria-hidden="true"></span><span class="pt" style="animation-delay:1.2s" aria-hidden="true"></span><span class="pt" style="animation-delay:2.4s" aria-hidden="true"></span>
-    <svg class="cloud" viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset="1" stop-color="#9FC4FF" stop-opacity=".06"/></linearGradient></defs><path d="${CLOUD}" fill="url(#vcf)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M98 96 C108 64 138 46 170 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
-    <div class="panel"><span class="k">metrics · cloud resource utilization</span>
-      <svg class="spark" viewBox="0 0 300 46" aria-hidden="true"><path d="M0 34 L30 30 L60 36 L90 22 L120 26 L150 14 L180 20 L210 8 L240 16 L270 6 L300 12" fill="none" stroke="#FF6B5A" stroke-width="2.5"/></svg></div>`,
+  oracle: `<svg viewBox="0 0 600 620" aria-hidden="true">
+      <defs><linearGradient id="ocloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5F8C"/><stop offset="1" stop-color="#1B2D52"/></linearGradient>
+      <linearGradient id="oline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E83C4" stop-opacity="0"/><stop offset=".45" stop-color="#8FAADB" stop-opacity=".75"/><stop offset="1" stop-color="#8FAADB" stop-opacity=".25"/></linearGradient></defs>
+      <g fill="url(#oline)">${Array.from({ length: 17 }, (_, i) => `<rect x="${250 + Math.max(0, 3 - i) * 26}" y="${150 + i * 50}" width="400" height="2.4"/>`).join('')}</g>
+      <path d="M128 960V330M204 960V330M280 960V330" fill="none" stroke="#5E83C4" stroke-width="2" stroke-dasharray="2 7"/>
+      <g fill="#FF6B5A">${[128, 204, 280].map((x, i) => `<rect class="up" style="animation-delay:-${i * 1.1}s" x="${x - 5}" width="10" height="10"/>`).join('')}</g>
+      <g transform="translate(64 46) scale(1.12)"><path d="${CLOUD}" fill="url(#ocloud)" stroke="#C4D2EC" stroke-width="1.6"/><path d="M98 96C108 64 138 46 170 52" fill="none" stroke="#E6EDF9" stroke-width="2.7" stroke-linecap="round" opacity=".75"/></g>
+      <g transform="translate(44 214)"><rect width="336" height="122" rx="12" fill="#0B1730" stroke="#3B5C99" stroke-width="1.6"/><text x="22" y="31">metrics · cloud resource utilization</text>
+      <path d="M24 45H312M24 75H312M24 105H312" stroke="#22375F"/><g transform="translate(24 43)"><path d="${USAGE}L288 62H0Z" fill="#FF6B5A" opacity=".14"/><path class="chart" pathLength="100" d="${USAGE}" fill="none" stroke="#FF6B5A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288" cy="17" r="4" fill="#FF6B5A"/></g></g></svg>`,
   charmz: `<div class="dots"></div><div class="glow"></div>
     <div class="ph p1"><img src="assets/charmz-bag.webp" alt="Charmz: the bag with charms hanging" loading="lazy"></div>
     <div class="ph p2"><img src="assets/charmz-pile.webp" alt="Charmz: the open bag, charms colliding" loading="lazy"></div>
