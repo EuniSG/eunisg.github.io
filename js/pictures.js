@@ -53,7 +53,8 @@ const VIBE = {
     <span class="leaf" style="right:-14px;top:20px;width:60px;height:34px;transform:rotate(-20deg);background:#A3B97A" aria-hidden="true"></span>
     <div class="shots"><div class="shot s1"><img src="assets/rawrndry-order.webp" alt="Rawrndry: a caveman client orders a wash" loading="lazy"></div>
     <div class="shot s2"><img src="assets/rawrndry-river.webp" alt="Rawrndry: washing clothes by the river" loading="lazy"></div></div>
-    <div class="river" aria-hidden="true"><i></i></div>`,
+    <div class="river" aria-hidden="true"><i></i></div>
+    <a class="slip" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><span><b>order</b><b>scan me</b><img src="assets/rawrndry-qr.webp" alt="QR code to open Rawrndry on your iPhone" width="83" height="83"></span></a>`,
   stiffnt: `<div class="rays" aria-hidden="true"></div>
     <div class="pile"><div class="sw w1"><img src="assets/stiffnt-accessories.webp" alt="Stiffn't: accessories for Steven" loading="lazy"></div>
     <div class="sw w2"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't: Nice Stretch, a coin earned" loading="lazy"></div></div>`
