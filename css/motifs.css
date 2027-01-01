@@ -1,0 +1,96 @@
+/* flat windows */
+.win.flat .wbody,.item.flat{cursor:default}
+.win.flat .stage{height:90px}
+.win.flat .mot{transform:scale(1.8)}
+.flatbody p{margin:12px 0 0;font-size:14px;line-height:1.5;color:#BEBBB4}
+.flatbody .role{color:var(--dim)}
+.flatbody .links,.item.flat .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;font-family:var(--mono);font-size:13px}
+.flatbody .links a{color:var(--c);text-decoration:none}
+.flatbody .links a:hover{text-decoration:underline}
+.win.flat .tags{margin-top:10px}
+.wip{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;font-family:var(--mono);font-size:11px;color:#FEBC2E}
+.wip::before{content:'';width:7px;height:7px;border-radius:50%;background:#FEBC2E;animation:wipb 1.6s ease-in-out infinite}
+@keyframes wipb{50%{opacity:.3}}
+.item .wip{margin:0}
+/* short screens */
+#wins.measuring .win{transition:none}
+#wins.snug .wbody .stage{height:84px}
+#wins.snug .win.compact .wbody .stage{height:46px}
+#wins.snug .mot{transform:scale(1.7)}
+#wins.snug .win.compact .mot{transform:none}
+#wins.snug .wbody .tags,#wins.tight .wbody .tags,#wins.tight .wbody .stage{display:none}
+#wins.tight .wline,#wins.tight .flatbody p:first-child{margin-top:0}
+.hello.above{left:28px;top:20px;bottom:auto;max-width:none}
+.hello.above h1{font-size:56px}
+.hello.above .row{display:inline-block}
+.hello.above .row+.row{margin-left:.2em}
+.hello.above p{margin-top:6px;font-size:14px}
+.hello.above .hint{display:none}
+/* motifs */
+.nod{transform-origin:50% 90%}
+.play .nod,.win:hover .nod,.dock a:hover .nod,.item:hover .nod{animation:nod .9s ease-in-out}
+@keyframes nod{30%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+.chomp{transform-origin:20% 80%}
+.play .chomp,.win:hover .chomp,.item:hover .chomp{animation:chomp .7s ease-in-out}
+@keyframes chomp{25%{transform:rotate(-8deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-5deg)}}
+.swing{transform-origin:50% 0}
+.play .swing,.win:hover .swing,.item:hover .swing,.dock a:hover .swing{animation:sw 1.2s ease-out}
+@keyframes sw{20%{transform:rotate(16deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+.stretch{transform-origin:50% 100%}
+.play .stretch,.win:hover .stretch,.item:hover .stretch{animation:st 1s ease-in-out}
+@keyframes st{50%{transform:scaleY(1.3) scaleX(.88)}}
+.wave{animation:wv 2.4s linear infinite}
+.play .wave,.win:hover .wave,.item:hover .wave{animation-duration:.8s}
+@keyframes wv{to{transform:translateX(-40px)}}
+.dropbar{transform-origin:50% 100%}
+.play .dropbar,.win:hover .dropbar,.dock a:hover .dropbar,.item:hover .dropbar{animation:dp .9s var(--ease)}
+@keyframes dp{50%{transform:scaleY(.15)}}
+.gd{transition:transform .7s ease-out}
+.play .gd,.win:hover .gd,.dock a:hover .gd,.item:hover .gd{transform:translate(0,0)!important}
+.growp{stroke-dasharray:1 1}
+.play .growp,.win:hover .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .3s ease-out both}
+.play .g2,.win:hover .g2,.dock a:hover .g2,.item:hover .g2{animation-delay:.25s}
+.play .g3,.win:hover .g3,.dock a:hover .g3,.item:hover .g3{animation-delay:.5s}
+.win.enter .growp{stroke-dashoffset:1}
+@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.spin{transform-origin:50% 50%}
+.play .spin,.win:hover .spin,.dock a:hover .spin,.item:hover .spin{animation:sp .9s var(--ease)}
+@keyframes sp{to{transform:rotate(144deg)}}
+.hop{transition:transform .25s var(--ease)}
+.dock a:hover .hop:nth-child(1){transform:translateY(-5px)}
+.dock a:hover .hop:nth-child(2){transform:translateY(-5px);transition-delay:.06s}
+.dock a:hover .hop:nth-child(3){transform:translateY(-5px);transition-delay:.12s}
+
+/* Steven */
+.steven{position:absolute;right:46px;top:-54px;background:none;border:0;padding:0;cursor:pointer;line-height:0;z-index:2}
+.win.max .steven,.win.max .wcharm,.win.max .wdino{display:none}
+.wcharm{position:absolute;right:54px;bottom:-52px;width:46px;height:auto;z-index:2;cursor:pointer;transform-origin:42% 0;animation:vsw 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
+.wdino{position:absolute;right:-18px;bottom:-24px;z-index:2;border:0;padding:0;background:none;cursor:pointer;line-height:0;transform:rotate(-14deg);transition:transform .25s}
+.wdino img{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.wdino:hover{transform:rotate(-8deg) translate(-4px,-6px)}
+.wdino.puff img{animation:wob .5s}
+.wbub{position:absolute;right:26px;bottom:26px;z-index:3;width:30px;height:30px;background:url(../assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
+@keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
+.more.nudge{animation:nudge .7s ease-in-out}
+@keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
+.steven.poked .stv{animation:wob .5s}
+.steven .stv{display:block;transform-origin:50% 100%}
+.win.dragging .steven .stv{transform:rotate(-8deg)}
+@keyframes wob{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+.bubble{position:absolute;right:-6px;top:-34px;line-height:1.3;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:.18s}
+.bubble.on{opacity:1;transform:none}
+
+/* dock */
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;padding:10px 14px 8px;background:#151515;border:1px solid #2A2A2A;border-radius:18px;z-index:1000;max-width:calc(100% - 24px)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;flex:none}
+.dock .icon{color:var(--c);transform-origin:50% 100%;transition:transform .18s var(--ease),background .18s,border-color .18s}
+.dock .icon>*{opacity:.45;transition:opacity .18s}
+.dock a:hover .icon>*,.dock a:focus-visible .icon>*,.dock a[aria-current="true"] .icon>*{opacity:1}
+.dock a[aria-current="true"] .icon{background:#262626;border-color:var(--c)}
+.dock a:hover .icon,.dock a:focus-visible .icon{transform:translateY(-6px) scale(1.12)}
+.icon{width:48px;height:48px;border-radius:12px;background:#0E0E0E;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.dock .lbl{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.dock .run{width:18px;height:3px;border-radius:2px;background:transparent}
+.dock a[aria-current="true"] .run{background:var(--c)}
+.dock a[aria-current="true"] .lbl{color:var(--ink);font-weight:700}
+.dock .sep{width:1px;align-self:stretch;margin:4px 2px 18px;background:#2E2E2E;flex:none}

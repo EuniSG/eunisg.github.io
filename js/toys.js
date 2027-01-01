@@ -1,0 +1,196 @@
+// Steven
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.vsteven'); if (!b || isPhone()) return;
+  e.preventDefault(); e.stopPropagation();
+  const box = b.parentElement, img = b.querySelector('img'), txt = box.querySelector('.dtext');
+  const r = box.getBoundingClientRect(), br = b.getBoundingClientRect();
+  const minX = txt ? txt.getBoundingClientRect().left - r.left : 0;
+  const dx = e.clientX - br.left, dy = e.clientY - br.top, x0 = e.clientX, y0 = e.clientY;
+  let moved = false;
+  b.setPointerCapture(e.pointerId);
+  let bx = 0, by = 0, tx = 0, ty = 0, raf = 0;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+    if (!moved) {
+      moved = true; b.classList.add('held'); img.src = 'assets/steven-carried.png'; tone(330);
+      bx = b.offsetLeft; by = b.offsetTop;
+      b.style.left = bx + 'px'; b.style.top = by + 'px'; b.style.right = 'auto'; b.style.bottom = 'auto';
+    }
+    const w = b.offsetWidth, h = b.offsetHeight;
+    tx = Math.max(minX, Math.min(r.width - w - 8, ev.clientX - r.left - w / 2)) - bx;
+    ty = Math.max(8, Math.min(r.height - h - 8, ev.clientY - r.top - 12)) - by;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; b.style.transform = `translate3d(${tx}px,${ty}px,0)`; });
+  };
+  const up = () => {
+    b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+    if (moved) { cancelAnimationFrame(raf); raf = 0; b.style.left = (bx + tx) + 'px'; b.style.top = (by + ty) + 'px'; b.style.transform = ''; b.classList.remove('held'); img.src = 'assets/steven-stretch.webp'; tone(392, 0); }
+    else { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
+  };
+  b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vsteven'); if (!b) return;
+  e.stopPropagation();
+  if (isPhone()) { b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq'); tone(392); tone(587, 0.08); }
+});
+
+// hanging charms
+const swings = new Map(); let swRaf = 0, lastMx = null, lastMy = null;
+function swStep() {
+  swRaf = 0;
+  for (const [el, s] of swings) {
+    s.v += -s.a * 0.045; s.v *= 0.955; s.a = Math.max(-65, Math.min(65, s.a + s.v));
+    if (Math.abs(s.a) < 0.25 && Math.abs(s.v) < 0.25) { el.style.transform = ''; el.classList.remove('live'); swings.delete(el); continue; }
+    el.style.transform = `rotate(${s.a}deg)`;
+  }
+  if (swings.size) swRaf = requestAnimationFrame(swStep);
+}
+function kick(el, imp) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let s = swings.get(el);
+  if (!s) { s = { a: 0, v: 0 }; swings.set(el, s); el.classList.add('live'); }
+  s.v += imp; if (!swRaf) swRaf = requestAnimationFrame(swStep);
+}
+document.addEventListener('pointermove', e => {
+  const mvx = lastMx === null ? 0 : e.clientX - lastMx, mvy = lastMy === null ? 0 : e.clientY - lastMy;
+  lastMx = e.clientX; lastMy = e.clientY;
+  if (Math.hypot(mvx, mvy) < 1 || Math.hypot(mvx, mvy) > 200) return;
+  document.querySelectorAll('.hang').forEach(el => {
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    const cx = r.left + r.width / 2, dx = cx - e.clientX;
+    const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10, near = Math.abs(dx) < r.width / 2 + 34;
+    if (!inY || !near) return;
+    const f = 1 - Math.abs(dx) / (r.width / 2 + 34);
+    kick(el, Math.max(-2, Math.min(2, -mvx * 0.15)) * f);
+  });
+}, { passive: true });
+let swDir = 1;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.hang, .wdino')) e.stopPropagation(); }, true);
+document.addEventListener('click', e => {
+  const c = e.target.closest('.hang'); if (!c) return;
+  e.stopPropagation(); e.preventDefault();
+  swDir = -swDir; kick(c, swDir * 9); tone(523); tone(659, 0.07);
+  nudgeMore(c);
+}, true);
+function nudgeMore(el) {
+  const w = el.closest('.win'); if (!w || w.classList.contains('max')) return;
+  const m = w.querySelector('.more'); if (!m) return;
+  m.classList.remove('nudge'); void m.offsetWidth; m.classList.add('nudge');
+}
+// dino and bubbles
+document.addEventListener('click', e => {
+  const d = e.target.closest('.wdino'); if (!d) return;
+  e.stopPropagation(); e.preventDefault();
+  d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff');
+  const b = document.createElement('span'); b.className = 'wbub';
+  b.style.setProperty('--dx', -(30 + Math.random() * 40) + 'px');
+  d.parentElement.appendChild(b);
+  b.addEventListener('animationend', () => b.remove());
+  tone(440); tone(660, 0.1); setTimeout(() => popSound(), 1500);
+  nudgeMore(d);
+}, true);
+
+let bubbleRaf = 0;
+const bubbles = [];
+const cursor = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+function popSound() {
+  if (!soundOn) return;
+  try {
+    const c = audio(), t = c.currentTime;
+    const n = c.createBuffer(1, c.sampleRate * 0.06, c.sampleRate), d = n.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 1400; bp.Q.value = 1.2;
+    g.gain.value = 0.5; src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+    const o = c.createOscillator(), og = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(900 + Math.random() * 500, t); o.frequency.exponentialRampToValueAtTime(220, t + 0.09);
+    og.gain.setValueAtTime(0.18, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.11);
+  } catch (e) {}
+}
+function popBubble(bb) {
+  if (bb.popped) return;
+  bb.popped = true; popSound();
+  const el = bb.el, box = el.parentElement, cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+  el.classList.add('pop');
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2 + Math.random() * .4, dist = bb.s * (.55 + Math.random() * .35);
+    const dr = document.createElement('span'); dr.className = 'vdrop';
+    dr.style.left = cx + 'px'; dr.style.top = cy + 'px';
+    dr.style.setProperty('--x', Math.cos(a) * dist + 'px'); dr.style.setProperty('--y', Math.sin(a) * dist + 'px');
+    box.appendChild(dr); setTimeout(() => dr.remove(), 420);
+  }
+  setTimeout(() => { el.remove(); const i = bubbles.indexOf(bb); if (i >= 0) bubbles.splice(i, 1); }, 260);
+}
+function stepBubbles() {
+  bubbleRaf = 0;
+  const now = performance.now();
+  for (const bb of bubbles.slice()) {
+    if (bb.popped) continue;
+    const box = bb.el.parentElement;
+    if (!box || !box.closest('.max, .sheet.on')) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+    const r = box.getBoundingClientRect(), cx = bb.x + bb.s / 2, cy = bb.y + bb.s / 2;
+    const mx = cursor.x - r.left, my = cursor.y - r.top, dx = cx - mx, dy = cy - my, dist = Math.hypot(dx, dy), reach = bb.s * .5 + 70;
+    if (dist < bb.s * .5 + 6 && Math.hypot(cursor.vx, cursor.vy) < 6) { bb.vx *= 0.8; bb.vy *= 0.8; }
+    bb.vx += Math.sin(now / 900 + bb.phase) * 0.012;
+    bb.vy += (-0.32 - bb.vy) * 0.02;
+    bb.vx *= 0.96; bb.vy *= 0.97;
+    bb.x += bb.vx; bb.y += bb.vy;
+    if (bb.x < 0) { bb.x = 0; bb.vx = Math.abs(bb.vx) * .6; }
+    if (bb.x > box.clientWidth - bb.s) { bb.x = box.clientWidth - bb.s; bb.vx = -Math.abs(bb.vx) * .6; }
+    if (bb.y < -bb.s) { bb.el.remove(); bubbles.splice(bubbles.indexOf(bb), 1); continue; }
+    bb.el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+  }
+  if (bubbles.length) bubbleRaf = requestAnimationFrame(stepBubbles);
+}
+// pointerdown, because a floating bubble rarely gets a full click
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.max .detail:has(.vdino), .sheet.on .detail:has(.vdino)') && !e.target.closest('a, button:not(.vbub)')) sweeping = true;
+  const p = e.target.closest('.vbub'); if (!p) return;
+  e.stopPropagation(); e.preventDefault();
+  const bb = bubbles.find(x => x.el === p); if (bb) popBubble(bb);
+}, true);
+let sweeping = false;
+document.addEventListener('pointerup', () => { sweeping = false; });
+document.addEventListener('pointermove', e => {
+  if (sweeping) for (const bb of bubbles) {
+    if (bb.popped || !bb.el.parentElement) continue;
+    const r = bb.el.getBoundingClientRect();
+    if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2 + 6) popBubble(bb);
+  }
+}, { passive: true });
+document.addEventListener('pointermove', e => {
+  cursor.vx = e.clientX - cursor.x; cursor.vy = e.clientY - cursor.y;
+  if (Math.abs(cursor.vx) > 300 || Math.abs(cursor.vy) > 300) cursor.vx = cursor.vy = 0;
+  cursor.x = e.clientX; cursor.y = e.clientY;
+  const speed = Math.hypot(cursor.vx, cursor.vy);
+  if (speed < 8) return;
+  for (const bb of bubbles) {
+    if (bb.popped || !bb.el.parentElement) continue;
+    const r = bb.el.parentElement.getBoundingClientRect();
+    const ex = cursor.x - r.left, ey = cursor.y - r.top, k = Math.max(0, Math.min(1,
+      ((bb.x + bb.s / 2 - ex + cursor.vx) * cursor.vx + (bb.y + bb.s / 2 - ey + cursor.vy) * cursor.vy) / (speed * speed)));
+    const px = ex - cursor.vx + cursor.vx * k, py = ey - cursor.vy + cursor.vy * k;
+    const d = Math.hypot(bb.x + bb.s / 2 - px, bb.y + bb.s / 2 - py), reach = bb.s * .5 + 50;
+    if (d < reach) { const f = (1 - d / reach) * Math.min(speed, 60) * 0.2; bb.vx += cursor.vx / speed * f; bb.vy += cursor.vy / speed * f; }
+  }
+}, { passive: true });
+document.addEventListener('click', e => {
+  if (e.target.closest('.vbub')) { e.stopPropagation(); return; }
+  const d = e.target.closest('.vdino'); if (!d) return;
+  e.stopPropagation();
+  d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff'); tone(330 + Math.random() * 120);
+  const box = d.parentElement;
+  const blow = () => {
+    if (bubbles.filter(x => !x.popped).length >= 25) return;
+    const s = 38 + Math.random() * 46, el = document.createElement('button');
+    el.className = 'vbub'; el.setAttribute('aria-label', 'Pop the bubble'); el.style.width = s + 'px';
+    el.innerHTML = '<img src="assets/bubble.webp" alt="">';
+    const bb = { el, s, x: box.clientWidth - 150 - Math.random() * 50, y: box.clientHeight - 140 - Math.random() * 30,
+                 vx: -(0.4 + Math.random() * 0.6), vy: -(0.2 + Math.random() * 0.3), phase: Math.random() * 6 };
+    el.style.transform = `translate3d(${bb.x}px,${bb.y}px,0)`;
+    box.appendChild(el); bubbles.push(bb);
+    if (!bubbleRaf) bubbleRaf = requestAnimationFrame(stepBubbles);
+  };
+  blow();
+});
