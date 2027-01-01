@@ -24,18 +24,38 @@ function press(key, color) {
   tone(+key.dataset.note);
 }
 
+// a held key keeps playing and changing, faster and faster up to a limit
+const holds = new Map();
+function hold(key) {
+  release(key);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let wait = 240;
+  const again = () => {
+    if (!keysVisible()) return release(key);
+    press(key); holds.set(key, setTimeout(again, wait = Math.max(90, wait * .94)));
+  };
+  holds.set(key, setTimeout(again, 380));
+}
+function release(key) { clearTimeout(holds.get(key)); holds.delete(key); }
+function releaseAll() { [...holds.keys()].forEach(key => { release(key); swapBack(key, 160); }); }
+
 let held = null;
-function letGo() { if (held) swapBack(held, 260); held = null; }
+function letGo(wait) { if (held) { release(held); swapBack(held, wait > 0 ? wait : 260); } held = null; }
 function overKeys(e) {
   const el = document.elementFromPoint(e.clientX, e.clientY), key = el && el.closest('.key');
   if (key === held) return;
   letGo();
-  if (key) { held = key; press(key); }
+  if (key) { held = key; press(key); if (e.buttons) hold(key); }
 }
-keysEl.addEventListener('pointerdown', overKeys);
+keysEl.addEventListener('pointerdown', e => {
+  const before = held;
+  overKeys(e);
+  if (held && held === before) { press(held); hold(held); }
+});
 keysEl.addEventListener('pointermove', overKeys);
 keysEl.addEventListener('pointerleave', letGo);
-keysEl.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') letGo(); });
+keysEl.addEventListener('pointercancel', letGo);
+keysEl.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') { if (held) release(held); } else letGo(420); });
 
 keysEl.addEventListener('click', e => {
   const b = e.target.closest('[data-voice]'); if (!b) return;
@@ -51,11 +71,13 @@ function keysVisible() {
   return r.width > 0 && r.top < innerHeight && r.bottom > 0 && !sheet.classList.contains('on');
 }
 addEventListener('keydown', e => {
+  if (e.metaKey) releaseAll();
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !keysVisible()) return;
   const key = keyFor(e.key); if (!key) return;
-  keysEl.classList.add('played'); press(key);
+  keysEl.classList.add('played'); press(key); hold(key);
 });
-addEventListener('keyup', e => { const key = keyFor(e.key); if (key) swapBack(key, 160); });
+addEventListener('keyup', e => { const key = keyFor(e.key); if (key) { release(key); swapBack(key, 160); } });
+addEventListener('blur', releaseAll);
 
 let typing = 0;
 function typeWord(btn) {

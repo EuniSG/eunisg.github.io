@@ -31,7 +31,7 @@ body.list .desk{display:none}
 .win .light.y,.sheet .light.y,.sheet .light.g{background:#4A4A4A}
 .light.g::after{content:'';position:absolute;inset:0;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23005F0A'%3E%3Cpath d='M3 3H7.4L3 7.4ZM9 9H4.6L9 4.6Z'/%3E%3C/svg%3E")}
 .win.max .light.g::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23005F0A'%3E%3Cpath d='M5.6 5.6H1.6L5.6 1.6ZM6.4 6.4H10.4L6.4 10.4Z'/%3E%3C/svg%3E")}
-.bar:hover .light.g::after,.light.g:focus-visible::after{opacity:1}
+.bar:hover .light.g::after,.tabbing .light.g:focus-visible::after{opacity:1}
 .win.flat .light.g::after,.sheet .light.g::after{content:none}
 .win.flat .light.g{background:#4A4A4A;cursor:default}
 .win.max .light.r,.sheet .light.r{cursor:pointer}

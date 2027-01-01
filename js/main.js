@@ -2,16 +2,21 @@
 function setView(v, user) {
   const list = v === 'list';
   document.body.classList.toggle('list', list);
+  (list ? document.body : desk).append(dock);
   $('#vDesk').setAttribute('aria-pressed', !list);
   $('#vList').setAttribute('aria-pressed', list);
-  if (list) { if (maxed) restore(); scrollTo(0, 0); if (user) setHash('#list'); }
-  else { if (!current) openGroup('apps'); else layout(); if (user) setHash(current === 'apps' ? location.pathname : '#' + current); }
+  if (list) { if (maxed) restore(); scrollTo(0, 0); markSection(); if (user) setHash('#list'); }
+  else { if (!current) openGroup('apps'); else { layout(); mark(current); } if (user) setHash(current === 'apps' ? location.pathname : '#' + current); }
   placeKeys();
   if (user) tone(list ? 440 : 523);
 }
 $('#vDesk').addEventListener('click', () => setView('desk', true));
 $('#vList').addEventListener('click', () => setView('list', true));
 $('#skip').addEventListener('click', e => { e.preventDefault(); setView('list', true); $('#filters button').focus(); });
+
+// the focus ring is only for people who move with Tab
+addEventListener('keydown', e => { if (e.key === 'Tab') document.body.classList.add('tabbing'); }, true);
+addEventListener('pointerdown', () => document.body.classList.remove('tabbing'), true);
 
 // keys
 document.addEventListener('keydown', e => {
@@ -22,8 +27,7 @@ document.addEventListener('keydown', e => {
     const b = open && open.querySelector(`.pager [data-dir="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
     if (b) { b.click(); return; }
   }
-  if (document.body.classList.contains('list')) return;
-  if (/^[1-7]$/.test(e.key)) { openGroup(GROUPS[+e.key - 1].id, true); return; }
+  if (/^[1-7]$/.test(e.key)) go(GROUPS[+e.key - 1].id);
 });
 
 // start

@@ -4,13 +4,16 @@ dock.innerHTML = DOCK.map((d, i) => d.sep ? '<span class="sep" aria-hidden="true
   `<a href="#${d.id}" data-g="${d.id}" aria-label="${d.label}" style="--c:${d.c}"><span class="icon">${MOTIF[d.icon]}</span><span class="lbl">${d.label}</span><span class="run" aria-hidden="true"></span></a>`).join('');
 dock.addEventListener('click', e => {
   const a = e.target.closest('a[data-g]'); if (!a) return;
-  e.preventDefault(); openGroup(a.dataset.g, true);
+  e.preventDefault(); go(a.dataset.g);
 });
 dock.querySelectorAll('a[data-g]').forEach(a => a.addEventListener('pointerenter', () => tone(GROUPS.find(g => g.id === a.dataset.g).note)));
 
+const mark = (...ids) => dock.querySelectorAll('a[data-g]').forEach(a => a.setAttribute('aria-current', ids.includes(a.dataset.g)));
+const go = id => document.body.classList.contains('list') ? goToSection(id) : openGroup(id, true);
+
 // windows
 const desk = $('#desk'), winsEl = $('#wins');
-let current = null, z = 10, maxed = null;
+let current = null, z = 10, maxed = null, pageAt = 0;
 
 function winHtml(it, mode, ids) {
   return `<article class="win ${mode} enter${it.flat ? ' flat' : ''}" data-id="${it.id}" style="--c:${it.c}" aria-labelledby="t-${it.id}">
@@ -94,7 +97,7 @@ function openGroup(id, user) {
   layout();
   front(ws[Math.min(1, ws.length - 1)]);
   if (alone) maximize(ws[0], false);
-  dock.querySelectorAll('a[data-g]').forEach(a => a.setAttribute('aria-current', a.dataset.g === g.id));
+  mark(g.id);
   if (user) {
     g.items.forEach((k, i) => tone(ITEMS[k].note, i * 0.07));
     setHash(g.id === 'apps' ? location.pathname : '#' + g.id);
@@ -104,6 +107,7 @@ function openGroup(id, user) {
 function maximize(w, loud = true) {
   if (maxed === w) return;
   if (maxed) restore();
+  if (isPhone()) pageAt = scrollY;
   maxed = w; front(w);
   w.classList.add('max'); desk.classList.add('has-max');
   w.querySelector('.light.g').setAttribute('aria-expanded', 'true');
@@ -118,6 +122,7 @@ function restore() {
   w.classList.remove('max'); desk.classList.remove('has-max');
   layout();
   w.querySelector('.light.g').setAttribute('aria-expanded', 'false');
+  if (isPhone()) scrollTo(0, pageAt);
   w.querySelector('.light.g').focus({ preventScroll:true });
 }
 function goTo(id, dir) {

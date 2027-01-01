@@ -41,7 +41,7 @@ const detailHtml = (it, titleId) => `
         ${tagsHtml(it.tags)}
         ${it.links ? `<div class="links">${it.links.join('')}</div>` : ''}
       </div>
-      ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"></button>' : ''}
+      ${it.id === 'stiffnt' ? '<button class="vsteven" aria-label="Steven. Drag him around, or poke him."><img src="assets/steven-stretch.webp" alt="" draggable="false"><span class="bubble" aria-hidden="true">carry me</span></button>' : ''}
       ${it.id === 'rawrndry' ? '<button class="vdino" aria-label="The dinosaur. Each click blows a bubble."><img src="assets/rawrndry-dino.webp" alt="" draggable="false"></button>' : ''}
       ${it.id === 'charmz' ? '<span class="charm vcharm"><i></i><img class="hang" src="assets/charmz-c.webp" alt="Charmz logo. Click it to swing it." width="289" height="461" draggable="false"></span>' : ''}
     </div>`;

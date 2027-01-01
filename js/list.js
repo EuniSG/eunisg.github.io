@@ -1,5 +1,4 @@
 // list view
-$('#menulinks').innerHTML = SECTIONS.map(s => `<a href="#${s.id}">${s.title}</a>`).join('');
 $('#groups').innerHTML = SECTIONS.map(s => `
   <section class="group" id="${s.id}" style="--c:${s.c}">
     <div class="ghead"><span class="bar2"></span><h2>${s.title}</h2></div>
@@ -62,3 +61,22 @@ fEl.addEventListener('click', e => {
   });
   tone(330 + 20 * tags.indexOf(t));
 });
+
+// the dock in the list: scroll to a section, and mark the one in view
+let chosen = null;
+const places = GROUPS.map(g => ({ id:g.id, el:document.querySelector(`.itop[data-id="${g.items[0]}"]`).closest('section') }));
+const markPlace = el => mark(...places.filter(p => p.el === el).map(p => p.id));
+function goToSection(id) {
+  const el = places.find(p => p.id === id).el;
+  if (!el.offsetHeight) fEl.querySelector('.chip').click();
+  chosen = el; markPlace(el); tone(GROUPS.find(g => g.id === id).note);
+  scrollTo({ top:scrollY + el.getBoundingClientRect().top - fEl.offsetHeight, behavior:'smooth' });
+}
+function markSection() {
+  if (!document.body.classList.contains('list')) return;
+  const line = innerHeight * .5, end = scrollY + innerHeight > document.documentElement.scrollHeight - 40;
+  const seen = places.map(p => p.el).filter(el => el.offsetHeight && el.getBoundingClientRect().top < line);
+  markPlace(end && chosen || seen.pop() || places[0].el);
+}
+addEventListener('scroll', () => requestAnimationFrame(markSection), { passive:true });
+['wheel', 'touchmove'].forEach(t => addEventListener(t, () => { chosen = null; }, { passive:true }));

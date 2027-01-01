@@ -134,8 +134,10 @@
 .v-stiffnt .w1{width:54%;transform:rotate(-2deg)}
 .v-stiffnt .w2{width:72%;align-self:flex-end;transform:rotate(1.5deg)}
 .detail{position:relative}
-.detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-.detail .vsteven.held{cursor:grabbing;filter:none;will-change:transform}
+.detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none}
+.vsteven .bubble{right:50%;top:-38px;transform:translate(50%,4px);font-family:var(--sans)}
+.vsteven .bubble.on{transform:translate(50%,0)}
+.detail .vsteven.held{cursor:grabbing;will-change:transform}
 .detail .vsteven img{display:block;width:96px;height:auto;transform-origin:50% 100%;pointer-events:none}
 .detail .vsteven.held img{width:56px}
 .detail .vsteven.sq img{animation:vsq .55s cubic-bezier(.3,1.6,.5,1)}
