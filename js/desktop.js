@@ -154,7 +154,7 @@ function wire(w) {
   });
   const st = w.querySelector('.steven');
   if (st) {
-    const bubble = st.querySelector('.bubble'), says = ['mrrp?', 'hey!', 'stretch your neck', '>:(', 'purrr'];
+    const bubble = st.querySelector('.bubble'), says = ['stretch your neck', 'nice stretch!', 'stretch your hands', 'purrr'];
     let pokes = 0, bt, pt;
     const img = st.querySelector('.stv');
     const pose = n => { img.src = 'assets/steven-' + n + '.png'; const big = n === 'carried' ? [40, 57] : [52, 62]; img.width = big[0]; img.height = big[1]; };
@@ -164,8 +164,9 @@ function wire(w) {
       e.stopPropagation();
       bubble.textContent = says[pokes++ % says.length]; bubble.classList.add('on');
       st.classList.remove('poked'); void st.offsetWidth; st.classList.add('poked');
+      nudgeMore(st);
       pose('stretch'); clearTimeout(pt); pt = setTimeout(() => pose('carried'), 1400);
-      tone([392, 440, 494, 311, 349][(pokes - 1) % 5]);
+      tone([392, 440, 494, 349][(pokes - 1) % 4]);
       clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('on'), 1600);
     });
   }

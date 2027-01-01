@@ -44,15 +44,18 @@ body.list .desk{display:none}
 
 .wbody{padding:12px;cursor:pointer;flex:1}
 .stage{position:relative;height:150px;border-radius:8px;background:#0E0E0E;border:1px solid #232323;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--c)}
-.mot{display:flex;align-items:center;justify-content:center;transform:scale(2.6)}
+.mot{display:flex;align-items:center;justify-content:center;--k:2.6;transform:scale(var(--k))}
+/* Safari blurs what moves inside a scaled box, so these grow with zoom */
+.mot:has(>.nod,>.spin,>.swing,>.chomp,>.dropbar){transform:none}
+.mot>:is(.nod,.spin,.swing,.chomp,.dropbar){zoom:var(--k);flex:none}
 .win.solo .stage{height:190px}
-.win.solo .mot{transform:scale(3.2)}
+.win.solo .mot{--k:3.2}
 .win.compact .bar{gap:6px}
 .win.compact .bar .t{font-size:15px;margin-left:4px}
 .win.compact .bar .m{display:none}
 .win.compact .flatbody p{margin-top:10px;font-size:15px;line-height:1.45}
 .win.compact .stage{height:78px}
-.win.compact .mot{transform:scale(1.6)}
+.win.compact .mot{--k:1.6}
 .wline{margin:12px 0 10px;font-size:14px;line-height:1.4;color:#BEBBB4}
 .win.compact .wline{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
@@ -77,7 +80,7 @@ body.list .desk{display:none}
 .win.max .wbody{display:none}
 .win.max .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px;flex:1;min-height:0}
 .win .detail .stage{height:auto;min-height:0}
-.win.max .detail .mot{transform:scale(5)}
+.win.max .detail .mot{--k:5}
 .dtext{overflow:auto;padding-right:6px;user-select:text;-webkit-user-select:text}
 .dtext h2{margin:0;font-family:var(--name);font-size:clamp(38px,4.2vw,60px);font-weight:400;letter-spacing:-.02em;line-height:1}
 .dtext .meta{display:block;margin:10px 0 18px;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.6}
@@ -110,7 +113,7 @@ body.list .desk{display:none}
 .sheet.on{display:flex;animation:pop .35s var(--ease)}
 .sheet .bar{cursor:default}
 .sheet .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px;flex:1;min-height:0}
-.sheet .detail .mot{transform:scale(5)}
+.sheet .detail .mot{--k:5}
 .sheet .detail .stage{height:auto;min-height:0}
 .scrim{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.6);display:none}
 .scrim.on{display:block}

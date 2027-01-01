@@ -1,7 +1,7 @@
 /* flat windows */
 .win.flat .wbody,.item.flat{cursor:default}
 .win.flat .stage{height:90px}
-.win.flat .mot{transform:scale(1.8)}
+.win.flat .mot{--k:1.8}
 .flatbody p{margin:12px 0 0;font-size:14px;line-height:1.5;color:#BEBBB4}
 .flatbody .role{color:var(--dim)}
 .flatbody .links,.item.flat .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;font-family:var(--mono);font-size:13px}
@@ -16,8 +16,8 @@
 #wins.measuring .win{transition:none}
 #wins.snug .wbody .stage{height:84px}
 #wins.snug .win.compact .wbody .stage{height:46px}
-#wins.snug .mot{transform:scale(1.7)}
-#wins.snug .win.compact .mot{transform:none}
+#wins.snug .mot{--k:1.7}
+#wins.snug .win.compact .mot{--k:1}
 #wins.snug .wbody .tags,#wins.tight .wbody .tags,#wins.tight .wbody .stage{display:none}
 #wins.tight .wline,#wins.tight .flatbody p:first-child{margin-top:0}
 .hello.above{left:28px;top:20px;bottom:auto;max-width:none}

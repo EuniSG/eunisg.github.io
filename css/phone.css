@@ -29,11 +29,11 @@
   .detail .vdino{position:static;display:block;margin:-104px 0 88px auto}
   .detail .vdino img{width:110px}
   .detail .stage{min-height:0}
-  .win.max .detail .mot{transform:scale(3.4)}
+  .win.max .detail .mot{--k:3.4}
   .desk.has-max .win:not(.max){opacity:0}
   .sheet{inset:34px 0 0 0;border-radius:0}
   .sheet .detail{grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);gap:16px}
-  .sheet .detail .mot{transform:scale(3.4)}
+  .sheet .detail .mot{--k:3.4}
   .dock .lbl{font-size:10px}
   .dock{position:fixed;bottom:10px;gap:6px;padding:8px 10px 6px;overflow-x:auto}
   .dock a:hover .icon,.dock a:focus-visible .icon{transform:none}
