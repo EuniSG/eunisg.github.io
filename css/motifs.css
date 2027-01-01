@@ -47,12 +47,12 @@
 @keyframes dp{50%{transform:scaleY(.15)}}
 .gd{transition:transform .7s ease-out}
 .play .gd,.win:hover .gd,.dock a:hover .gd,.item:hover .gd{transform:translate(0,0)!important}
-.growp{stroke-dasharray:1 1}
+.growp{stroke-dasharray:var(--l) 40px}
 .play .growp,.win:hover .growp,.dock a:hover .growp,.item:hover .growp{animation:gr .3s ease-out both}
 .play .g2,.win:hover .g2,.dock a:hover .g2,.item:hover .g2{animation-delay:.25s}
 .play .g3,.win:hover .g3,.dock a:hover .g3,.item:hover .g3{animation-delay:.5s}
-.win.enter .growp{stroke-dashoffset:1}
-@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.win.enter .growp{stroke-dashoffset:calc(var(--l) + 3px)}
+@keyframes gr{from{stroke-dashoffset:calc(var(--l) + 3px)}to{stroke-dashoffset:0}}
 .spin{transform-origin:50% 50%}
 .play .spin,.win:hover .spin,.dock a:hover .spin,.item:hover .spin{animation:sp .9s var(--ease)}
 @keyframes sp{to{transform:rotate(144deg)}}
