@@ -5,6 +5,10 @@ const MOTIF = {
   wave:'<svg class="chomp" width="46" height="31" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 38 C3 20 10 7 24 7 C32 7 38 11 46 13 L57 17 C59 21 57 24 52 24 L36 24 L34 30 C30 36 22 38 14 38 Z" fill="currentColor"/><circle cx="22" cy="17" r="4.5" fill="#0E0E0E"/><circle cx="23.5" cy="16" r="1.4" fill="currentColor"/><circle cx="52" cy="17" r="1.3" fill="#0E0E0E"/><path d="M40 24 l2.5 5 l2.5 -5 z" fill="currentColor"/></svg>',
   pill:'<svg class="dropbar" width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
   palm:'<svg class="nod" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21c0-5-1-9-3-12"/><path d="M10 9C8 6 4 6 2 8"/><path d="M10 9c1-3 5-5 8-3"/><path d="M10 9c-3 0-6 2-6 5"/><path d="M10 9c3-1 7 1 8 4"/><path d="M10 9c0-3-2-6-4-6"/><path d="M7 21h10"/></svg>',
+  patrones:'<img class="spin" src="assets/patrones-hermosos.svg" alt="" width="34" height="34" draggable="false">',
+  trophy:'<svg class="nod" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 3H20V11A6 6 0 0 1 8 11ZM12.5 16H15.5V20H12.5ZM8.5 20H19.5V24.5H8.5Z" fill="currentColor"/><path d="M8 5.5H4V8A4.5 4.5 0 0 0 8.5 12.5M20 5.5H24V8A4.5 4.5 0 0 1 19.5 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  medal:'<svg class="swing" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 2H11.5L14 8.5L16.5 2H22L17.5 12H10.5Z" fill="currentColor"/><circle cx="14" cy="18.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="14" cy="18.5" r="2.2" fill="currentColor"/></svg>',
+  ribbon:'<svg class="nod" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 15L5.5 25.5L9.8 23.8L12 27L14 20L16 27L18.2 23.8L22.5 25.5L19 15Z" fill="currentColor"/><circle cx="14" cy="10" r="8.5" fill="currentColor"/><circle cx="14" cy="10" r="4.2" fill="#0E0E0E"/></svg>',
   talentsea:'<img class="nod" src="assets/talentsea.svg" alt="" width="27" height="34" draggable="false">',
   aever:'<img class="nod" src="assets/aever.svg" alt="" width="46" height="27" draggable="false">',
   dots:'<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-9px,-9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,-8px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(-8px,9px)"/><circle class="gd" cx="15" cy="15" r="3" fill="currentColor" style="transform:translate(9px,9px)"/></svg>',
@@ -21,9 +25,9 @@ const CLOUD = 'M70 190 C26 190 4 160 14 126 C24 94 56 82 84 90 C92 48 130 24 172
 const VIBE = {
   academy: `<div class="sun"></div><div class="sea"></div>
     <svg class="palm" viewBox="0 0 200 420" aria-hidden="true"><path d="M112 420C122 300 116 200 88 112L98 108C134 200 142 300 136 420Z" fill="#7A5236"/><g fill="#3F6B52"><path d="M94 110C70 66 30 60 2 92C34 84 62 92 94 110Z"/><path d="M94 110C62 100 20 124 16 172C38 140 62 122 94 110Z"/><path d="M94 110C84 62 58 34 20 32C54 50 74 76 94 110Z"/></g><g fill="#5B8A67"><path d="M94 110C106 60 144 36 186 52C150 58 120 78 94 110Z"/><path d="M94 110C136 92 180 112 192 156C162 128 130 114 94 110Z"/><path d="M94 110C124 124 142 156 138 196C122 162 110 136 94 110Z"/></g></svg>
-    <div class="mac"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't on the Mac"></div>
+    <div class="apps"><div class="mac"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't on the Mac"></div>
     <div class="ph"><img src="assets/charmz-pile.webp" alt="Charmz on the iPhone"></div>
-    <div class="wide"><img src="assets/rawrndry-river.webp" alt="Rawrndry on the iPhone, sideways"></div>
+    <div class="wide"><img src="assets/rawrndry-river.webp" alt="Rawrndry on the iPhone, sideways"></div></div>
     <div class="notes"><span>CBL</span><span>Market</span><span>UX</span><span>UI</span></div>`,
   oracle: `<div class="tower" aria-hidden="true">${[60,120,180,240,300,360,420,480,540,600].map(t => `<i style="top:${t}px"></i>`).join('')}<b></b></div>
     <span class="pt" aria-hidden="true"></span><span class="pt" style="animation-delay:1.2s" aria-hidden="true"></span><span class="pt" style="animation-delay:2.4s" aria-hidden="true"></span>
@@ -42,6 +46,6 @@ const VIBE = {
     <div class="shot s2"><img src="assets/rawrndry-river.webp" alt="Rawrndry: washing clothes by the river" loading="lazy"></div></div>
     <div class="river" aria-hidden="true"><i></i></div>`,
   stiffnt: `<div class="rays" aria-hidden="true"></div>
-    <div class="sw w1"><img src="assets/stiffnt-accessories.webp" alt="Stiffn't: accessories for Steven" loading="lazy"></div>
-    <div class="sw w2"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't: Nice Stretch, a coin earned" loading="lazy"></div>`
+    <div class="pile"><div class="sw w1"><img src="assets/stiffnt-accessories.webp" alt="Stiffn't: accessories for Steven" loading="lazy"></div>
+    <div class="sw w2"><img src="assets/stiffnt-nice-stretch.webp" alt="Stiffn't: Nice Stretch, a coin earned" loading="lazy"></div></div>`
 };

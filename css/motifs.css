@@ -72,6 +72,9 @@
 .wbub{position:absolute;right:26px;bottom:26px;z-index:3;width:30px;height:30px;background:url(../assets/bubble.webp) center/contain no-repeat;pointer-events:none;animation:wbub 1.6s ease-out forwards}
 @keyframes wbub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}85%{transform:translate(var(--dx),-90px) scale(1);opacity:1}100%{transform:translate(var(--dx),-96px) scale(1.6);opacity:0}}
 .more.nudge{animation:nudge .7s ease-in-out}
+[data-id=paper] .links a{align-self:flex-start;padding:8px 14px;border:1px solid;border-radius:999px;animation:call 4s 1s ease-in-out infinite}
+[data-id=paper] .links a:hover{background:var(--c);color:var(--bg);text-decoration:none;animation-play-state:paused}
+@keyframes call{0%,20%,100%{transform:none}4%,12%{transform:translateX(7px)}8%,16%{transform:translateX(-2px)}}
 @keyframes nudge{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(0)}}
 .steven.poked .stv{animation:wob .5s}
 .steven .stv{display:block;transform-origin:50% 100%}

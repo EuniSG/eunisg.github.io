@@ -1,5 +1,5 @@
 /* project scenes */
-.stage.vibe{display:block;border:0;border-radius:10px}
+.stage.vibe{container-type:size;display:block;border:0;border-radius:10px}
 .vibe>*{position:absolute}
 .dtext .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 .dtext .chips span{display:inline-block;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
@@ -24,9 +24,11 @@
 .v-academy .notes span:nth-child(4){background:#CFE0F2;transform:rotate(4deg)}
 .v-academy img{display:block;width:100%;height:auto}
 .v-academy .mac,.v-academy .ph,.v-academy .wide{overflow:hidden;background:#2A2522;border:4px solid #2A2522;box-shadow:0 14px 28px rgba(42,37,34,.35)}
-.v-academy .mac{left:7%;top:10%;width:62%;border-radius:14px}
-.v-academy .ph{right:8%;top:24%;width:27%;border-radius:24px}
-.v-academy .wide{left:7%;bottom:19%;width:64%;border-radius:22px}
+.v-academy .apps{left:7%;top:46%;width:min(85cqw,82cqh);aspect-ratio:1.16;transform:translateY(-50%)}
+.v-academy .apps>*{position:absolute}
+.v-academy .mac{left:0;top:0;width:73%;border-radius:14px}
+.v-academy .ph{right:0;top:20%;width:32%;border-radius:24px}
+.v-academy .wide{left:0;bottom:0;width:75%;border-radius:22px}
 
 /* Oracle */
 .v-oracle{background:#0B1A33}
@@ -53,8 +55,9 @@
 .v-charmz .p1{left:6%;transform:translateY(-50%) rotate(-6deg)}
 .v-charmz .p2{left:50%;transform:translate(-50%,-54%);z-index:2}
 .v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
-.detail .vcharm{position:absolute;right:14px;top:-8px;width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.detail .vcharm{position:absolute;right:34px;top:calc(100% - 9px);width:84px;height:auto;transform-origin:42% 0;animation:vsw 2.8s ease-in-out infinite;z-index:6;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .detail .vcharm{cursor:pointer}
+.sheet .detail .vcharm{top:auto;bottom:14px}
 .hang.live{animation:none!important}
 @keyframes vsw{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
 
@@ -62,8 +65,8 @@
 .v-rawrndry{background:#EFE2C6}
 .v-rawrndry .paper{inset:0;background-image:repeating-linear-gradient(0deg,rgba(122,74,42,.05) 0 1px,transparent 1px 6px)}
 .v-rawrndry .leaf{border-radius:0 70% 0 70%;background:#7C9A5A}
-.v-rawrndry .shots{inset:0 7% 6%;display:flex;flex-direction:column;justify-content:center;gap:26px}
-.v-rawrndry .shot{border:5px solid #6B3F22;border-radius:26px;box-shadow:6px 8px 0 #6B3F22;overflow:hidden;background:#6B3F22;line-height:0}
+.v-rawrndry .shots{inset:0 0 8%;align-items:center;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,9cqh,70px)}
+.v-rawrndry .shot{flex:none;width:min(84cqw,76cqh);border:5px solid #6B3F22;border-radius:26px;box-shadow:6px 8px 0 #6B3F22;overflow:hidden;background:#6B3F22;line-height:0}
 .v-rawrndry .shot img{display:block;width:100%;height:auto;border-radius:21px}
 .v-rawrndry .s1{transform:rotate(-1.5deg)}
 .v-rawrndry .s2{transform:rotate(1.2deg)}
@@ -94,8 +97,9 @@
 @keyframes vspin{to{transform:rotate(360deg)}}
 .v-stiffnt .sw{border-radius:22px;border:4px solid #141414;box-shadow:8px 10px 0 #141414;overflow:hidden;background:#fff}
 .v-stiffnt .sw img{display:block;width:100%;height:auto}
-.v-stiffnt .w1{left:6%;top:6%;width:58%;transform:rotate(-2deg)}
-.v-stiffnt .w2{right:5%;bottom:7%;width:66%;transform:rotate(1.5deg)}
+.v-stiffnt .pile{inset:0;margin:auto;width:min(88cqw,90cqh);display:flex;flex-direction:column;justify-content:center}
+.v-stiffnt .w1{width:58%;transform:rotate(-2deg)}
+.v-stiffnt .w2{width:76%;align-self:flex-end;margin-top:-24%;transform:rotate(1.5deg)}
 .detail{position:relative}
 .detail .vsteven{position:absolute;right:22px;bottom:14px;z-index:6;border:0;padding:0;background:none;cursor:grab;line-height:0;touch-action:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
 .detail .vsteven.held{cursor:grabbing;filter:none;will-change:transform}
