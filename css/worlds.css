@@ -4,9 +4,9 @@
 .dtext .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 .dtext .chips span{display:inline-block;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
 .dtext .links a.store{align-self:flex-start;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border:1px solid #2E2E2E;border-radius:18px;background:#1B1B1B;transition:border-color .2s,background .2s}
-.dtext .links a.store:hover{border-color:var(--c);background:#212121;text-decoration:none}
+.dtext .links a.store:hover{border-color:#4A4A48;background:#1F1F1F;text-decoration:none}
 .store .go{font-size:18px;color:var(--dim);transition:transform .2s var(--ease),color .2s}
-.store:hover .go{color:var(--c);transform:translate(2px,-2px)}
+.store:hover .go{color:var(--ink);transform:translate(2px,-2px)}
 .store img{display:block}
 .store .appicon{border-radius:13px;transform:rotate(-6deg);transition:transform .25s var(--ease)}
 .store:hover .appicon{transform:rotate(3deg) scale(1.06)}

@@ -97,5 +97,7 @@ function placeKeys() {
 
   const y = top + tall + 24, free = dock.offsetTop - 18 - y - 44 - 24;
   const size = Math.max(34, Math.min((ws.length * (wide + gap) - gap - 72) / 10, free / 3));
-  keysEl.style.cssText = `left:${x0}px;top:${y}px;--k:${size.toFixed(1)}px`;
+  const spare = Math.max(0, free - 3 * size), down = Math.min(44, spare * .4), apart = Math.min(22, spare * .25);
+  ws.forEach(w => w.style.top = top + down + 'px');
+  keysEl.style.cssText = `left:${x0}px;top:${y + down + apart}px;--k:${size.toFixed(1)}px`;
 }

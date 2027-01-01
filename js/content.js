@@ -20,9 +20,9 @@ const ITEMS = {
     text:'A laundry simulator set in prehistoric times: you are a dinosaur survivor washing clothes for cavemen. Scrub with haptics, hang the clothes and blow into the mic to dry them, but not too hard or they fly away. Wrap them in banana leaves.',
     role:'<b>Programmer and product:</b> game mechanics, level design, haptics, assets.',
     tags:['iOS','Swift','Haptics','Game'],
-    links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener" title="Open Rawrndry on the App Store"><img class="appicon" src="assets/rawrndry-icon.webp" alt="" width="56" height="56"><img src="assets/app-store-badge.png" alt="Download Rawrndry on the App Store" width="166" height="56"><span class="go" aria-hidden="true">↗</span></a>'],
+    links:['<a class="store" href="https://apps.apple.com/app/rawrndry/id6789051150" target="_blank" rel="noopener"><img class="appicon" src="assets/rawrndry-icon.webp" alt="" width="56" height="56"><img src="assets/app-store-badge.png" alt="Download Rawrndry on the App Store" width="166" height="56"><span class="go" aria-hidden="true">↗</span></a>'],
     chips:[['Live on the App Store','#6B3F22','#F5E9D2'],['Blow on the mic to dry','#7C9A5A','#FFFFFF'],['Haptic scrubbing','#8FA9B8','#14232B']] },
-  oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', when:'Jun 2023 – Sep 2025', meta:'<b>Software Engineer 2</b> · Guadalajara', m:'pill', c:C.ink, note:262,
+  oracle:{ title:'Oracle', bar:'Jun 2023 – Sep 2025', meta:'<b>Software Engineer 2</b> · Guadalajara · Jun 2023 – Sep 2025', m:'pill', c:C.ink, note:262,
     short:'Full stack on an OCI observability service. Led a frontend migration and added a new resource type end to end.',
     text:'Full stack on an observability service for Oracle Cloud Infrastructure, used by enterprise customers.',
     points:[

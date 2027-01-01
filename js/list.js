@@ -7,7 +7,7 @@ $('#groups').innerHTML = SECTIONS.map(s => `
       ${s.items.map(k => { const it = ITEMS[k]; return `
         <article class="item${it.flat ? ' flat' : ''}" style="--c:${it.c}" data-tags="${it.nofilter ? '*' : it.tags.join('|')}" data-note="${it.note}">
           <div class="itop" data-id="${k}"><span class="mini">${MOTIF[it.m]}</span>
-            <div><h3>${it.full || it.title}${it.when ? ` <small>${it.when}</small>` : ''}</h3><span class="meta">${it.meta}</span></div></div>
+            <div><h3>${it.full || it.title}</h3><span class="meta">${it.meta}</span></div></div>
           ${it.flat ? bodyHtml(it) + (it.links ? `<div class="links">${it.links.join('')}</div>` : '') : `<p>${it.short}</p>`}
           ${it.wip ? '<span class="wip">update in progress</span>' : ''}
           ${tagsHtml(it.tags)}
