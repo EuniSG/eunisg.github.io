@@ -3,11 +3,12 @@ const PAPER = 'https://www.rcs.cic.ipn.mx/2024_153_12/Predicting%20University%20
 const chip = (t, bg, fg, bd) => `<span style="background:${bg};color:${fg}${bd ? ';border:' + bd : ''}">${t}</span>`;
 
 const ITEMS = {
-  charmz:{ title:'Charmz', bar:'TestFlight', meta:'iOS · TestFlight · launching soon', m:'charm', c:C.pink, note:523,
+  charmz:{ title:'Charmz', bar:'Pre-order', meta:'iOS · App Store pre-order', m:'charm', c:C.pink, note:523,
     short:'Photos become cutout charms that hang on a 3D backpack. Trade them with people nearby.',
     text:'Keep a day or a trip as a charm. Take a photo, Vision cuts out the object, and you arrange cutouts into keychain collages. They hang from a 3D backpack and swing and collide as you move the phone. Trade charms with people nearby: to get one, you give one.',
     role:'<b>Programmer:</b> Vision cutouts, haptics, the nearby trade protocol and experience (Network framework + Bonjour), frontend.',
     tags:['iOS','Swift','Vision','CoreMotion','Networking','Haptics'],
+    links:['<a class="store" href="https://apps.apple.com/app/charmz/id6803786884" target="_blank" rel="noopener"><img class="appicon" src="assets/charmz-icon.webp" alt="" width="56" height="56"><img src="assets/app-store-preorder-badge.svg" alt="Pre-order Charmz on the App Store" width="165" height="56"><span class="go" aria-hidden="true">↗</span></a>'],
     chips:[['Trade nearby · Bonjour','#2F4E9A','#FFF3C4'],['Vision cutouts','#FF7AC8','#2A0F22'],['Charms swing with CoreMotion','#FFE066','#2F2A10']] },
   stiffnt:{ title:"Stiffn't", bar:'TestFlight', meta:'macOS · TestFlight · launching soon', m:'cat', c:C.lime, note:392,
     short:'Steven the cat reminds you to stretch, and stretches with you. Hold him and feel the purr.',
