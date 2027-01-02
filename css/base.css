@@ -30,5 +30,8 @@ button{font:inherit;color:inherit}
 .load b{color:var(--accent);font-weight:400}
 .swatches{display:flex;gap:4px;background:none;border:0;padding:6px;cursor:pointer}
 .swatches span{width:10px;height:10px;border-radius:50%}
-.soundbtn{font-family:var(--mono);font-size:11px;border:1px solid #444;border-radius:999px;background:none;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.soundbtn svg{flex:none;animation:ring 1s 1.2s both}
+.soundbtn[aria-pressed="false"] .waves,.soundbtn[aria-pressed="true"] .mute{display:none}
+@keyframes ring{20%,60%{transform:rotate(-16deg) scale(1.25)}40%,80%{transform:rotate(14deg) scale(1.25)}}
+.soundbtn{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;border:1px solid #444;border-radius:999px;background:none;padding:3px 10px;cursor:pointer;white-space:nowrap}
 .soundbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

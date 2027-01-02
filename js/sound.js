@@ -48,7 +48,7 @@ function tone(f, delay) {
 soundBtn.addEventListener('click', () => {
   soundOn = !soundOn;
   soundBtn.setAttribute('aria-pressed', soundOn);
-  soundBtn.textContent = soundOn ? 'sound on' : 'sound off';
   $('#hintSound').textContent = soundOn ? 'sound is on' : 'turn on sound';
+  markVoice();
   tone(523);
 });

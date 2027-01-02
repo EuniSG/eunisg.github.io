@@ -57,12 +57,16 @@ keysEl.addEventListener('pointerleave', letGo);
 keysEl.addEventListener('pointercancel', letGo);
 keysEl.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') { if (held) release(held); } else letGo(420); });
 
+// no instrument looks chosen while the sound is off
+function markVoice() {
+  keysEl.querySelectorAll('[data-voice]').forEach(x => x.setAttribute('aria-pressed', soundOn && x.dataset.voice === voice));
+  keysEl.querySelector('.vname').textContent = soundOn ? voice : '';
+}
+markVoice();
 keysEl.addEventListener('click', e => {
   const b = e.target.closest('[data-voice]'); if (!b) return;
   voice = b.dataset.voice;
-  keysEl.querySelectorAll('[data-voice]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  keysEl.querySelector('.vname').textContent = voice;
-  if (!soundOn) soundBtn.click();
+  if (soundOn) markVoice(); else soundBtn.click();
   [5, 7, 9].forEach((n, i) => tone(pitch(n), 0.2 + i * 0.12));
 });
 
