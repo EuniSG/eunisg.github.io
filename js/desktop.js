@@ -66,7 +66,7 @@ function layout() {
   const gap = 14 + Math.max(0, Math.min(34, (free - total(hs)) / rows));
   void winsEl.offsetWidth; winsEl.classList.remove('measuring');
 
-  let y = top;
+  let y = top + (n === 1 ? Math.max(0, free - total(hs)) * .42 : 0);
   hs.forEach((h, r) => {
     const row = ws.slice(r * cols, (r + 1) * cols), inset = (cols - row.length) * colW / 2;
     row.forEach((w, c) => {

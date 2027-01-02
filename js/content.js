@@ -33,9 +33,9 @@ const ITEMS = {
       ['Metrics pipelines and agents','Maintained them, and resolved customer-reported issues in production.'],
       ['Work across teams','Worked with product, UX and backend teams in other countries, wrote API, architecture and onboarding docs, and presented features to the larger team.']],
     tags:['Cloud','Observability','Full stack','Performance'] },
-  academy:{ title:'Apple Developer Academy', bar:'Mar – Dec 2026', meta:'iOS & macOS Developer · BINUS University, Bali · Mar 2026 – Dec 2026', m:'learn', c:C.sand, note:294,
-    short:'Challenge Based Learning in teams: research, UX, UI, marketing and code, for iOS and macOS.',
-    text:'I had the chance to code, and also to explore the product side: researching and defining a product before building it.',
+  academy:{ title:'Apple Developer Academy', bar:'Mar – Dec 2026', meta:'iOS & macOS Developer · Bali, Indonesia · Mar 2026 – Dec 2026', m:'learn', c:C.sand, note:294,
+    short:'Coded iOS and macOS apps in Swift, in teams. Used Challenge Based Learning to build them from research, UX and UI to marketing and release.',
+    text:'At the Apple Developer Academy @ BINUS, I coded iOS and macOS apps in teams. I also explored the product side: researching and defining a product before building it.',
     points:[
       ['Challenge Based Learning (CBL)','Engage, investigate, act: the challenge and its research come first, the app comes after.'],
       ['Market','Market research and competitive analysis, to know what already exists before building. Marketing too.'],
