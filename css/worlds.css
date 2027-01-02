@@ -70,6 +70,15 @@
 .v-charmz .p1{left:6%;transform:translateY(-50%) rotate(-6deg)}
 .v-charmz .p2{left:50%;transform:translate(-50%,-54%);z-index:2}
 .v-charmz .p3{right:6%;transform:translateY(-50%) rotate(6deg)}
+.v-charmz .tag{right:5%;bottom:3%;z-index:3;transform:rotate(4deg);transform-origin:50% 0}
+.v-charmz .tag:is(:hover,:focus-visible){animation:dangle 1.6s ease-out}
+@keyframes dangle{15%{transform:rotate(-8deg)}35%{transform:rotate(11deg)}55%{transform:rotate(-1deg)}75%{transform:rotate(6deg)}}
+.tag .chain{display:block;margin:0 auto -6px}
+.tag span{--p:8px;position:relative;display:block;padding:15px;background:#FF6FCB;clip-path:polygon(var(--p) 0,calc(100% - var(--p)) 0,calc(100% - var(--p)) var(--p),100% var(--p),100% calc(100% - var(--p)),calc(100% - var(--p)) calc(100% - var(--p)),calc(100% - var(--p)) 100%,var(--p) 100%,var(--p) calc(100% - var(--p)),0 calc(100% - var(--p)),0 var(--p),var(--p) var(--p))}
+.tag span img{display:block;box-sizing:content-box;border:9px solid #fff}
+@container (min-width:420px) and (min-height:380px){.v-charmz .ph{top:41%}}
+@container (max-width:419px) or (max-height:379px){.v-charmz .tag{display:none}}
+@media (hover:none){.v-charmz .tag{display:none}.v-charmz .ph{top:50%!important}}
 /* the charm swings from its pin */
 .charm{position:absolute;z-index:6;user-select:none;-webkit-user-select:none}
 .charm i{position:absolute;z-index:1;left:50%;top:0;width:16%;aspect-ratio:1;transform:translate(-50%,-35%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4F1EA,#A9A69E 55%,#6E6B65);box-shadow:0 2px 4px rgba(0,0,0,.6)}

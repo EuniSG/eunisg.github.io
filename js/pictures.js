@@ -47,6 +47,7 @@ const VIBE = {
     <div class="ph p1"><img src="assets/charmz-bag.webp" alt="Charmz: the bag with charms hanging" loading="lazy"></div>
     <div class="ph p2"><img src="assets/charmz-pile.webp" alt="Charmz: the open bag, charms colliding" loading="lazy"></div>
     <div class="ph p3"><img src="assets/charmz-detail.webp" alt="Charmz: a charm's detail" loading="lazy"></div>
+    <a class="tag" href="https://apps.apple.com/app/charmz/id6803786884" target="_blank" rel="noopener"><img class="chain" src="assets/charmz-chain.webp" alt="" width="44" height="63"><span><img src="assets/charmz-qr.webp" alt="Scan to open Charmz on your iPhone" width="99" height="99"></span></a>
 `,
   rawrndry: `<div class="paper"></div>
     <span class="leaf" style="left:-18px;top:40%;width:70px;height:40px;transform:rotate(30deg)" aria-hidden="true"></span>
